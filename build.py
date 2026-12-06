@@ -4,7 +4,7 @@
 Run: python3 build.py   (regenerates all HTML pages in this folder)
 Preview: python3 -m http.server 8000  then open http://localhost:8000
 """
-import os, html
+import os, html, json, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "ماظا حول العالم"
@@ -35,6 +35,47 @@ def videos_block(videos, heading="شاهد الفيديو"):
                 f'عشان يوصلك كل جديد أول بأول.</div></section>')
     cards = "".join(yt_embed(v, t) for v, t in videos)
     return f'<section class="section"><h2>🎬 {heading}</h2><div class="videos-grid">{cards}</div></section>'
+
+def assistant_widget():
+    # Floating smart assistant (Mohamed's spec): his own photo as a round
+    # avatar. The brain in assets/js/assistant.js searches the generated
+    # index of this site's own pages and links visitors to the right
+    # article — no external AI, so it cannot invent visa information.
+    chips = [
+        "فيزا سياحة أمريكا",
+        "قرعة الهجرة فتحت؟",
+        "هجرة كندا Express Entry",
+        "أرخص طريقة للهجرة",
+        "لم شمل في كندا",
+        "دراسة في ألمانيا",
+    ]
+    chip_buttons = "".join(
+        f'<button type="button" data-assistant-question="{html.escape(q)}">{html.escape(q)}</button>'
+        for q in chips)
+    return f'''<div class="maza-assistant" data-maza-assistant>
+  <section class="assistant-panel" id="maza-assistant-panel" role="dialog" aria-modal="false" aria-labelledby="maza-assistant-title" hidden>
+    <div class="assistant-header">
+      <span class="assistant-header-avatar"><img src="/assets/img/assistant-avatar.jpg" alt="صورة محمد"></span>
+      <span class="assistant-header-text">
+        <strong id="maza-assistant-title">مساعد ماظا حول العالم</strong>
+        <small>اسألني عن أي فيزا أو دولة</small>
+      </span>
+      <button type="button" class="assistant-close" aria-label="اقفل المساعد">×</button>
+    </div>
+    <div class="assistant-messages" aria-live="polite"></div>
+    <div class="assistant-chips" aria-label="أسئلة سريعة">{chip_buttons}</div>
+    <form class="assistant-form">
+      <label class="assistant-sr-only" for="maza-assistant-input">اكتب سؤالك</label>
+      <input class="assistant-input" id="maza-assistant-input" type="text" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك هنا…">
+      <button class="assistant-send" type="submit">ابعت</button>
+    </form>
+  </section>
+  <button type="button" class="assistant-launcher" aria-label="افتح مساعد ماظا حول العالم" aria-expanded="false" aria-controls="maza-assistant-panel">
+    <span class="assistant-avatar-wrap"><img src="/assets/img/assistant-avatar.jpg" alt=""></span>
+    <span class="assistant-launcher-label">اسألني</span>
+  </button>
+</div>
+'''
 
 def header(active=""):
     links = "".join(
@@ -104,7 +145,9 @@ def page(path, title, desc, body, active=""):
 {body}
 </main>
 {footer()}
+{assistant_widget()}
 <script src="/assets/js/main.js"></script>
+<script src="/assets/js/assistant.js" defer></script>
 </body>
 </html>
 '''
@@ -2865,6 +2908,125 @@ def status_block(path):
             f'<ul class="status-list">{items}</ul>'
             f'<p class="status-updated">آخر تحديث للحالة: {STATUS_UPDATED}{src}</p></section>')
 
+# ----------------------------------------- smart assistant search index --
+# Mohamed's floating assistant searches ONLY this site's verified pages.
+# build_assistant_index() runs on every build, so new visa pages, daily
+# UPDATES and STATUS lines flow into the assistant automatically.
+def _assistant_clean(value):
+    if isinstance(value, (list, tuple)):
+        value = " ".join(str(v) for v in value)
+    text = html.unescape(str(value or ""))
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+def _assistant_short(value, limit=230):
+    text = _assistant_clean(value)
+    if len(text) <= limit:
+        return text
+    return text[:limit - 1].rsplit(" ", 1)[0].rstrip(" ،؛:") + "…"
+
+def _assistant_first_sentence(value, limit=230):
+    text = _assistant_clean(value)
+    parts = re.split(r"(?<=[.!؟])\s+", text, maxsplit=1)
+    return _assistant_short(parts[0] if parts else text, limit)
+
+def build_assistant_index():
+    entries = []
+
+    def add(title, url, country_slug, country_name, flag, category,
+            summary, keywords, kind):
+        entries.append({
+            "t": _assistant_clean(title),
+            "u": url,
+            "c": country_slug or "",
+            "cn": country_name or "",
+            "flag": flag or "🌍",
+            "cat": _assistant_clean(category),
+            "s": _assistant_short(summary, 240),
+            "k": _assistant_short(keywords, 1500),
+            "st": _assistant_short(" ".join(STATUS.get(url, [])), 560),
+            "kind": kind,
+        })
+
+    add("ماظا حول العالم — دليلك للسفر والهجرة", "/", "", "كل الدول", "🌍",
+        "الصفحة الرئيسية",
+        "12 دولة مفصّصة فيزا فيزا: عمل وسياحة ودراسة وهجرة ولم شمل واستثمار، بالمتطلبات والورق والخطوات واحدة واحدة.",
+        "الرئيسية الدول الهجرة السفر الفيز أرخص أسهل طريقة مقارنة", "home")
+
+    category_labels = {
+        "work-visa": "💼 شغل",
+        "tourist-visa": "🧳 سياحة وزيارة",
+        "study-visa": "🎓 دراسة",
+        "investment-visa": "📈 استثمار",
+    }
+    by_slug = {c["slug"]: c for c in COUNTRIES}
+    for slug in ORDER:
+        c = by_slug[slug]
+        add(f'الهجرة والسفر إلى {c["name"]}', f'/{slug}/', slug, c["name"],
+            c["flag"], "نظرة عامة على الدولة",
+            f'{c["tagline"]}. {_assistant_first_sentence(c["overview"], 180)}',
+            " ".join([slug, c["name"], c["tagline"], c["overview"],
+                      " ".join(c["places"]), c["cost"], c["source_name"],
+                      "هجرة سفر إقامة معيشة مرتبات كل أنواع الفيز"]),
+            "hub")
+
+        for visa_slug, visa_name, _icon in VISA_TYPES:
+            v = c["visas"][visa_slug]
+            url = f'/{slug}/{visa_slug}/'
+            add(f'{visa_name} {c["name"]}', url, slug, c["name"], c["flag"],
+                category_labels[visa_slug],
+                _assistant_first_sentence(v["intro"]),
+                " ".join([visa_slug, visa_name, v["intro"], v["who"],
+                          " ".join(v.get("specs") or []),
+                          " ".join(v["req"]),
+                          " ".join(v.get("docs") or []),
+                          " ".join(v["steps"]), v["fees"], v["time"],
+                          v["source_name"]]),
+                "category")
+
+        for group, pages in VISA_GROUPS.get(slug, []):
+            for p in pages:
+                url = f'/{slug}/{p["slug"]}/'
+                add(p["title"], url, slug, c["name"], c["flag"], group,
+                    p["desc"],
+                    " ".join([p["slug"], p["name"], p["title"], p["desc"],
+                              p["intro"], p["who"],
+                              " ".join(p["specs"]), " ".join(p["req"]),
+                              " ".join(p["docs"]), " ".join(p["steps"]),
+                              p["fees"], p["time"], p["source_name"]]),
+                    "visa")
+
+    add("اتصل بنا", "/contact/", "", "ماظا حول العالم", "🌍", "تواصل",
+        "تواصل مع ماظا حول العالم عن طريق فيسبوك ويوتيوب وانستجرام.",
+        "اتصل بنا تواصل فيسبوك يوتيوب انستجرام سؤال", "static")
+    add("سياسة الخصوصية", "/privacy/", "", "ماظا حول العالم", "🌍", "الموقع",
+        "سياسة الخصوصية لموقع ماظا حول العالم.",
+        "خصوصية بيانات كوكيز إعلانات", "static")
+
+    for date, slug, title, text, link in UPDATES:
+        c = by_slug.get(slug, {})
+        entries.append({
+            "t": _assistant_clean(title),
+            "u": link,
+            "c": slug,
+            "cn": c.get("name", ""),
+            "flag": c.get("flag", "🌍"),
+            "cat": "🆕 آخر التحديثات",
+            "s": _assistant_short(text, 240),
+            "k": _assistant_short(" ".join([date, title, text, "جديد آخر تحديث خبر عاجل"]), 900),
+            "st": _assistant_short(text, 560),
+            "kind": "update",
+        })
+
+    out = os.path.join(ROOT, "assets", "js", "assistant-data.js")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("// Generated by build.py — do not edit by hand.\n")
+        f.write("window.MAZA_ASSISTANT_INDEX = ")
+        json.dump(entries, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\n")
+    return len(entries)
+
 _page = page
 def page(path, title, desc, body, active=""):
     if path == "/":
@@ -2889,9 +3051,10 @@ def page(path, title, desc, body, active=""):
 if __name__ == "__main__":
     load_content_parts()
     COUNTRIES[:] = [c for c in COUNTRIES if c["slug"] in ORDER]
+    assistant_entries = build_assistant_index()
     build_home()
     for s in ORDER:
         build_country(next(c for c in COUNTRIES if c["slug"] == s))
     build_static_pages()
     build_sitemap_robots()
-    print(f"Built {len(ALL_PATHS)} pages")
+    print(f"Built {len(ALL_PATHS)} pages + {assistant_entries} assistant index entries")
