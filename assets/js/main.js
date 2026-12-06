@@ -128,3 +128,68 @@
   window.addEventListener('scroll', reglue, { passive: true });
   if (bar) bar.addEventListener('scroll', reglue, { passive: true });
 })();
+
+// ماظا حول العالم — country bar scroll arrows (Mohamed's feedback: on
+// desktop the chips strip looked fixed, with no visible way to reach
+// the cut-off countries). Arrow buttons at both ends + edge fades;
+// clicking scrolls ~half the strip width. RTL: the strip starts at
+// أمريكا on the right and overflows left, so the end arrow (◀)
+// scrolls toward the last countries and the start arrow (▶) back.
+(function () {
+  var wrap = document.querySelector('.cat-bar-wrap');
+  var bar = document.querySelector('.cat-bar-inner');
+  if (!wrap || !bar) return;
+  var startBtn = wrap.querySelector('.cat-scroll-start');
+  var endBtn = wrap.querySelector('.cat-scroll-end');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function maxScroll() {
+    return Math.max(0, bar.scrollWidth - bar.clientWidth);
+  }
+  // Some engines report RTL scrollLeft as positive-from-the-end
+  // (starting at max, decreasing to 0); the standard model is
+  // negative (0 at the start, -max at the end). Detect once, at rest.
+  var reverseModel = bar.scrollLeft > 1;
+  function position() {
+    var max = maxScroll();
+    if (max <= 1) return 0;
+    var pos = reverseModel ? max - bar.scrollLeft : Math.abs(bar.scrollLeft);
+    return Math.max(0, Math.min(max, pos));
+  }
+  function update() {
+    var max = maxScroll();
+    var pos = position();
+    var atStart = pos <= 4;
+    var atEnd = pos >= max - 4;
+    wrap.classList.toggle('no-overflow', max <= 1);
+    wrap.classList.toggle('at-start', atStart);
+    wrap.classList.toggle('at-end', atEnd);
+    if (startBtn) startBtn.disabled = atStart;
+    if (endBtn) endBtn.disabled = atEnd;
+  }
+  function scrollStrip(toEnd) {
+    // Close any open visa dropdown so it doesn't trail the strip.
+    document.querySelectorAll('.cat.open').forEach(function (cat) {
+      cat.classList.remove('open');
+      var chip = cat.querySelector('.cat-chip');
+      if (chip) chip.setAttribute('aria-expanded', 'false');
+    });
+    var amount = Math.max(220, Math.round(bar.clientWidth / 2));
+    // Toward the end (left, more countries) is a negative delta in
+    // both RTL scrollLeft models; back to the start is positive.
+    var delta = toEnd ? -amount : amount;
+    if (bar.scrollBy) {
+      bar.scrollBy({ left: delta, behavior: reduced.matches ? 'auto' : 'smooth' });
+    } else {
+      bar.scrollLeft += delta;
+    }
+  }
+  if (startBtn) startBtn.addEventListener('click', function () { scrollStrip(false); });
+  if (endBtn) endBtn.addEventListener('click', function () { scrollStrip(true); });
+  bar.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+  // Fonts can widen the chips after first paint; re-check shortly.
+  setTimeout(update, 350);
+})();

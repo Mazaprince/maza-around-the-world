@@ -93,10 +93,29 @@ html.theme-ready .page-updated,html.theme-ready .site-footer{
   html.theme-ready .page-updated,html.theme-ready .site-footer{transition:none}
 }
 
-/* country chips strip — horizontally scrollable, always on top */
+/* country chips strip — horizontally scrollable, always on top.
+   Arrow buttons at both ends + edge fades make the overflow obvious on
+   desktop (Mohamed's feedback: the strip looked fixed on his laptop).
+   RTL: the strip starts at أمريكا on the right and overflows to the
+   left, so the start arrow (▶, right side) goes back to the first
+   countries and the end arrow (◀, left side) reveals more. JS toggles
+   .at-start/.at-end/.no-overflow on .cat-bar-wrap. */
 .cat-bar{background:linear-gradient(90deg,var(--catbar-edge),var(--catbar-mid) 55%,var(--catbar-edge));border-top:1px solid var(--catbar-border)}
-.cat-bar-inner{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-bar-wrap{position:relative;display:flex;align-items:center;gap:6px}
+.cat-bar-wrap::before,.cat-bar-wrap::after{content:"";position:absolute;top:0;bottom:0;width:58px;z-index:1;pointer-events:none;transition:opacity .2s}
+.cat-bar-wrap::before{right:40px;background:linear-gradient(to left,var(--catbar-edge),transparent)}
+.cat-bar-wrap::after{left:40px;background:linear-gradient(to right,var(--catbar-edge),transparent)}
+.cat-bar-wrap.at-start::before{opacity:0}
+.cat-bar-wrap.at-end::after{opacity:0}
+.cat-bar-wrap.no-overflow::before,.cat-bar-wrap.no-overflow::after{opacity:0}
+.cat-bar-inner{display:flex;gap:8px;flex:1 1 auto;min-width:0;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
 .cat-bar-inner::-webkit-scrollbar{display:none}
+.cat-scroll-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(6,20,40,.45);color:var(--gold2);font:inherit;font-size:.95rem;line-height:1;cursor:pointer;position:relative;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:background .15s,color .15s,opacity .2s,transform .15s}
+.cat-scroll-btn:hover:not(:disabled){background:var(--gold);color:#231a04;transform:scale(1.08)}
+.cat-scroll-btn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.cat-scroll-btn:disabled{opacity:.25;cursor:default;box-shadow:none}
+.cat-bar-wrap.no-overflow .cat-scroll-btn{display:none}
+@media (prefers-reduced-motion:reduce){.cat-bar-inner{scroll-behavior:auto}}
 .cat{flex:0 0 auto}
 .cat-chip{display:inline-flex;align-items:center;gap:7px;background:var(--chip-bg);border:1px solid var(--chip-border);color:var(--chip-text);font:inherit;font-weight:800;font-size:1rem;padding:8px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .cat-chip:hover{background:rgba(212,164,55,.28);border-color:var(--gold)}
@@ -218,6 +237,10 @@ html.theme-ready .page-updated,html.theme-ready .site-footer{
   .social-icons{gap:7px;font-size:1.05rem}
   .theme-toggle{width:40px;height:40px;font-size:1.12rem}
   .cat-chip{padding:8px 15px;font-size:.96rem}
+  .cat-scroll-btn{width:34px;height:34px;font-size:.85rem}
+  .cat-bar-wrap{gap:4px}
+  .cat-bar-wrap::before{right:36px;width:44px}
+  .cat-bar-wrap::after{left:36px;width:44px}
   .hero{padding:68px 0 58px}.hero h1{font-size:2.25rem}
   .hero-sub{font-size:1.08rem}
   .country-hero{padding:60px 0 50px}

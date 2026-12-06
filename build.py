@@ -2514,7 +2514,11 @@ def header(active=""):
     </nav>
   </div>
   <nav class="cat-bar" aria-label="الدول">
-    <div class="container cat-bar-inner">{chips}</div>
+    <div class="container cat-bar-wrap at-start">
+      <button type="button" class="cat-scroll-btn cat-scroll-start" aria-label="الرجوع لأول الدول" title="أول الدول" disabled><span aria-hidden="true">▶</span></button>
+      <div class="cat-bar-inner">{chips}</div>
+      <button type="button" class="cat-scroll-btn cat-scroll-end" aria-label="عرض دول أكتر" title="دول أكتر"><span aria-hidden="true">◀</span></button>
+    </div>
   </nav>
 </header>'''
 
