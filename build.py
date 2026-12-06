@@ -2468,6 +2468,8 @@ def build_individual_pages(c):
 #   "/usa/visa-b1-b2/": {"youtube": "<video id or URL>", "facebook": "<reel URL>"},
 # Pages without an entry show the "coming soon" subscribe/follow block.
 WALKTHROUGH = {
+    "/usa/visa-b1-b2/": {"youtube": "https://www.youtube.com/watch?v=djEwGD_kN1I",
+                         "facebook": "https://facebook.com/reel/1503920954950864/"},
 }
 
 def _yt_id(value):
