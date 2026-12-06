@@ -2470,6 +2470,8 @@ def build_individual_pages(c):
 WALKTHROUGH = {
     "/usa/visa-b1-b2/": {"youtube": "https://www.youtube.com/watch?v=djEwGD_kN1I",
                          "facebook": "https://facebook.com/reel/1503920954950864/"},
+    "/usa/visa-dv-lottery/": {"youtube": "https://www.youtube.com/watch?v=6GoHIHi5a2E",
+                              "facebook": "https://facebook.com/reel/1017360497503097/"},
 }
 
 def _yt_id(value):
