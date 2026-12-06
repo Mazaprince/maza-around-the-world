@@ -11,7 +11,14 @@ SITE = "ماظا حول العالم"
 DOMAIN = "https://www.mazaaroundtheworld.com"
 FB = "https://facebook.com/mazaaroundtheworld"
 YT = "https://youtube.com/@mazaaroundtheworld"
-IG = "https://instagram.com/mazaaroundtheworld"
+IG = "https://instagram.com/mazaaroundtheworld"  # TEMPORARILY REMOVED from site 2026-12-06 (Mohamed fixing his Instagram; re-add icon later)
+# Real brand icons (inline SVG) — Mohamed asked for the actual YouTube/Facebook logos, not emoji
+YT_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+          '<rect x="1" y="4.5" width="22" height="15" rx="4" fill="#FF0000"/>'
+          '<path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg>')
+FB_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+          '<circle cx="12" cy="12" r="11" fill="#1877F2"/>'
+          '<path d="M13.6 21v-7h2.35l.35-2.75h-2.7V9.5c0-.8.22-1.34 1.37-1.34h1.46V5.7c-.25-.03-1.12-.11-2.13-.11-2.1 0-3.54 1.29-3.54 3.65v2.01H8.4V14h2.36v7z" fill="#fff"/></svg>')
 
 NAV = [("/", "الرئيسية"), ("/usa/", "أمريكا"), ("/canada/", "كندا"),
        ("/australia/", "أستراليا"), ("/new-zealand/", "نيوزيلندا"),
@@ -96,9 +103,8 @@ def footer():
       <div class="logo">🌍 {SITE}</div>
       <p>دليلك البسيط للسفر والهجرة والدراسة: أمريكا، كندا، أستراليا، نيوزيلندا، وأوروبا — خطوة بخطوة وبالمصري.</p>
       <p class="socials">
-        <a href="{FB}" target="_blank" rel="noopener">📘 فيسبوك</a>
-        <a href="{YT}" target="_blank" rel="noopener">▶️ يوتيوب</a>
-        <a href="{IG}" target="_blank" rel="noopener">📸 انستجرام</a>
+        <a href="{FB}" target="_blank" rel="noopener">{FB_SVG} فيسبوك</a>
+        <a href="{YT}" target="_blank" rel="noopener">{YT_SVG} يوتيوب</a>
       </p>
     </div>
     <div><h3>الدول</h3><nav class="footer-nav">{links}</nav></div>
@@ -746,7 +752,7 @@ def build_home():
     <p class="hero-sub">دليلك البسيط للسفر والهجرة والدراسة — أمريكا، كندا، أستراليا، نيوزيلندا، وأوروبا. كل دولة ليها قسمها: فيزا عمل، سياحة، دراسة، واستثمار، بالمتطلبات والخطوات وبالمصري.</p>
     <p class="hero-cta">
       <a class="btn btn-gold" href="#countries">اختار دولتك</a>
-      <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">▶️ شوف فيديوهاتنا</a>
+      <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">{YT_SVG} شوف فيديوهاتنا</a>
     </p>
   </div>
 </section>
@@ -761,9 +767,8 @@ def build_home():
   <h2>📲 تابعنا كل يوم</h2>
   <p>أخبار الهجرة والسفر أول بأول، وفيديوهات جديدة عن المعيشة والمرتبات في كل ولاية ودولة.</p>
   <p class="socials">
-    <a href="{FB}" target="_blank" rel="noopener">📘 صفحة الفيسبوك</a>
-    <a href="{YT}" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
-    <a href="{IG}" target="_blank" rel="noopener">📸 انستجرام</a>
+    <a href="{FB}" target="_blank" rel="noopener">{FB_SVG} صفحة الفيسبوك</a>
+    <a href="{YT}" target="_blank" rel="noopener">{YT_SVG} قناة اليوتيوب</a>
   </p>
 </section>
 </div>'''
@@ -855,9 +860,8 @@ def build_static_pages():
   <section class="section"><h1>اتصل بنا</h1>
   <p>عندك سؤال عن دولة معينة أو فيزا معينة؟ أسرع طريقة توصّلنا بيها هي صفحاتنا على السوشيال ميديا — بنرد على التعليقات والرسائل هناك.</p>
   <p class="socials big">
-    <a href="{FB}" target="_blank" rel="noopener">📘 صفحة الفيسبوك</a>
-    <a href="{YT}" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
-    <a href="{IG}" target="_blank" rel="noopener">📸 انستجرام</a>
+    <a href="{FB}" target="_blank" rel="noopener">{FB_SVG} صفحة الفيسبوك</a>
+    <a href="{YT}" target="_blank" rel="noopener">{YT_SVG} قناة اليوتيوب</a>
   </p>
   <p class="note">ملحوظة مهمة: إحنا موقع معلوماتي ومش مكتب هجرة ولا محامين. المعلومات هنا للإرشاد العام، وقرارات الفيزا دايماً من الجهات الرسمية لكل دولة.</p>
   </section>
@@ -2481,7 +2485,7 @@ def walkthrough_block(path):
     head = '<h2>🎬 شرح عملي بالفيديو: التقديم خطوة بخطوة على الموقع الرسمي</h2>'
     if yt:
         fb_link = (f'<a class="fb-link" href="{fb}" target="_blank" rel="noopener">'
-                   f'📘 شوف نفس الفيديو على فيسبوك</a>' if fb else "")
+                   f'{FB_SVG} شوف نفس الفيديو على فيسبوك</a>' if fb else "")
         return (f'<section class="section walkthrough-box">{head}'
                 f'<p class="video-intro">شوف التقديم عملي خطوة بخطوة على الموقع الرسمي — '
                 f'شاشة شاشة: تكتب إيه فين، وتدوس فين، وتقدم إزاي 👇</p>'
@@ -2495,15 +2499,14 @@ def walkthrough_block(path):
             f'<div class="soon-box"><p>الفيديو العملي للتقديم على الفيزا دي جاي قريباً — '
             f'هنمشي معاك على الموقع الرسمي شاشة شاشة: تكتب إيه فين، وتدوس فين، وتقدم إزاي. '
             f'اشترك في القناة وتابع الصفحة عشان يوصلك أول ما ينزل.</p>'
-            f'<p class="socials"><a href="{YT}" target="_blank" rel="noopener">▶️ اشترك في اليوتيوب</a>'
-            f'<a href="{FB}" target="_blank" rel="noopener">📘 تابعنا على فيسبوك</a></p></div></section>')
+            f'<p class="socials"><a href="{YT}" target="_blank" rel="noopener">{YT_SVG} اشترك في اليوتيوب</a>'
+            f'<a href="{FB}" target="_blank" rel="noopener">{FB_SVG} تابعنا على فيسبوك</a></p></div></section>')
 
 # ------------------------------------------------------- rendering (final) --
 def social_icons(cls="social-icons"):
     return (f'<span class="{cls}">'
-            f'<a href="{YT}" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب">▶️</a>'
-            f'<a href="{FB}" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك">📘</a>'
-            f'<a href="{IG}" target="_blank" rel="noopener" aria-label="انستجرام" title="انستجرام">📸</a></span>')
+            f'<a href="{YT}" target="_blank" rel="noopener" aria-label="يوتيوب" title="يوتيوب">{YT_SVG}</a>'
+            f'<a href="{FB}" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك">{FB_SVG}</a></span>')
 
 def ticker(limit=6):
     # Breaking-news bar (Mohamed's spec): slim red bar at the very top of
@@ -2588,9 +2591,8 @@ def footer():
       <div class="logo">🌍 {SITE}</div>
       <p>دليلك البسيط للسفر والهجرة والدراسة: أمريكا، كندا، أستراليا، نيوزيلندا، وأوروبا — خطوة بخطوة وبالمصري.</p>
       <p class="socials">
-        <a href="{FB}" target="_blank" rel="noopener">📘 فيسبوك</a>
-        <a href="{YT}" target="_blank" rel="noopener">▶️ يوتيوب</a>
-        <a href="{IG}" target="_blank" rel="noopener">📸 انستجرام</a>
+        <a href="{FB}" target="_blank" rel="noopener">{FB_SVG} فيسبوك</a>
+        <a href="{YT}" target="_blank" rel="noopener">{YT_SVG} يوتيوب</a>
       </p>
     </div>
     <div><h3>الدول</h3><nav class="footer-nav footer-countries">{links}</nav></div>
@@ -2613,13 +2615,13 @@ def videos_block(videos, heading="شاهد الشرح بالفيديو"):
                 f'<a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a> وتابع '
                 f'<a href="{FB}" target="_blank" rel="noopener">صفحة الفيسبوك</a> '
                 f'عشان يوصلك الشرح بالفيديو أول ما ينزل.</p>'
-                f'<p class="socials"><a href="{YT}" target="_blank" rel="noopener">▶️ اشترك في اليوتيوب</a>'
-                f'<a href="{FB}" target="_blank" rel="noopener">📘 تابعنا على فيسبوك</a></p></div></section>')
+                f'<p class="socials"><a href="{YT}" target="_blank" rel="noopener">{YT_SVG} اشترك في اليوتيوب</a>'
+                f'<a href="{FB}" target="_blank" rel="noopener">{FB_SVG} تابعنا على فيسبوك</a></p></div></section>')
     cards = ""
     for v in videos:
         vid, title = v[0], v[1]
         fb = FB_REELS.get(vid)
-        fb_link = (f'<a class="fb-link" href="{fb}" target="_blank" rel="noopener">📘 شوف نفس الفيديو على فيسبوك</a>'
+        fb_link = (f'<a class="fb-link" href="{fb}" target="_blank" rel="noopener">{FB_SVG} شوف نفس الفيديو على فيسبوك</a>'
                    if fb else "")
         cards += (f'<div class="video-card"><div class="video-frame">'
                   f'<iframe src="https://www.youtube.com/embed/{vid}" title="{html.escape(title)}" '
@@ -2681,7 +2683,7 @@ def build_home():
     <p class="hero-sub">12 دولة، وكل دولة مفصّصينها حتة حتة: جميع أنواع الفيز بتاعتها — عمل، سياحة، دراسة، هجرة، لم شمل، استثمار، وأي فيزا البلد عاملاها — مشروحة بالتفصيل: المتطلبات، الورق المطلوب، والخطوات واحدة واحدة وبالمصري، ومن المصدر الرسمي على طول.</p>
     <p class="hero-cta">
       <a class="btn btn-gold" href="#countries">اختار دولتك</a>
-      <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">▶️ شوف فيديوهاتنا</a>
+      <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">{YT_SVG} شوف فيديوهاتنا</a>
     </p>
     <div class="hero-stats">
       <span>🗺️ 12 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span>
@@ -2700,9 +2702,8 @@ def build_home():
   <h2>📲 تابعنا كل يوم</h2>
   <p>أخبار الهجرة والسفر أول بأول، وفيديوهات جديدة عن المعيشة والمرتبات في كل ولاية ودولة. اشترك وتابعنا عشان يوصلك كل جديد.</p>
   <p class="socials">
-    <a href="{FB}" target="_blank" rel="noopener">📘 صفحة الفيسبوك</a>
-    <a href="{YT}" target="_blank" rel="noopener">▶️ قناة اليوتيوب</a>
-    <a href="{IG}" target="_blank" rel="noopener">📸 انستجرام</a>
+    <a href="{FB}" target="_blank" rel="noopener">{FB_SVG} صفحة الفيسبوك</a>
+    <a href="{YT}" target="_blank" rel="noopener">{YT_SVG} قناة اليوتيوب</a>
   </p>
 </section>
 </div>'''
