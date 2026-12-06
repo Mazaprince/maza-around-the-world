@@ -13,7 +13,7 @@ python3 -m http.server 8000
 ## البنية
 
 ```
-index.html                  الرئيسية (hero + كروت الدول + أحدث الفيديوهات + آخر الأخبار)
+index.html                  الرئيسية (hero بخلفيات دوّارة: سانتوريني + 5 صور طبيعة من Wikimedia Commons بتتبدل كل ~6 ثواني + كروت الدول + أحدث الفيديوهات + آخر الأخبار)
 usa/ canada/ australia/ new-zealand/ uk/ germany/ italy/ spain/
 netherlands/ portugal/ slovenia/ slovakia/
   index.html                صفحة الدولة (نبذة، الفيز، أماكن، معيشة، فيديوهات، أخبار)

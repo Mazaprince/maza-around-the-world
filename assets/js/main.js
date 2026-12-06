@@ -193,3 +193,57 @@
   // Fonts can widen the chips after first paint; re-check shortly.
   setTimeout(update, 350);
 })();
+
+// ماظا حول العالم — homepage hero background slideshow (Mohamed's idea):
+// six place photos crossfade every ~6 seconds. Pauses while the tab is
+// hidden; visitors who prefer reduced motion keep the static first photo.
+(function () {
+  var hero = document.querySelector('[data-hero-slideshow]');
+  if (!hero) return;
+  var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero-slide'));
+  var dots = Array.prototype.slice.call(hero.querySelectorAll('[data-hero-dot]'));
+  if (slides.length < 2) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var index = 0;
+  var timer = null;
+  var DELAY = 6000;
+
+  // Warm the cache for every slide up front so a crossfade never
+  // lands on a blank/half-loaded background.
+  slides.forEach(function (img) {
+    var pre = new Image();
+    pre.src = img.currentSrc || img.src;
+  });
+
+  function show(next) {
+    slides[index].classList.remove('is-active');
+    if (dots[index]) {
+      dots[index].classList.remove('is-active');
+      dots[index].setAttribute('aria-current', 'false');
+    }
+    index = ((next % slides.length) + slides.length) % slides.length;
+    slides[index].classList.add('is-active');
+    if (dots[index]) {
+      dots[index].classList.add('is-active');
+      dots[index].setAttribute('aria-current', 'true');
+    }
+  }
+  function stop() {
+    if (timer !== null) { clearInterval(timer); timer = null; }
+  }
+  function start() {
+    stop();
+    if (reduced.matches || document.hidden) return;
+    timer = setInterval(function () { show(index + 1); }, DELAY);
+  }
+
+  dots.forEach(function (dot, i) {
+    dot.addEventListener('click', function () { show(i); start(); });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else start();
+  });
+  if (reduced.addEventListener) reduced.addEventListener('change', start);
+  else if (reduced.addListener) reduced.addListener(start);
+  start();
+})();

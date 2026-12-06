@@ -74,6 +74,11 @@ def footer():
 </footer>'''
 
 def page(path, title, desc, body, active=""):
+    extra_head = ""
+    if path == "/":
+        extra_head = "".join(
+            f'<link rel="preload" as="image" href="{url}">\n'
+            for _, url in HERO_SLIDES)
     full_title = f"{title} | {SITE}" if title != SITE else f"{SITE} — دليلك للسفر والهجرة"
     doc = f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -89,7 +94,7 @@ def page(path, title, desc, body, active=""):
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#0b1f3a">
 <script>(function(){{var t=null;try{{t=localStorage.getItem('maza-theme');}}catch(e){{}}if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.dataset.theme=t;}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+{extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
@@ -843,6 +848,16 @@ PHOTOS = {
  "slovenia": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Panorama_Bled_01.jpg/1280px-Panorama_Bled_01.jpg",
  "slovakia": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Bratislava_Old_Town_%283706932185%29.jpg/1280px-Bratislava_Old_Town_%283706932185%29.jpg",
 }
+# Homepage hero slideshow (Mohamed's idea): Santorini + five Wikimedia
+# Commons nature photos, crossfading every ~6 seconds (see main.js).
+HERO_SLIDES = [
+ ("سانتوريني، اليونان", "/assets/img/hero-santorini.jpg"),
+ ("ماترهورن، سويسرا", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg/1280px-CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg"),
+ ("الرسل الاثنا عشر، أستراليا", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Twelve_apostles%2C_Victoria%2C_Australia_%2859503498%29.jpg/1280px-Twelve_apostles%2C_Victoria%2C_Australia_%2859503498%29.jpg"),
+ ("بحيرة تيكابو، نيوزيلندا", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/LakeTekapoNov242024_05.jpg/1280px-LakeTekapoNov242024_05.jpg"),
+ ("بحيرة مورين، كندا", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1280px-Moraine_Lake_17092005.jpg"),
+ ("مضيق جيرانجر، النرويج", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Geirangerfjord_from_%C3%98rnesvingen%2C_2013_June.jpg/1280px-Geirangerfjord_from_%C3%98rnesvingen%2C_2013_June.jpg"),
+]
 ORDER = ["usa", "canada", "australia", "new-zealand", "uk", "germany", "italy",
          "spain", "netherlands", "portugal", "slovenia", "slovakia"]
 
@@ -2609,9 +2624,16 @@ def build_home():
                    ("إصلاح في فيزا الجسر في أستراليا بدأ من 5 ديسمبر 2026.", "/australia/work-visa/"),
                    ("نيوزيلندا وافقت تلقائياً على 39% من اعتمادات أصحاب العمل في 2026.", "/new-zealand/work-visa/"),
                    ("إسبانيا ألغت الفيزا الذهبية نهائياً من 3 أبريل 2025.", "/spain/investment-visa/")]
+    hero_slides = "".join(
+        f'<img class="hero-slide{" is-active" if i == 0 else ""}" src="{url}" alt="" aria-hidden="true" loading="eager" decoding="async"{" fetchpriority=\"high\"" if i == 0 else ""}>'
+        for i, (_, url) in enumerate(HERO_SLIDES))
+    hero_dots = "".join(
+        f'<button type="button" class="hero-dot{" is-active" if i == 0 else ""}" data-hero-dot="{i}" aria-label="خلفية {label}" aria-current="{"true" if i == 0 else "false"}"></button>'
+        for i, (label, _) in enumerate(HERO_SLIDES))
     body = f'''
-<section class="hero">
-  <div class="container">
+<section class="hero" data-hero-slideshow>
+  <div class="hero-slides" aria-hidden="true">{hero_slides}</div>
+  <div class="container hero-content">
     <h1>🌍 {SITE}</h1>
     <p class="hero-sub">12 دولة، وكل دولة مفصّصينها حتة حتة: جميع أنواع الفيز بتاعتها — عمل، سياحة، دراسة، هجرة، لم شمل، استثمار، وأي فيزا البلد عاملاها — مشروحة بالتفصيل: المتطلبات، الورق المطلوب، والخطوات واحدة واحدة وبالمصري، ومن المصدر الرسمي على طول.</p>
     <p class="hero-cta">
@@ -2621,6 +2643,7 @@ def build_home():
     <div class="hero-stats">
       <span>🗺️ 12 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span>
     </div>
+    <div class="hero-dots" role="group" aria-label="خلفيات الصفحة الرئيسية">{hero_dots}</div>
   </div>
 </section>
 <section class="section container" id="countries">
