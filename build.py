@@ -37,8 +37,8 @@ def videos_block(videos, heading="شاهد الفيديو"):
     return f'<section class="section"><h2>🎬 {heading}</h2><div class="videos-grid">{cards}</div></section>'
 
 def assistant_widget():
-    # Floating smart assistant (Mohamed's spec): his own photo as a round
-    # avatar. The brain in assets/js/assistant.js searches the generated
+    # Floating smart assistant (Mohamed's spec): full MAZA logo (transparent
+    # PNG, whole diameter + text visible, no crop) as the avatar. The brain in assets/js/assistant.js searches the generated
     # index of this site's own pages and links visitors to the right
     # article — no external AI, so it cannot invent visa information.
     chips = [
@@ -55,7 +55,7 @@ def assistant_widget():
     return f'''<div class="maza-assistant" data-maza-assistant>
   <section class="assistant-panel" id="maza-assistant-panel" role="dialog" aria-modal="false" aria-labelledby="maza-assistant-title" hidden>
     <div class="assistant-header">
-      <span class="assistant-header-avatar"><img src="/assets/img/assistant-avatar.jpg" alt="صورة محمد"></span>
+      <span class="assistant-header-avatar"><img src="/assets/img/assistant-avatar.png?v=2" alt="لوجو ماظا حول العالم"></span>
       <span class="assistant-header-text">
         <strong id="maza-assistant-title">مساعد ماظا حول العالم</strong>
         <small>اسألني عن أي فيزا أو دولة</small>
@@ -71,7 +71,7 @@ def assistant_widget():
     </form>
   </section>
   <button type="button" class="assistant-launcher" aria-label="افتح مساعد ماظا حول العالم" aria-expanded="false" aria-controls="maza-assistant-panel">
-    <span class="assistant-avatar-wrap"><img src="/assets/img/assistant-avatar.jpg" alt=""></span>
+    <span class="assistant-avatar-wrap"><img src="/assets/img/assistant-avatar.png?v=2" alt=""></span>
     <span class="assistant-launcher-label">اسألني</span>
   </button>
 </div>

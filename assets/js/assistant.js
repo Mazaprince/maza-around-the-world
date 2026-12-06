@@ -418,7 +418,7 @@
         avatar.className = 'assistant-mini-avatar';
         avatar.setAttribute('aria-hidden', 'true');
         var img = document.createElement('img');
-        img.src = '/assets/img/assistant-avatar.jpg';
+        img.src = '/assets/img/assistant-avatar.png?v=2';
         img.alt = '';
         img.addEventListener('error', function () { img.classList.add('is-missing'); });
         avatar.appendChild(img);
