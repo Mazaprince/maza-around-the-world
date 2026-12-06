@@ -76,6 +76,31 @@
     <p>© 2026 ماظا حول العالم — كل المعلومات هنا للإرشاد العام، والتأكيد النهائي دايماً من الموقع الرسمي لكل دولة. صور المعالم والأعلام من Wikimedia Commons.</p>
   </div>
 </footer>
+<div class="maza-assistant" data-maza-assistant>
+  <section class="assistant-panel" id="maza-assistant-panel" role="dialog" aria-modal="false" aria-labelledby="maza-assistant-title" hidden>
+    <div class="assistant-header">
+      <span class="assistant-header-avatar"><img src="/assets/img/assistant-avatar.jpg" alt="صورة محمد"></span>
+      <span class="assistant-header-text">
+        <strong id="maza-assistant-title">مساعد ماظا حول العالم</strong>
+        <small>اسألني عن أي فيزا أو دولة</small>
+      </span>
+      <button type="button" class="assistant-close" aria-label="اقفل المساعد">×</button>
+    </div>
+    <div class="assistant-messages" aria-live="polite"></div>
+    <div class="assistant-chips" aria-label="أسئلة سريعة"><button type="button" data-assistant-question="فيزا سياحة أمريكا">فيزا سياحة أمريكا</button><button type="button" data-assistant-question="قرعة الهجرة فتحت؟">قرعة الهجرة فتحت؟</button><button type="button" data-assistant-question="هجرة كندا Express Entry">هجرة كندا Express Entry</button><button type="button" data-assistant-question="أرخص طريقة للهجرة">أرخص طريقة للهجرة</button><button type="button" data-assistant-question="لم شمل في كندا">لم شمل في كندا</button><button type="button" data-assistant-question="دراسة في ألمانيا">دراسة في ألمانيا</button></div>
+    <form class="assistant-form">
+      <label class="assistant-sr-only" for="maza-assistant-input">اكتب سؤالك</label>
+      <input class="assistant-input" id="maza-assistant-input" type="text" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك هنا…">
+      <button class="assistant-send" type="submit">ابعت</button>
+    </form>
+  </section>
+  <button type="button" class="assistant-launcher" aria-label="افتح مساعد ماظا حول العالم" aria-expanded="false" aria-controls="maza-assistant-panel">
+    <span class="assistant-avatar-wrap"><img src="/assets/img/assistant-avatar.jpg" alt=""></span>
+    <span class="assistant-launcher-label">اسألني</span>
+  </button>
+</div>
+
 <script src="/assets/js/main.js"></script>
+<script src="/assets/js/assistant.js" defer></script>
 </body>
 </html>
