@@ -144,6 +144,7 @@ def page(path, title, desc, body, active=""):
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
 </head>
 <body>
 {header(active)}
@@ -877,6 +878,8 @@ def build_sitemap_robots():
                 f"{urls}</urlset>\n")
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    with open(os.path.join(ROOT, "ads.txt"), "w", encoding="utf-8") as f:
+        f.write("google.com, pub-7778184970497201, DIRECT, f08c47fec0942fa0\n")
 
 
 
