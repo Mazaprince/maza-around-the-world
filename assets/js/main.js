@@ -204,3 +204,85 @@
     apply();
   });
 })();
+
+// ماظا حول العالم — country chip dropdown (Mohamed 2026-12-07 hybrid):
+// tap/hover a country → small menu (نظرة عامة / هجرة / عمل / دراسة).
+// First tap opens the menu (no navigation); second tap on the chip, or
+// نظرة عامة, goes to the country gateway page. Outside tap / Esc closes.
+// Menu is position:fixed (the chips strip scrolls horizontally and would
+// clip an absolute menu), positioned under the chip and clamped to the
+// viewport so it never overlaps the ticker or runs off-screen.
+(function () {
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat[data-country]'));
+  if (!cats.length) return;
+  var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var openCat = null;
+
+  function chipOf(cat) { return cat.querySelector('.cat-chip'); }
+  function menuOf(cat) { return cat.querySelector('.cat-menu'); }
+
+  function position(cat) {
+    var chip = chipOf(cat), menu = menuOf(cat);
+    if (!chip || !menu) return;
+    var r = chip.getBoundingClientRect();
+    var w = Math.min(272, window.innerWidth - 20);
+    // RTL: align menu's right edge with chip's right edge, clamped.
+    var left = Math.max(10, Math.min(r.right - w, window.innerWidth - w - 10));
+    menu.style.width = w + 'px';
+    menu.style.left = left + 'px';
+    menu.style.top = (r.bottom + 8) + 'px';
+  }
+  function open(cat) {
+    if (openCat && openCat !== cat) close(openCat);
+    position(cat);
+    cat.classList.add('open');
+    var chip = chipOf(cat);
+    if (chip) chip.setAttribute('aria-expanded', 'true');
+    openCat = cat;
+  }
+  function close(cat) {
+    cat.classList.remove('open');
+    var chip = chipOf(cat);
+    if (chip) chip.setAttribute('aria-expanded', 'false');
+    if (openCat === cat) openCat = null;
+  }
+  function closeAll() { cats.forEach(close); }
+
+  cats.forEach(function (cat) {
+    var chip = chipOf(cat);
+    if (!chip) return;
+    chip.addEventListener('click', function (e) {
+      if (!cat.classList.contains('open')) {
+        e.preventDefault();
+        open(cat);
+      }
+      // already open: let the link navigate to the gateway page
+    });
+    cat.addEventListener('mouseenter', function () {
+      if (hoverable.matches) open(cat);
+    });
+    cat.addEventListener('mouseleave', function () {
+      if (hoverable.matches) close(cat);
+    });
+    chip.addEventListener('focus', function () {
+      if (hoverable.matches) open(cat);
+    });
+  });
+
+  document.addEventListener('click', function (e) {
+    if (openCat && !openCat.contains(e.target)) closeAll();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll();
+  });
+  var bar = document.querySelector('.cat-bar-inner');
+  if (bar) bar.addEventListener('scroll', function () {
+    if (openCat) position(openCat);
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (openCat) position(openCat);
+  });
+  window.addEventListener('scroll', function () {
+    if (openCat) position(openCat);
+  }, { passive: true });
+})();

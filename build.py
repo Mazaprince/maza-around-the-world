@@ -2589,19 +2589,29 @@ def ticker(limit=6):
             f'style="animation-duration:{dur}s">{group()}{group(hidden=True)}</div></div></div>\n')
 
 def header(active=""):
-    # BestPerfectDeals-style category bar (Mohamed's redesign spec):
-    # the 12 countries as prominent chips across the top; clicking/hovering
-    # a country drops down its visa list (overview + work/tourist/study/
-    # investment). Dropdown behaviour lives in assets/js/main.js.
+    # Country chips across the top. Mohamed 2026-12-07 (hybrid): tapping/
+    # hovering a country opens a small menu with نظرة عامة + the 3 sections
+    # (هجرة/عمل/دراسة); the country gateway page with its 3 cards stays.
+    # Dropdown behaviour lives in assets/js/main.js.
     chips = ""
     for s in ORDER:
         c = next(x for x in COUNTRIES if x["slug"] == s)
         is_active = " active" if active == f"/{s}/" else ""
-        # Mohamed 2026-12-07: NO visa dropdown on country chips — tapping
-        # a country goes straight to its gateway page (هجرة/عمل/دراسة).
+        n = c["name"]
+        menu = (
+            f'<div class="cat-menu" role="menu" aria-label="أقسام {n}">'
+            f'<a class="cat-item cat-overview" role="menuitem" href="/{s}/">'
+            f'<span class="cat-item-icon">{c["flag"]}</span>نظرة عامة على {n}</a>'
+            f'<a class="cat-item" role="menuitem" href="/{s}/immigration/">'
+            f'<span class="cat-item-icon">🌍</span>هجرة {n}</a>'
+            f'<a class="cat-item" role="menuitem" href="/{s}/jobs/">'
+            f'<span class="cat-item-icon">💼</span>عمل في {n}</a>'
+            f'<a class="cat-item" role="menuitem" href="/{s}/scholarships/">'
+            f'<span class="cat-item-icon">🎓</span>دراسة في {n}</a></div>')
         chips += (f'<div class="cat" data-country="{s}">'
-                  f'<a class="cat-chip{is_active}" href="/{s}/">'
-                  f'<span class="cat-flag">{c["flag"]}</span> {c["name"]}</a></div>')
+                  f'<a class="cat-chip{is_active}" href="/{s}/" aria-haspopup="true" aria-expanded="false">'
+                  f'<span class="cat-flag">{c["flag"]}</span> {n}'
+                  f'<span class="cat-arrow" aria-hidden="true">▾</span></a>{menu}</div>')
     return ticker() + f'''<header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="/">🌍 {SITE}</a>
