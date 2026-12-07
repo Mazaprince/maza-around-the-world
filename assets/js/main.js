@@ -60,75 +60,6 @@
   });
 })();
 
-// ماظا حول العالم — country category dropdowns (BestPerfectDeals-style).
-// Tap/click a country chip -> its visa list drops down. Hover also opens
-// on desktop. The panel is fixed-positioned under the chip by JS so the
-// horizontally scrolling chip strip never clips it.
-(function () {
-  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat'));
-  var header = document.querySelector('.site-header');
-  var bar = document.querySelector('.cat-bar-inner');
-  var fine = window.matchMedia('(hover:hover) and (pointer:fine)');
-
-  function place(cat) {
-    var chip = cat.querySelector('.cat-chip');
-    var menu = cat.querySelector('.cat-menu');
-    var r = chip.getBoundingClientRect();
-    var want = menu.classList.contains('cat-menu-wide') ? 330 : 272;
-    var mw = Math.min(want, window.innerWidth - 20);
-    var left = Math.max(10, Math.min(r.left + r.width / 2 - mw / 2,
-                                     window.innerWidth - mw - 10));
-    menu.style.width = mw + 'px';
-    menu.style.left = left + 'px';
-    menu.style.top = (header.getBoundingClientRect().bottom + 6) + 'px';
-  }
-  function setOpen(cat, open) {
-    cat.classList.toggle('open', open);
-    cat.querySelector('.cat-chip')
-       .setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) place(cat);
-  }
-  function closeAll(except) {
-    cats.forEach(function (c) { if (c !== except) setOpen(c, false); });
-  }
-
-  cats.forEach(function (cat) {
-    var chip = cat.querySelector('.cat-chip');
-    var timer = null;
-    chip.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var willOpen = !cat.classList.contains('open');
-      closeAll(cat);
-      setOpen(cat, willOpen);
-    });
-    cat.addEventListener('mouseenter', function () {
-      if (!fine.matches) return;
-      clearTimeout(timer);
-      closeAll(cat);
-      setOpen(cat, true);
-    });
-    cat.addEventListener('mouseleave', function () {
-      if (!fine.matches) return;
-      // small delay so the pointer can cross the gap into the panel
-      timer = setTimeout(function () { setOpen(cat, false); }, 260);
-    });
-  });
-
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.cat')) closeAll(null);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeAll(null);
-  });
-  function reglue() {
-    var open = document.querySelector('.cat.open');
-    if (open) place(open);
-  }
-  window.addEventListener('resize', reglue);
-  window.addEventListener('scroll', reglue, { passive: true });
-  if (bar) bar.addEventListener('scroll', reglue, { passive: true });
-})();
-
 // ماظا حول العالم — country bar scroll arrows (Mohamed's feedback: on
 // desktop the chips strip looked fixed, with no visible way to reach
 // the cut-off countries). Arrow buttons at both ends + edge fades;
@@ -168,12 +99,6 @@
     if (endBtn) endBtn.disabled = atEnd;
   }
   function scrollStrip(toEnd) {
-    // Close any open visa dropdown so it doesn't trail the strip.
-    document.querySelectorAll('.cat.open').forEach(function (cat) {
-      cat.classList.remove('open');
-      var chip = cat.querySelector('.cat-chip');
-      if (chip) chip.setAttribute('aria-expanded', 'false');
-    });
     var amount = Math.max(220, Math.round(bar.clientWidth / 2));
     // Toward the end (left, more countries) is a negative delta in
     // both RTL scrollLeft models; back to the start is positive.
