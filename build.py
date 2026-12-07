@@ -2518,6 +2518,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/2254636408814512/"},
     "/scholarships/gates-cambridge-2027/": {"youtube": "https://www.youtube.com/watch?v=tU7AcxAK9mk",
                               "facebook": "https://facebook.com/reel/1738917177825580/"},
+    "/jobs/canada-carpenter-surrey-2026/": {"youtube": "https://www.youtube.com/watch?v=7VsrzBbXgZk",
+                              "facebook": ""},
 }
 
 def _yt_id(value):
