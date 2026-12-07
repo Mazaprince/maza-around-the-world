@@ -109,6 +109,8 @@ def footer():
     </div>
     <div><h3>الدول</h3><nav class="footer-nav">{links}</nav></div>
     <div><h3>روابط مهمة</h3><nav class="footer-nav">
+      <a href="/jobs/">💼 فرص شغل حقيقية</a>
+      <a href="/scholarships/">🎓 منح دراسية</a>
       <a href="/privacy/">سياسة الخصوصية</a>
       <a href="/contact/">اتصل بنا</a>
       <a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a>
@@ -762,6 +764,9 @@ def build_home():
   <div class="countries-grid">{cards}</div>
 </section>
 <div class="container">
+<section class="section"><h2>💼 فرص شغل و🎓 منح دراسية</h2>
+<p>مش بس فيز: بنغطي فرص شغل حقيقية ومنح دراسية كاملة أو جزئية (50% على الأقل) في الـ12 دولة كلها، وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وغيرها. كل فرصة متأكدين منها من المصدر الرسمي، بالمرتب أو التمويل وطريقة التقديم خطوة بخطوة.</p>
+<p class="socials"><a href="/jobs/">💼 شوف فرص الشغل</a> <a href="/scholarships/">🎓 شوف المنح الدراسية</a></p></section>
 {videos_block(latest_videos, "أحدث الفيديوهات")}
 {news_block(latest_news)}
 <section class="section follow-box">
@@ -2582,6 +2587,8 @@ def header(active=""):
     <a class="logo" href="/">🌍 {SITE}</a>
     <nav class="top-links">
       <a class="top-home{' active' if active == '/' else ''}" href="/">الرئيسية</a>
+      <a class="top-contact" href="/jobs/">💼 فرص شغل</a>
+      <a class="top-contact" href="/scholarships/">🎓 منح دراسية</a>
       <a class="top-contact" href="/contact/">اتصل بنا</a>
       {social_icons()}
       <button type="button" class="theme-toggle" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="الوضع الليلي / النهاري"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
@@ -2610,6 +2617,8 @@ def footer():
     </div>
     <div><h3>الدول</h3><nav class="footer-nav footer-countries">{links}</nav></div>
     <div><h3>روابط مهمة</h3><nav class="footer-nav">
+      <a href="/jobs/">💼 فرص شغل حقيقية</a>
+      <a href="/scholarships/">🎓 منح دراسية</a>
       <a href="/privacy/">سياسة الخصوصية</a>
       <a href="/contact/">اتصل بنا</a>
       <a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a>
@@ -2699,7 +2708,7 @@ def build_home():
       <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">{YT_SVG} شوف فيديوهاتنا</a>
     </p>
     <div class="hero-stats">
-      <span>🗺️ 12 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span>
+      <span>🗺️ 12 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span>
     </div>
     <div class="hero-dots" role="group" aria-label="خلفيات الصفحة الرئيسية">{hero_dots}</div>
   </div>
@@ -2922,6 +2931,75 @@ def status_block(path):
             f'<ul class="status-list">{items}</ul>'
             f'<p class="status-updated">آخر تحديث للحالة: {STATUS_UPDATED}{src}</p></section>')
 
+
+# --------------------------------------- jobs + scholarships (2026-12-06) --
+# Mohamed: site covers 3 things — visas, REAL verified jobs, scholarships
+# >=50%. Rotate all 12 countries, all fields. Every entry verified against
+# official source; never invent salary/funding/deadline.
+OPPORTUNITIES = [
+ dict(section="jobs", slug="canada-carpenter-surrey-2026", flag="🇨🇦", country="كندا", country_slug="canada",
+  field="نجارة وإنشاءات", title="مطلوب 6 نجارين في كندا براتب 38.50 دولار في الساعة",
+  summary="وظيفة نجار دائمة بدوام كامل في مدينة ساري بمقاطعة بريتيش كولومبيا، 6 أماكن، من غير شهادة جامعية، وخبرة من سنتين لأقل من 3 سنين. التقديم مفتوح للأجانب حتى 11 ديسمبر 2026، وتصريح العمل مرتبط بموافقة LMIA اللي لسه قيد المراجعة.",
+  pay="38.50 دولار كندي في الساعة — 40 ساعة أسبوعياً (حوالي 6,673 دولار كندي شهرياً قبل الضريبة)",
+  deadline="11 ديسمبر 2026", verified="6 ديسمبر 2026",
+  eligibility=["خبرة نجارة من سنتين لأقل من 3 سنين","إنجليزي","من غير شهادة جامعية أو دبلومة","قدرة على حمل أوزان تقيلة والشغل واقف ومتحرك","التقديم مفتوح للمواطنين والمقيمين وكمان مرشحين من بره كندا مع أو من غير تصريح عمل ساري"],
+  requirements=["قراءة المخططات والرسومات","قياس وقطع وتشكيل وتجميع الخشب والمواد البديلة","ترميم وإصلاح المباني الخشبية","الإشراف على عمال وتدريب متدربين عند الحاجة"],
+  steps=["افتح إعلان بنك الوظائف الحكومي الكندي الرسمي قبل 11 ديسمبر 2026","اعمل حساب باحث عن عمل وفعّل حساب Plus عشان تقدر ترفع سيرتك الذاتية وتقدم مباشرة","ابعت سيرة ذاتية واضحة فيها خبرة النجارة والمخططات والترميم والإشراف","لو اتقبلت، صاحب الشغل لازم يجيب موافقة LMIA إيجابية الأول — وهي لسه قيد المراجعة ومش مضمونة","بعد الموافقة، صاحب الشغل يبعتلك نسخة LMIA ورقم الملف وعقد الشغل وخطاب العرض","قدم على تصريح عمل مرتبط بصاحب الشغل من بره كندا بالورق ده وخطابات الخبرة","ممنوع صاحب الشغل أو أي وسيط ياخد منك فلوس توظيف — ده ضد القانون الكندي"],
+  source_name="بنك الوظائف الحكومي الكندي (Job Bank)", source_url="https://www.jobbank.gc.ca/jobsearch/jobposting/50441213",
+  warn="⚠️ دي مش كفالة فيزا مضمونة: الـLMIA لسه قيد المراجعة، والتقديم لوحده ما يديكش حق السفر أو الشغل في كندا. وبنك الوظائف نفسه بيحذر إنه ما يضمنش صحة الإعلان 100% لأنه منشور من صاحب الشغل مباشرة — ما تدفعش فلوس لأي حد."),
+ dict(section="scholarships", slug="gates-cambridge-2027", flag="🇬🇧", country="إنجلترا", country_slug="uk",
+  field="كل المجالات — دراسات عليا", title="منحة كاملة 100% في جامعة كامبريدج بإنجلترا",
+  summary="منحة Gates Cambridge بتغطي تكلفة الدراسة كاملة في جامعة كامبريدج للدراسات العليا، حوالي 70 منحة كل سنة، ومتاحة لمواطني أي دولة بره إنجلترا بما فيهم الدول العربية. آخر معاد حسب الكورس: 8 ديسمبر 2026 أو 6 يناير 2027.",
+  pay="تمويل كامل 100%: رسوم الجامعة كاملة + بدل معيشة 23,152 جنيه إسترليني في السنة + تذاكر طيران + رسوم الفيزا والتأمين الصحي",
+  deadline="8 ديسمبر 2026 أو 6 يناير 2027 حسب الكورس (11:59 بالليل بتوقيت إنجلترا)", verified="6 ديسمبر 2026",
+  eligibility=["مواطن أي دولة بره المملكة المتحدة — الدول العربية مؤهلة","متقدم لكورس دراسات عليا مؤهل في كامبريدج: دكتوراه أو ماجستير سنة واحدة بدوام كامل","مش للبكالوريوس ولا MBA ولا كورسات جزئية (غير الدكتوراه)","مفيش حد أدنى رسمي للمعدل، بس التميز الأكاديمي أساسي","إنجليزي قوي حسب متطلبات قبول كامبريدج"],
+  requirements=["تميز أكاديمي واضح","سبب مقنع لاختيار الكورس وخططك بعده","التزام بتحسين حياة الآخرين","قدرة على القيادة","خطابا توصية أكاديمية + خطاب توصية إضافي خاص بالمنحة"],
+  steps=["اختار كورس دراسات عليا مؤهل في جامعة كامبريدج","شوف معاد تقديم الكورس ومعاد تمويله في دليل كورسات كامبريدج واشتغل على الأقرب","قدم من بوابة التقديم للدراسات العليا الرسمية في كامبريدج","املأ قسم قبول الكورس وقسم الكلية وقسم منحة Gates Cambridge في جزء التمويل","جاوب أسئلة المنحة الأربعة: التميز الأكاديمي، ليه الكورس ده، خدمة الآخرين، القيادة","لو دكتوراه، جهّز مقترح البحث المطلوب","اتأكد إن التقديم وكل خطابات التوصية اتبعتوا قبل 11:59 بالليل بتوقيت إنجلترا في معادك"],
+  source_name="منحة Gates Cambridge الرسمية", source_url="https://www.gatescambridge.org/apply/how-to-apply/",
+  warn="⚠️ المعاد قريب جداً لبعض الكورسات (8 ديسمبر 2026) — لو كورسك معاده كده وملفك مش جاهز، ركّز على كورس معاده 6 يناير 2027 أو جهّز نفسك للسنة الجاية. المنحة ما بتغطيش رسم تقديم الجامعة نفسه."),
+]
+
+def build_opportunities():
+    for section, hub_title, icon, intro in [
+        ("jobs", "فرص شغل حقيقية", "💼",
+         "فرص شغل حقيقية بنراجعها من المصدر الرسمي قبل النشر: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. بنلف على الـ12 دولة كلها — أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا — وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها."),
+        ("scholarships", "منح دراسية", "🎓",
+         "منح دراسية كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه بالظبط، آخر معاد، وطريقة التقديم خطوة بخطوة. بنلف على الـ12 دولة كلها وفي كل المجالات: طب وهندسة وزراعة وتقنية وإدارة وغيرها.")]:
+        items = [o for o in OPPORTUNITIES if o["section"] == section]
+        cards = "".join(
+            f'<a class="news-card update-card" href="/{section}/{o["slug"]}/">'
+            f'<span class="update-date">{o["flag"]} {o["country"]} — {o["field"]}</span>'
+            f'<p><strong>{o["title"]}</strong></p><p>{o["pay"]}</p>'
+            f'<p>⏰ آخر معاد: {o["deadline"]}</p><span>اقرأ التفاصيل وطريقة التقديم ←</span></a>'
+            for o in items)
+        body = f"""
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← {hub_title}</nav>
+  <section class="section"><h1>{icon} {hub_title}</h1><p>{intro}</p>
+  <p class="note">كل فرصة هنا متأكدين منها من المصدر الرسمي وتاريخ التأكد مكتوب في صفحتها. ما تدفعش فلوس لأي وسيط عشان وظيفة أو منحة — التقديم الرسمي من اللينك اللي في الصفحة.</p>
+  <div class="news-grid">{cards}</div></section>
+</div>"""
+        ALL_PATHS.append(page(f"/{section}/", hub_title, intro[:200], body, active=f"/{section}/"))
+        for o in items:
+            body = f"""
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← <a href="/{section}/">{hub_title}</a> ← {o["country"]}</nav>
+  <section class="section"><h1>{o["flag"]} {o["title"]}</h1>
+  <p class="page-updated">🕐 آخر تأكد من المصدر الرسمي: {o["verified"]}</p>
+  <p>{o["summary"]}</p>
+  <h2>{'💰 المرتب' if section=='jobs' else '💰 التمويل'}</h2><p><strong>{o["pay"]}</strong></p>
+  <h2>⏰ آخر معاد للتقديم</h2><p><strong>{o["deadline"]}</strong></p>
+  <h2>✅ مين يقدر يقدم</h2>{ul(o["eligibility"])}
+  <h2>📋 المتطلبات</h2>{ul(o["requirements"])}
+  <h2>🧭 طريقة التقديم خطوة بخطوة</h2>{ol(o["steps"])}
+  <p class="note">{o["warn"]}</p>
+  {walkthrough_block(f'/{section}/{o["slug"]}/')}
+  <p class="source-line">المصدر الرسمي: <a href="{o["source_url"]}" target="_blank" rel="noopener">{o["source_name"]}</a> — قدم من اللينك الرسمي ده بس.</p>
+  </section>
+</div>"""
+            ALL_PATHS.append(page(f'/{section}/{o["slug"]}/', o["title"], o["summary"][:200], body, active=f"/{section}/"))
+
+
 # ----------------------------------------- smart assistant search index --
 # Mohamed's floating assistant searches ONLY this site's verified pages.
 # build_assistant_index() runs on every build, so new visa pages, daily
@@ -3010,6 +3088,17 @@ def build_assistant_index():
                               p["fees"], p["time"], p["source_name"]]),
                     "visa")
 
+    add("فرص شغل حقيقية في 12 دولة", "/jobs/", "", "كل الدول", "💼", "💼 فرص شغل",
+        "فرص شغل حقيقية متأكد منها من المصدر الرسمي في أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا، كل المجالات طب وتمريض وهندسة وزراعة وصناعة وتقنية، بالمرتب وطريقة التقديم.",
+        "فرص شغل وظائف عمل مرتب تقديم أجانب تصريح عمل كفالة", "jobs")
+    add("منح دراسية كاملة وجزئية", "/scholarships/", "", "كل الدول", "🎓", "🎓 منح دراسية",
+        "منح دراسية كاملة أو 80% أو 50% على الأقل في الـ12 دولة، كل المجالات، بشروط الأهلية وطريقة التقديم وآخر معاد من المصدر الرسمي.",
+        "منح دراسية منحة كاملة ممولة دراسة ماجستير دكتوراه تقديم", "scholarships")
+    for o in OPPORTUNITIES:
+        add(o["title"], f'/{o["section"]}/{o["slug"]}/', o["country_slug"], o["country"], o["flag"],
+            "💼 فرص شغل" if o["section"]=="jobs" else "🎓 منح دراسية",
+            o["summary"], " ".join([o["title"],o["country"],o["field"],o["pay"],o["deadline"]," ".join(o["eligibility"])," ".join(o["steps"]),o["source_name"]]),
+            o["section"])
     add("اتصل بنا", "/contact/", "", "ماظا حول العالم", "🌍", "تواصل",
         "تواصل مع ماظا حول العالم عن طريق فيسبوك ويوتيوب وانستجرام.",
         "اتصل بنا تواصل فيسبوك يوتيوب انستجرام سؤال", "static")
@@ -3052,7 +3141,7 @@ def page(path, title, desc, body, active=""):
                             updates_block(slug, 4, "🆕 آخر تحديثات " +
                                           next(c["name"] for c in COUNTRIES if c["slug"] == slug))
                             + '<p class="source-line">')
-    elif path.count("/") == 3:  # visa page /usa/work-visa/
+    elif path.count("/") == 3 and path.strip("/").split("/")[0] in ORDER:  # visa page
         slug = path.strip("/").split("/")[0]
         body = body.replace('</nav>\n  <section class="section"><h2>إيه هي',
                             f'</nav>\n  <p class="page-updated">🕐 آخر تحديث للصفحة: {SITE_UPDATED} — بنراجع القوانين والرسوم من المصدر الرسمي باستمرار.</p>\n  {status_block(path)}\n  <section class="section"><h2>إيه هي')
@@ -3070,5 +3159,6 @@ if __name__ == "__main__":
     for s in ORDER:
         build_country(next(c for c in COUNTRIES if c["slug"] == s))
     build_static_pages()
+    build_opportunities()
     build_sitemap_robots()
     print(f"Built {len(ALL_PATHS)} pages + {assistant_entries} assistant index entries")
