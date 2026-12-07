@@ -108,9 +108,10 @@ def footer():
       </p>
     </div>
     <div><h3>الدول</h3><nav class="footer-nav">{links}</nav></div>
-    <div><h3>روابط مهمة</h3><nav class="footer-nav">
-      <a href="/jobs/">💼 فرص شغل حقيقية</a>
-      <a href="/scholarships/">🎓 منح دراسية</a>
+    <div><h3>الأقسام الرئيسية</h3><nav class="footer-nav">
+      <a href="/immigration/">🌍 الهجرة — كل أنواع الفيز</a>
+      <a href="/jobs/">💼 فرص العمل</a>
+      <a href="/scholarships/">🎓 المنح الدراسية</a>
       <a href="/privacy/">سياسة الخصوصية</a>
       <a href="/contact/">اتصل بنا</a>
       <a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a>
@@ -760,7 +761,7 @@ def build_home():
   </div>
 </section>
 <section class="section container" id="countries">
-  <h2>🗺️ اختار الدولة</h2>
+  <h2>🗺️ قسم الهجرة — اختار الدولة</h2>
   <div class="countries-grid">{cards}</div>
 </section>
 <div class="container">
@@ -2587,13 +2588,18 @@ def header(active=""):
     <a class="logo" href="/">🌍 {SITE}</a>
     <nav class="top-links">
       <a class="top-home{' active' if active == '/' else ''}" href="/">الرئيسية</a>
-      <a class="top-contact" href="/jobs/">💼 فرص شغل</a>
-      <a class="top-contact" href="/scholarships/">🎓 منح دراسية</a>
       <a class="top-contact" href="/contact/">اتصل بنا</a>
       {social_icons()}
       <button type="button" class="theme-toggle" aria-label="تبديل الوضع الليلي والنهاري" aria-pressed="false" title="الوضع الليلي / النهاري"><span class="theme-toggle-icon" aria-hidden="true"></span></button>
     </nav>
   </div>
+  <nav class="main-sections" aria-label="الأقسام الرئيسية">
+    <div class="container main-sections-inner">
+      <a class="main-section-tab{' active' if active == '/immigration/' or active.strip('/') in ORDER else ''}" href="/immigration/"><span class="main-section-icon">🌍</span> الهجرة</a>
+      <a class="main-section-tab{' active' if active == '/jobs/' else ''}" href="/jobs/"><span class="main-section-icon">💼</span> فرص العمل</a>
+      <a class="main-section-tab{' active' if active == '/scholarships/' else ''}" href="/scholarships/"><span class="main-section-icon">🎓</span> المنح الدراسية</a>
+    </div>
+  </nav>
   <nav class="cat-bar" aria-label="الدول">
     <div class="container cat-bar-wrap at-start">
       <button type="button" class="cat-scroll-btn cat-scroll-start" aria-label="الرجوع لأول الدول" title="أول الدول" disabled><span aria-hidden="true">▶</span></button>
@@ -2616,9 +2622,10 @@ def footer():
       </p>
     </div>
     <div><h3>الدول</h3><nav class="footer-nav footer-countries">{links}</nav></div>
-    <div><h3>روابط مهمة</h3><nav class="footer-nav">
-      <a href="/jobs/">💼 فرص شغل حقيقية</a>
-      <a href="/scholarships/">🎓 منح دراسية</a>
+    <div><h3>الأقسام الرئيسية</h3><nav class="footer-nav">
+      <a href="/immigration/">🌍 الهجرة — كل أنواع الفيز</a>
+      <a href="/jobs/">💼 فرص العمل</a>
+      <a href="/scholarships/">🎓 المنح الدراسية</a>
       <a href="/privacy/">سياسة الخصوصية</a>
       <a href="/contact/">اتصل بنا</a>
       <a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a>
@@ -2702,7 +2709,7 @@ def build_home():
   <div class="hero-slides" aria-hidden="true">{hero_slides}</div>
   <div class="container hero-content">
     <h1>🌍 {SITE}</h1>
-    <p class="hero-sub">12 دولة، وكل دولة مفصّصينها حتة حتة: جميع أنواع الفيز بتاعتها — عمل، سياحة، دراسة، هجرة، لم شمل، استثمار، وأي فيزا البلد عاملاها — مشروحة بالتفصيل: المتطلبات، الورق المطلوب، والخطوات واحدة واحدة وبالمصري، ومن المصدر الرسمي على طول.</p>
+    <p class="hero-sub">موقعك في 3 أقسام رئيسية: <strong>🌍 الهجرة</strong> بكل أنواع الفيز في 12 دولة، <strong>💼 فرص العمل</strong> الحقيقية بالمرتب وطريقة التقديم، و<strong>🎓 المنح الدراسية</strong> الكاملة والجزئية — كله مشروح بالتفصيل وبالمصري، ومن المصدر الرسمي على طول.</p>
     <p class="hero-cta">
       <a class="btn btn-gold" href="#countries">اختار دولتك</a>
       <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">{YT_SVG} شوف فيديوهاتنا</a>
@@ -2713,8 +2720,33 @@ def build_home():
     <div class="hero-dots" role="group" aria-label="خلفيات الصفحة الرئيسية">{hero_dots}</div>
   </div>
 </section>
+<section class="main-sections-home container" aria-label="الأقسام الرئيسية الثلاثة">
+  <div class="main-cards">
+    <a class="main-card main-card-immigration" href="/immigration/">
+      <span class="main-card-icon">🌍</span>
+      <span class="main-card-title">الهجرة</span>
+      <span class="main-card-desc">كل أنواع الفيز في 12 دولة مفصّصة حتة حتة: عمل وسياحة ودراسة وهجرة ولم شمل واستثمار، بالمتطلبات والورق والخطوات واحدة واحدة.</span>
+      <span class="main-card-meta">🗺️ 12 دولة · 189 صفحة فيزا</span>
+      <span class="main-card-more">ادخل قسم الهجرة ←</span>
+    </a>
+    <a class="main-card main-card-jobs" href="/jobs/">
+      <span class="main-card-icon">💼</span>
+      <span class="main-card-title">فرص العمل</span>
+      <span class="main-card-desc">فرص شغل حقيقية في الـ12 دولة وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وحرف، بالمرتب وشروط الأجانب وطريقة التقديم القانونية.</span>
+      <span class="main-card-meta">💼 فرص متأكد منها من المصدر الرسمي</span>
+      <span class="main-card-more">شوف فرص العمل ←</span>
+    </a>
+    <a class="main-card main-card-scholarships" href="/scholarships/">
+      <span class="main-card-icon">🎓</span>
+      <span class="main-card-title">المنح الدراسية</span>
+      <span class="main-card-desc">منح كاملة و80% و50% على الأقل في الـ12 دولة وفي كل المجالات، بمين يقدر يقدم والتمويل بيغطي إيه وآخر معاد وطريقة التقديم.</span>
+      <span class="main-card-meta">🎓 منح ممولة من جامعات وحكومات رسمية</span>
+      <span class="main-card-more">شوف المنح الدراسية ←</span>
+    </a>
+  </div>
+</section>
 <section class="section container" id="countries">
-  <h2>🗺️ اختار الدولة</h2>
+  <h2>🗺️ اختار الدولة — وكل دولة فيها أقسامها الثلاثة</h2>
   <div class="countries-grid">{cards}</div>
 </section>
 <div class="container">
@@ -2746,9 +2778,17 @@ def build_country(c):
 </section>
 <div class="container">
   <nav class="breadcrumb"><a href="/">الرئيسية</a> ← {c["name"]}</nav>
+  <section class="section country-sections"><h2>{c["flag"]} {c["name"]} — الأقسام الثلاثة</h2>
+  <div class="main-cards">
+    <a class="main-card main-card-immigration" href="#immigration-{c["slug"]}"><span class="main-card-icon">🌍</span><span class="main-card-title">هجرة {c["name"]}</span><span class="main-card-desc">كل أنواع فيز {c["name"]} مشروحة بالتفصيل: المتطلبات والورق والخطوات والحالة الحالية.</span><span class="main-card-more">شوف فيز {c["name"]} ←</span></a>
+    <a class="main-card main-card-jobs" href="/{c["slug"]}/jobs/"><span class="main-card-icon">💼</span><span class="main-card-title">فرص العمل في {c["name"]}</span><span class="main-card-desc">فرص شغل حقيقية في {c["name"]} بالمرتب وشروط الأجانب وطريقة التقديم القانونية.</span><span class="main-card-more">شوف فرص عمل {c["name"]} ←</span></a>
+    <a class="main-card main-card-scholarships" href="/{c["slug"]}/scholarships/"><span class="main-card-icon">🎓</span><span class="main-card-title">المنح الدراسية في {c["name"]}</span><span class="main-card-desc">منح كاملة وجزئية في {c["name"]} بشروط الأهلية وآخر معاد وطريقة التقديم.</span><span class="main-card-more">شوف منح {c["name"]} ←</span></a>
+  </div></section>
   <section class="section"><h2>عن {c["name"]}</h2><p>{c["overview"]}</p></section>
-  <section class="section"><h2>🧭 طرق السفر والهجرة إلى {c["name"]}</h2>{visa_cards(c)}</section>
+  <section class="section" id="immigration-{c["slug"]}"><h2>🌍 هجرة {c["name"]} — كل أنواع الفيز</h2>{visa_cards(c)}</section>
   {extra}
+  {country_opportunities_preview(c, "jobs")}
+  {country_opportunities_preview(c, "scholarships")}
   <section class="section two-col">
     <div><h2>📍 أشهر الأماكن</h2><ul class="check-list">{places}</ul></div>
     <div><h2>💰 المعيشة والمرتبات</h2><p>{c["cost"]}</p></div>
@@ -2961,13 +3001,23 @@ OPPORTUNITIES = [
 
 def build_opportunities():
     for section, hub_title, icon, intro in [
-        ("jobs", "فرص شغل حقيقية", "💼",
+        ("jobs", "فرص العمل", "💼",
          "فرص شغل حقيقية بنراجعها من المصدر الرسمي قبل النشر: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. بنلف على الـ12 دولة كلها — أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا — وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها."),
         ("scholarships", "منح دراسية", "🎓",
          "منح دراسية كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه بالظبط، آخر معاد، وطريقة التقديم خطوة بخطوة. بنلف على الـ12 دولة كلها وفي كل المجالات: طب وهندسة وزراعة وتقنية وإدارة وغيرها.")]:
         items = [o for o in OPPORTUNITIES if o["section"] == section]
+        countries_f = sorted({(o["country_slug"], o["flag"]+" "+o["country"]) for o in items})
+        fields_f = sorted({o["field"] for o in items})
+        filter_html = ('<div class="opp-filters" data-opp-filters>'
+          '<div class="opp-filter-row"><span class="opp-filter-label">الدولة:</span>'
+          '<button type="button" class="opp-chip is-active" data-filter-country="all">كل الدول</button>'
+          + "".join(f'<button type="button" class="opp-chip" data-filter-country="{cs}">{cn}</button>' for cs, cn in countries_f)
+          + '</div><div class="opp-filter-row"><span class="opp-filter-label">المجال:</span>'
+          '<button type="button" class="opp-chip is-active" data-filter-field="all">كل المجالات</button>'
+          + "".join(f'<button type="button" class="opp-chip" data-filter-field="{f}">{f}</button>' for f in fields_f)
+          + '</div><p class="opp-empty" hidden>مفيش نتائج مطابقة للفلتر ده دلوقتي — جرّب دولة أو مجال تاني، وبنضيف فرص جديدة كل يوم.</p></div>')
         cards = "".join(
-            f'<a class="news-card update-card" href="/{section}/{o["slug"]}/">'
+            f'<a class="news-card update-card opp-card" data-country="{o["country_slug"]}" data-field="{o["field"]}" href="/{section}/{o["slug"]}/">'
             f'<span class="update-date">{o["flag"]} {o["country"]} — {o["field"]}</span>'
             f'<p><strong>{o["title"]}</strong></p><p>{o["pay"]}</p>'
             f'<p>⏰ آخر معاد: {o["deadline"]}</p><span>اقرأ التفاصيل وطريقة التقديم ←</span></a>'
@@ -2977,6 +3027,7 @@ def build_opportunities():
   <nav class="breadcrumb"><a href="/">الرئيسية</a> ← {hub_title}</nav>
   <section class="section"><h1>{icon} {hub_title}</h1><p>{intro}</p>
   <p class="note">كل فرصة هنا متأكدين منها من المصدر الرسمي وتاريخ التأكد مكتوب في صفحتها. ما تدفعش فلوس لأي وسيط عشان وظيفة أو منحة — التقديم الرسمي من اللينك اللي في الصفحة.</p>
+  {filter_html}
   <div class="news-grid">{cards}</div></section>
 </div>"""
         ALL_PATHS.append(page(f"/{section}/", hub_title, intro[:200], body, active=f"/{section}/"))
@@ -2999,6 +3050,88 @@ def build_opportunities():
 </div>"""
             ALL_PATHS.append(page(f'/{section}/{o["slug"]}/', o["title"], o["summary"][:200], body, active=f"/{section}/"))
 
+
+def opp_card(o):
+    return (f'<a class="news-card update-card opp-card" data-country="{o["country_slug"]}" data-field="{o["field"]}" href="/{o["section"]}/{o["slug"]}/">'
+            f'<span class="update-date">{o["flag"]} {o["country"]} — {o["field"]}</span>'
+            f'<p><strong>{o["title"]}</strong></p><p>{o["pay"]}</p>'
+            f'<p>⏰ آخر معاد: {o["deadline"]}</p><span>اقرأ التفاصيل وطريقة التقديم ←</span></a>')
+
+def country_opportunities_preview(c, section):
+    items = [o for o in OPPORTUNITIES if o["section"] == section and o["country_slug"] == c["slug"]]
+    icon, label = ("💼", f'فرص العمل في {c["name"]}') if section == "jobs" else ("🎓", f'المنح الدراسية في {c["name"]}')
+    if items:
+        inner = f'<div class="news-grid">{"".join(opp_card(o) for o in items)}</div>'
+    else:
+        inner = (f'<div class="soon-box"><p>لسه بنجهّز أول {"فرص عمل" if section=="jobs" else "منح دراسية"} حقيقية ومتأكد منها من المصدر الرسمي في {c["name"]} — جاي قريباً. '
+                 f'تابعنا وهننشرها هنا أول ما تجهز، وشوف في نفس الوقت <a href="/{section}/">كل {"فرص العمل" if section=="jobs" else "المنح الدراسية"} في الـ12 دولة</a>.</p></div>')
+    return (f'<section class="section" id="{section}-{c["slug"]}"><h2>{icon} {label}</h2>{inner}'
+            f'<p class="socials"><a href="/{c["slug"]}/{section}/">{icon} ادخل قسم {label} ←</a></p></section>')
+
+def build_country_opportunity_pages():
+    for slug in ORDER:
+        c = next(x for x in COUNTRIES if x["slug"] == slug)
+        for section in ("jobs", "scholarships"):
+            icon, label = ("💼", f'فرص العمل في {c["name"]}') if section == "jobs" else ("🎓", f'المنح الدراسية في {c["name"]}')
+            items = [o for o in OPPORTUNITIES if o["section"] == section and o["country_slug"] == slug]
+            fields_f = sorted({o["field"] for o in items})
+            filter_html = ""
+            if items:
+                filter_html = ('<div class="opp-filters" data-opp-filters><div class="opp-filter-row">'
+                    '<span class="opp-filter-label">المجال:</span>'
+                    '<button type="button" class="opp-chip is-active" data-filter-field="all">كل المجالات</button>'
+                    + "".join(f'<button type="button" class="opp-chip" data-filter-field="{f}">{f}</button>' for f in fields_f)
+                    + '</div><p class="opp-empty" hidden>مفيش نتائج في المجال ده دلوقتي.</p></div>')
+                inner = filter_html + f'<div class="news-grid">{"".join(opp_card(o) for o in items)}</div>'
+            else:
+                inner = (f'<div class="soon-box"><p>جاي قريباً — بنراجع دلوقتي أول {"فرص عمل" if section=="jobs" else "منح دراسية"} في {c["name"]} من المصادر الرسمية، وهننشرها هنا بالمرتب أو التمويل وطريقة التقديم خطوة بخطوة أول ما نتأكد منها.</p>'
+                         f'<p class="socials"><a href="/{section}/">شوف كل {"فرص العمل" if section=="jobs" else "المنح الدراسية"} في الـ12 دولة</a> '
+                         f'<a href="{YT}" target="_blank" rel="noopener">{YT_SVG} اشترك في اليوتيوب</a></p></div>')
+            body = f"""
+<section class="country-hero small-hero" style="{hero_style(c)}">
+  <div class="container"><div class="country-hero-flag">{c["flag"]}</div>
+  <h1>{icon} {label}</h1><p>{c["tagline"]}</p></div>
+</section>
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← <a href="/{slug}/">{c["name"]}</a> ← {label}</nav>
+  <nav class="country-tabs" aria-label="أقسام {c["name"]}">
+    <a href="/{slug}/#immigration-{slug}">🌍 هجرة {c["name"]}</a>
+    <a class="{'active' if section=='jobs' else ''}" href="/{slug}/jobs/">💼 فرص العمل في {c["name"]}</a>
+    <a class="{'active' if section=='scholarships' else ''}" href="/{slug}/scholarships/">🎓 المنح الدراسية في {c["name"]}</a>
+  </nav>
+  <section class="section"><h2>{icon} {label}</h2>
+  <p>{'فرص شغل حقيقية في ' + c["name"] + ' بنراجعها من المصدر الرسمي: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها.' if section=='jobs' else 'منح دراسية في ' + c["name"] + ' كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه، آخر معاد، وطريقة التقديم خطوة بخطوة. كل المجالات.'}</p>
+  {inner}</section>
+</div>"""
+            ALL_PATHS.append(page(f"/{slug}/{section}/", label,
+                f"{label}: {'فرص شغل حقيقية بالمرتب وطريقة التقديم القانونية' if section=='jobs' else 'منح كاملة وجزئية بشروط الأهلية وطريقة التقديم'} في {c['name']} من المصدر الرسمي.",
+                body, active=f"/{section}/"))
+
+def build_immigration_hub():
+    ordered = [next(c for c in COUNTRIES if c["slug"] == s) for s in ORDER]
+    cards = "".join(country_card(c) for c in ordered)
+    body = f'''
+<section class="country-hero" style="background:linear-gradient(135deg,#0b1f3a,#14508c)">
+  <div class="container">
+    <div class="country-hero-flag">🌍</div>
+    <h1>قسم الهجرة</h1>
+    <p>كل أنواع الفيز في 12 دولة، مفصّصة حتة حتة ومشروحة بالتفصيل من المصدر الرسمي.</p>
+  </div>
+</section>
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← الهجرة</nav>
+  <section class="section"><h2>🌍 الهجرة والسفر — اختار الدولة</h2>
+  <p>دوس على أي دولة وهتلاقي كل طرقها: فيزا عمل، سياحة وزيارة، دراسة، هجرة بالنقاط، لم شمل وجواز وخطوبة، استثمار وريادة أعمال، وأي فيزا خاصة البلد عاملاها — كل واحدة ليها صفحتها بالمواصفات والمتطلبات والورق المطلوب والخطوات واحدة واحدة والرسوم والحالة الحالية أول بأول.</p>
+  <div class="countries-grid">{cards}</div></section>
+  <section class="section"><h2>أقسام الموقع التانية</h2>
+  <div class="main-cards">
+    <a class="main-card main-card-jobs" href="/jobs/"><span class="main-card-icon">💼</span><span class="main-card-title">فرص العمل</span><span class="main-card-desc">فرص شغل حقيقية بالمرتب وطريقة التقديم القانونية في الـ12 دولة.</span><span class="main-card-more">شوف فرص العمل ←</span></a>
+    <a class="main-card main-card-scholarships" href="/scholarships/"><span class="main-card-icon">🎓</span><span class="main-card-title">المنح الدراسية</span><span class="main-card-desc">منح كاملة وجزئية 50% على الأقل في الـ12 دولة وكل المجالات.</span><span class="main-card-more">شوف المنح الدراسية ←</span></a>
+  </div></section>
+</div>'''
+    ALL_PATHS.append(page("/immigration/", "قسم الهجرة — كل أنواع الفيز في 12 دولة",
+        "قسم الهجرة في ماظا حول العالم: كل أنواع الفيز في أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا، بالمتطلبات والورق والخطوات.",
+        body, active="/immigration/"))
 
 # ----------------------------------------- smart assistant search index --
 # Mohamed's floating assistant searches ONLY this site's verified pages.
@@ -3088,6 +3221,9 @@ def build_assistant_index():
                               p["fees"], p["time"], p["source_name"]]),
                     "visa")
 
+    add("قسم الهجرة — كل أنواع الفيز في 12 دولة", "/immigration/", "", "كل الدول", "🌍", "🌍 الهجرة",
+        "كل أنواع الفيز في أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا: عمل وسياحة ودراسة وهجرة ولم شمل واستثمار.",
+        "هجرة فيز كل أنواع الفيز الدول قسم الهجرة", "immigration")
     add("فرص شغل حقيقية في 12 دولة", "/jobs/", "", "كل الدول", "💼", "💼 فرص شغل",
         "فرص شغل حقيقية متأكد منها من المصدر الرسمي في أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا، كل المجالات طب وتمريض وهندسة وزراعة وصناعة وتقنية، بالمرتب وطريقة التقديم.",
         "فرص شغل وظائف عمل مرتب تقديم أجانب تصريح عمل كفالة", "jobs")
@@ -3099,6 +3235,14 @@ def build_assistant_index():
             "💼 فرص شغل" if o["section"]=="jobs" else "🎓 منح دراسية",
             o["summary"], " ".join([o["title"],o["country"],o["field"],o["pay"],o["deadline"]," ".join(o["eligibility"])," ".join(o["steps"]),o["source_name"]]),
             o["section"])
+    for slug in ORDER:
+        c = by_slug[slug]
+        add(f'فرص العمل في {c["name"]}', f'/{slug}/jobs/', slug, c["name"], c["flag"], "💼 فرص شغل",
+            f'فرص شغل حقيقية في {c["name"]} بالمرتب وطريقة التقديم القانونية من المصدر الرسمي.',
+            f'فرص عمل شغل وظائف {c["name"]} مرتب تقديم', "jobs")
+        add(f'المنح الدراسية في {c["name"]}', f'/{slug}/scholarships/', slug, c["name"], c["flag"], "🎓 منح دراسية",
+            f'منح دراسية كاملة وجزئية في {c["name"]} بشروط الأهلية وآخر معاد وطريقة التقديم.',
+            f'منح دراسية منحة ممولة {c["name"]} دراسة تقديم', "scholarships")
     add("اتصل بنا", "/contact/", "", "ماظا حول العالم", "🌍", "تواصل",
         "تواصل مع ماظا حول العالم عن طريق فيسبوك ويوتيوب وانستجرام.",
         "اتصل بنا تواصل فيسبوك يوتيوب انستجرام سؤال", "static")
@@ -3156,9 +3300,11 @@ if __name__ == "__main__":
     COUNTRIES[:] = [c for c in COUNTRIES if c["slug"] in ORDER]
     assistant_entries = build_assistant_index()
     build_home()
+    build_immigration_hub()
     for s in ORDER:
         build_country(next(c for c in COUNTRIES if c["slug"] == s))
     build_static_pages()
     build_opportunities()
+    build_country_opportunity_pages()
     build_sitemap_robots()
     print(f"Built {len(ALL_PATHS)} pages + {assistant_entries} assistant index entries")
