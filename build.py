@@ -2477,6 +2477,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1017360497503097/"},
     "/canada/visa-express-entry/": {"youtube": "https://www.youtube.com/watch?v=MOh71qO2DQg",
                                     "facebook": "https://facebook.com/reel/1662608858604744/"},
+    "/australia/visa-189/": {"youtube": "https://www.youtube.com/watch?v=18mrxa66jHI",
+                             "facebook": "https://facebook.com/reel/1213272041128736/"},
 }
 
 def _yt_id(value):
