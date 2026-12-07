@@ -2595,23 +2595,11 @@ def header(active=""):
     for s in ORDER:
         c = next(x for x in COUNTRIES if x["slug"] == s)
         is_active = " active" if active == f"/{s}/" else ""
-        items = (f'<a class="cat-item cat-overview" href="/{s}/">'
-                 f'<span class="cat-item-icon">{c["flag"]}</span>'
-                 f'<span>نظرة عامة على {c["name"]}</span></a>')
-        for vslug, vname, vicon in VISA_TYPES:
-            items += (f'<a class="cat-item" href="/{s}/{vslug}/">'
-                      f'<span class="cat-item-icon">{vicon}</span>'
-                      f'<span>{vname} {c["name"]}</span></a>')
-        menu_cls = "cat-menu"
-        if s in VISA_GROUPS:  # grouped list of every individual visa type
-            items += dropdown_items(s)
-            menu_cls = "cat-menu cat-menu-wide"
+        # Mohamed 2026-12-07: NO visa dropdown on country chips — tapping
+        # a country goes straight to its gateway page (هجرة/عمل/دراسة).
         chips += (f'<div class="cat" data-country="{s}">'
-                  f'<button type="button" class="cat-chip{is_active}" '
-                  f'aria-haspopup="true" aria-expanded="false">'
-                  f'<span class="cat-flag">{c["flag"]}</span> {c["name"]} '
-                  f'<span class="cat-arrow">▾</span></button>'
-                  f'<div class="{menu_cls}" role="menu">{items}</div></div>')
+                  f'<a class="cat-chip{is_active}" href="/{s}/">'
+                  f'<span class="cat-flag">{c["flag"]}</span> {c["name"]}</a></div>')
     return ticker() + f'''<header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="/">🌍 {SITE}</a>
@@ -2767,7 +2755,7 @@ def build_country(c):
     places = "".join(f"<li>{p}</li>" for p in c["places"])
     extra = all_visas_section(c) if c["slug"] in VISA_GROUPS else ""
     body = f'''
-<section class="country-hero" style="{hero_style(c)}">
+<section class="country-hero gateway-hero" style="{hero_style(c)}">
   <div class="container">
     <div class="country-hero-flag">{c["flag"]}</div>
     <h1>{c["flag"]} {c["name"]}</h1>
