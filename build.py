@@ -3011,6 +3011,9 @@ OPPORTUNITIES = [
   warn="⚠️ المعاد قريب جداً لبعض الكورسات (8 ديسمبر 2026) — لو كورسك معاده كده وملفك مش جاهز، ركّز على كورس معاده 6 يناير 2027 أو جهّز نفسك للسنة الجاية. المنحة ما بتغطيش رسم تقديم الجامعة نفسه."),
 ]
 
+from opportunities_data import SEED_OPPORTUNITIES
+OPPORTUNITIES.extend(SEED_OPPORTUNITIES)
+
 def build_opportunities():
     for section, hub_title, icon, intro in [
         ("jobs", "فرص العمل", "💼",
