@@ -2516,6 +2516,8 @@ WALKTHROUGH = {
                              "facebook": "https://facebook.com/reel/1213272041128736/"},
     "/canada/visa-visitor/": {"youtube": "https://www.youtube.com/watch?v=0RVW8pufFqc",
                               "facebook": "https://facebook.com/reel/2254636408814512/"},
+    "/scholarships/gates-cambridge-2027/": {"youtube": "https://www.youtube.com/watch?v=tU7AcxAK9mk",
+                              "facebook": "https://facebook.com/reel/1738917177825580/"},
 }
 
 def _yt_id(value):
