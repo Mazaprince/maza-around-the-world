@@ -2479,6 +2479,8 @@ WALKTHROUGH = {
                                     "facebook": "https://facebook.com/reel/1662608858604744/"},
     "/australia/visa-189/": {"youtube": "https://www.youtube.com/watch?v=18mrxa66jHI",
                              "facebook": "https://facebook.com/reel/1213272041128736/"},
+    "/canada/visa-visitor/": {"youtube": "https://www.youtube.com/watch?v=0RVW8pufFqc",
+                              "facebook": "https://facebook.com/reel/2254636408814512/"},
 }
 
 def _yt_id(value):
