@@ -247,3 +247,35 @@
   else if (reduced.addListener) reduced.addListener(start);
   start();
 })();
+
+// Jobs / scholarships filters by country + field.
+(function () {
+  var wrap = document.querySelector('[data-opp-filters]');
+  if (!wrap) return;
+  var country = 'all', field = 'all';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.opp-card'));
+  var empty = wrap.querySelector('.opp-empty');
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = (country === 'all' || card.dataset.country === country) &&
+               (field === 'all' || card.dataset.field === field);
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown !== 0;
+  }
+  wrap.addEventListener('click', function (e) {
+    var btn = e.target.closest('.opp-chip');
+    if (!btn) return;
+    if (btn.dataset.filterCountry !== undefined) {
+      country = btn.dataset.filterCountry;
+      wrap.querySelectorAll('[data-filter-country]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+    }
+    if (btn.dataset.filterField !== undefined) {
+      field = btn.dataset.filterField;
+      wrap.querySelectorAll('[data-filter-field]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+    }
+    apply();
+  });
+})();
