@@ -2,7 +2,21 @@
 // Free no-key API: open.er-api.com (ExchangeRate-API open access, daily rates).
 (function () {
   var strip = document.querySelector('.currency-strip');
-  if (!strip) return;
+  if (!strip) {
+    var CUR = [['EGP','🇪🇬','جنيه مصري','54.00'],['SAR','🇸🇦','ريال سعودي','3.75'],['AED','🇦🇪','درهم إماراتي','3.673'],['KWD','🇰🇼','دينار كويتي','0.309'],['QAR','🇶🇦','ريال قطري','3.64'],['EUR','🇪🇺','يورو','0.920'],['GBP','🇬🇧','جنيه إسترليني','0.770'],['CAD','🇨🇦','دولار كندي','1.42'],['AUD','🇦🇺','دولار أسترالي','1.52'],['MAD','🇲🇦','درهم مغربي','10.15'],['TND','🇹🇳','دينار تونسي','3.09'],['DZD','🇩🇿','دينار جزائري','138.5'],['JOD','🇯🇴','دينار أردني','0.709'],['IQD','🇮🇶','دينار عراقي','1,517'],['CHF','🇨🇭','فرنك سويسري','0.852'],['SEK','🇸🇪','كرونة سويدية','10.32'],['NZD','🇳🇿','دولار نيوزيلندي','1.85'],['TRY','🇹🇷','ليرة تركية','51.03'],['OMR','🇴🇲','ريال عماني','0.384'],['BHD','🇧🇭','دينار بحريني','0.376'],['LYD','🇱🇾','دينار ليبي','6.48'],['SDG','🇸🇩','جنيه سوداني','454'],['LBP','🇱🇧','ليرة لبنانية','89,500'],['YER','🇾🇪','ريال يمني','236']];
+    var chips = '<div class="currency-chip metal-chip"><span class="cur-name">🥇 ذهب — أونصة</span><span class="cur-val">$<span data-metal="XAU">3,759</span></span><span class="cur-code">GOLD / OZ</span></div>'
+      + '<div class="currency-chip metal-chip"><span class="cur-name">🥇 ذهب — جرام عيار 24</span><span class="cur-val">$<span data-metal="XAU_G">120.86</span></span><span class="cur-code">GOLD / GRAM</span></div>'
+      + '<div class="currency-chip metal-chip"><span class="cur-name">🥈 فضة — أونصة</span><span class="cur-val">$<span data-metal="XAG">44.96</span></span><span class="cur-code">SILVER / OZ</span></div>'
+      + '<div class="currency-chip metal-chip"><span class="cur-name">🥈 فضة — جرام</span><span class="cur-val">$<span data-metal="XAG_G">1.45</span></span><span class="cur-code">SILVER / GRAM</span></div>'
+      + CUR.map(function (c) { return '<div class="currency-chip"><span class="cur-name">' + c[1] + ' ' + c[2] + '</span><span class="cur-val">1$ = <span data-cur="' + c[0] + '">' + c[3] + '</span></span><span class="cur-code">' + c[0] + '</span></div>'; }).join('');
+    strip = document.createElement('section');
+    strip.className = 'currency-strip';
+    strip.setAttribute('aria-label', 'أسعار العملات والذهب والفضة مقابل الدولار');
+    strip.innerHTML = '<div class="container"><h2>💱 أسعار العملات والذهب والفضة مقابل الدولار الأمريكي</h2>'
+      + '<p class="currency-note"><span class="currency-updated">آخر تحديث: 8 ديسمبر 2026</span> — الأسعار استرشادية وبتتغير على مدار اليوم، وسعر البنك أو الصرافة أو محل الذهب ممكن يختلف شوية (المصنعية والضرايب مش محسوبة).</p>'
+      + '<div class="currency-row">' + chips + '</div></div>';
+    document.body.appendChild(strip);
+  }
   var KEY = 'maza-rates-v1', TTL = 6 * 60 * 60 * 1000;
 
   function fmt(v) {

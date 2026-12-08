@@ -313,3 +313,6 @@
     if (openCat) position(openCat);
   }, { passive: true });
 })();
+
+// Sticky currency strip on every page (2026-12-08)
+(function(){if(!document.querySelector('script[src*="currency.js"]')){var s=document.createElement('script');s.src='/assets/js/currency.js';s.defer=true;document.body.appendChild(s);}})();

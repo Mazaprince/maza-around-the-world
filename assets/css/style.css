@@ -462,3 +462,21 @@ body{padding-bottom:88px}
 .currency-chip .cur-val{display:block;font-weight:900;font-size:1.05rem;color:#ffd75e;direction:ltr}
 .currency-chip .cur-code{display:block;font-size:.72rem;opacity:.7;direction:ltr}
 .currency-chip.metal-chip{background:rgba(255,215,94,.14);border-color:rgba(255,215,94,.45)}
+/* sticky currency strip (Mohamed 2026-12-08): fixed bottom, follows scroll */
+:root{--strip-h:118px}
+body{padding-bottom:var(--strip-h)}
+.currency-strip{position:fixed;left:0;right:0;bottom:0;z-index:210;padding:7px 0 5px;box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+.currency-strip h2{display:inline;font-size:.98rem;margin:0 0 0 8px}
+.currency-strip .currency-note{display:inline;font-size:.78rem;margin:0}
+.currency-row{margin-top:5px;padding-bottom:4px;gap:8px}
+.currency-chip{min-width:104px;padding:6px 10px;border-radius:10px}
+.currency-chip .cur-name{font-size:.78rem;white-space:nowrap}
+.currency-chip .cur-val{font-size:.98rem}
+.currency-chip .cur-code{font-size:.66rem}
+.maza-assistant{bottom:calc(var(--strip-h) + 14px)}
+@media(max-width:640px){
+  :root{--strip-h:132px}
+  .currency-strip .currency-note{display:block;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .currency-chip{min-width:96px}
+  .maza-assistant{bottom:calc(var(--strip-h) + 10px)}
+}
