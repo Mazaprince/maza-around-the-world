@@ -150,7 +150,7 @@ def page(path, title, desc, body, active=""):
 <script>(function(){{var t=null;try{{t=localStorage.getItem('maza-theme');}}catch(e){{}}if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.dataset.theme=t;}})();</script>
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261207-menu">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208-tourism">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -3624,6 +3624,10 @@ from tourism_usa_a import REGIONS as _USA_A
 from tourism_usa_b import REGIONS as _USA_B
 from tourism_world_a import REGIONS as _WORLD_A
 from tourism_world_b import REGIONS as _WORLD_B
+from tourism_details_a import DETAILS as _DET_A
+from tourism_details_b import DETAILS as _DET_B
+from tourism_images import IMAGES as TOURISM_IMAGES
+TOURISM_DETAILS = {**_DET_A, **_DET_B}
 TOURISM = {"usa": _USA_A + _USA_B}
 TOURISM.update(_WORLD_A); TOURISM.update(_WORLD_B)
 TOURISM_UNIT = {"usa":"ولاية","canada":"مقاطعة","australia":"ولاية","new-zealand":"منطقة","uk":"منطقة","germany":"ولاية","italy":"منطقة","spain":"منطقة","netherlands":"مقاطعة","portugal":"منطقة","slovenia":"منطقة","slovakia":"منطقة","france":"منطقة","switzerland":"منطقة","ireland":"منطقة","sweden":"منطقة"}
@@ -3641,6 +3645,49 @@ def _tourism_tabs(c, active_tourism=True):
     <a href="/{c['slug']}/scholarships/">🎓 دراسة في {c['name']}</a>
     <a class="{'active' if active_tourism else ''}" href="/{c['slug']}/tourism/">🧳 سياحة في {c['name']}</a>
   </nav>"""
+
+def _photo_card(href, item):
+    im = TOURISM_IMAGES.get(item["slug"], {})
+    img = (f'<img src="{im["img"]}" alt="{html.escape(item["name"])}" loading="lazy" decoding="async" width="800" height="600">'
+           if im.get("img") else "")
+    return (f'<a class="photo-card" href="{href}">{img}<span class="photo-card-body">'
+            f'<h3>{item["name"]}</h3><p>{item["tagline"]}</p>'
+            f'<span class="photo-card-more">شوف التفاصيل والصور والأسعار ←</span></span></a>')
+
+def _detail_page(c, slug, r, item, kind):
+    im = TOURISM_IMAGES.get(item["slug"], {})
+    icon = "📍" if kind == "places" else "🍽️"
+    kind_ar = "أحلى الأماكن" if kind == "places" else "الأكل المشهور"
+    credit = (f'<p class="img-credit">📷 الصورة: <a href="{im["src"]}" target="_blank" rel="noopener">Wikimedia Commons</a>'
+              f'{" — " + html.escape(im["artist"]) if im.get("artist") else ""} ({html.escape(im.get("lic",""))})</p>') if im.get("img") else ""
+    hero = (f'<figure class="detail-hero"><img src="{im["img"]}" alt="{html.escape(item["name"])}" loading="eager" decoding="async" width="800" height="600">{credit}</figure>') if im.get("img") else ""
+    eat_label = "🍽️ كل واشرب ايه هناك" if kind == "places" else "📍 تتاكل فين"
+    body = f"""
+<section class="country-hero small-hero" style="{hero_style(c)}">
+  <div class="container"><div class="country-hero-flag">{c["flag"]}</div>
+  <h1>{icon} {item["name"]}</h1><p>{item["tagline"]} — {r["name"]}، {c["name"]}</p></div>
+</section>
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← <a href="/{slug}/">{c["name"]}</a> ← <a href="/{slug}/tourism/">سياحة {c["name"]}</a> ← <a href="/{slug}/tourism/{r["slug"]}/">{r["name"]}</a> ← {item["name"]}</nav>
+  {_tourism_tabs(c)}
+  {hero}
+  <section class="section"><h2>عن {item["name"]}</h2><p>{item["desc"]}</p></section>
+  <section class="section"><div class="info-box">
+    <p><strong>📍 العنوان / المنطقة:</strong> {item["location"]}</p>
+    <p><strong>💰 الأسعار التقريبية:</strong> {item["price"]}</p>
+    <p><strong>{eat_label}:</strong> {item["eat"]}</p>
+    <p><strong>🗓️ أحسن وقت:</strong> {item["best"]}</p>
+  </div>
+  <p class="note">الأسعار تقريبية للإرشاد وبتتغير حسب الموسم والمكان، اتأكد قبل ما تروح.</p></section>
+  <section class="section"><h2>💡 نصايح عملية</h2>{ul(item["tips"])}</section>
+  {_flights_box(c["name"])}
+  <section class="section"><h2>{kind_ar} التانية في {r["name"]}</h2>
+  <p><a href="/{slug}/tourism/{r["slug"]}/">🧳 ارجع لدليل {r["name"]} كله: الأماكن والأكل بالصور</a></p></section>
+</div>"""
+    ALL_PATHS.append(page(f"/{slug}/tourism/{r['slug']}/{item['slug']}/",
+        f"{item['name']} — {r['name']}، {c['name']}",
+        f"{item['name']} في {r['name']} ({c['name']}): {item['tagline']} — العنوان والأسعار التقريبية والأكل والنصايح.",
+        body, active=f"/{slug}/"))
 
 def build_tourism():
     ordered = [next(c for c in COUNTRIES if c["slug"] == s) for s in ORDER]
@@ -3692,6 +3739,17 @@ def build_tourism():
             f"دليل سياحة {c['name']} {unit} {unit}: أحلى الأماكن والأكل المشهور وأحسن وقت للزيارة ونصايح عملية.",
             body, active=f"/{slug}/"))
         for r in regions:
+            det = TOURISM_DETAILS.get((slug, r["slug"]))
+            if det:
+                places_html = (f'<section class="section"><h2>📍 أحلى الأماكن في {r["name"]} — دوس على أي مكان للتفاصيل</h2>'
+                               f'<div class="photo-grid">' + "".join(_photo_card(f"/{slug}/tourism/{r['slug']}/{i['slug']}/", i) for i in det["places"]) + '</div></section>')
+                food_html = (f'<section class="section"><h2>🍽️ الأكل المشهور في {r["name"]} — دوس على أي أكلة للتفاصيل والأسعار</h2>'
+                             f'<div class="photo-grid">' + "".join(_photo_card(f"/{slug}/tourism/{r['slug']}/{i['slug']}/", i) for i in det["food"]) + '</div></section>'
+                             f'<section class="section"><h2>🎯 ايه اللي يتعمل هناك</h2>{ul(r["do"])}</section>')
+            else:
+                places_html = f'<section class="section"><h2>📍 أحلى الأماكن في {r["name"]}</h2>{ul(r["places"])}</section>'
+                food_html = (f'<section class="section two-col"><div><h2>🍽️ الأكل المشهور</h2>{ul(r["food"])}</div>'
+                             f'<div><h2>🎯 ايه اللي يتعمل هناك</h2>{ul(r["do"])}</div></section>')
             others = "".join(f'<a class="visa-card small" href="/{slug}/tourism/{o["slug"]}/"><span class="visa-icon">🧳</span><span class="visa-name">{o["name"]}</span></a>'
                              for o in regions if o["slug"] != r["slug"])[:4000]
             body = f"""
@@ -3704,11 +3762,8 @@ def build_tourism():
   {_tourism_tabs(c)}
   <section class="section"><h2>عن {r["name"]}</h2><p>{r["intro"]}</p>
   <p><strong>🗓️ أحسن وقت للزيارة:</strong> {r["best"]}</p></section>
-  <section class="section"><h2>📍 أحلى الأماكن في {r["name"]}</h2>{ul(r["places"])}</section>
-  <section class="section two-col">
-    <div><h2>🍽️ الأكل المشهور</h2>{ul(r["food"])}</div>
-    <div><h2>🎯 ايه اللي يتعمل هناك</h2>{ul(r["do"])}</div>
-  </section>
+  {places_html}
+  {food_html}
   <section class="section"><h2>💡 نصايح عملية</h2>{ul(r["tips"])}</section>
   {_flights_box(c["name"])}
   <section class="section"><h2>مناطق تانية في {c["name"]}</h2><div class="visa-grid">{others}</div></section>
@@ -3718,6 +3773,10 @@ def build_tourism():
             ALL_PATHS.append(page(f"/{slug}/tourism/{r['slug']}/", f"السياحة في {r['name']} — {c['name']}",
                 f"السياحة في {r['name']} في {c['name']}: أحلى الأماكن والأكل المشهور وايه اللي يتعمل وأحسن وقت للزيارة ونصايح عملية.",
                 body, active=f"/{slug}/"))
+            if det:
+                for kind in ("places", "food"):
+                    for item in det[kind]:
+                        _detail_page(c, slug, r, item, kind)
 
 # ----------------------------------------- smart assistant search index --
 # Mohamed's floating assistant searches ONLY this site's verified pages.
@@ -3838,6 +3897,12 @@ def build_assistant_index():
         for r in TOURISM.get(slug, []):
             add(f'السياحة في {r["name"]} — {c["name"]}', f'/{slug}/tourism/{r["slug"]}/', slug, c["name"], c["flag"], "🧳 سياحة",
                 r["intro"], " ".join([r["name"], r["capital"], r["intro"], " ".join(r["places"]), " ".join(r["food"]), " ".join(r["do"]), r["best"], "سياحة سفر أماكن أكل رحلة"]), "tourism")
+            det = TOURISM_DETAILS.get((slug, r["slug"]))
+            if det:
+                for kind in ("places", "food"):
+                    for i in det[kind]:
+                        add(f'{i["name"]} — {r["name"]}، {c["name"]}', f'/{slug}/tourism/{r["slug"]}/{i["slug"]}/', slug, c["name"], c["flag"], "🧳 سياحة",
+                            i["tagline"], " ".join([i["name"], i["desc"], i["location"], i["price"], "سياحة أكل أسعار عنوان"]), "tourism")
     add("قسم السياحة — كل دولة بمناطقها", "/tourism/", "", "كل الدول", "🧳", "🧳 سياحة",
         "سياحة 16 دولة منطقة منطقة: أمريكا بخمسين ولاية، وكندا وأستراليا وأوروبا بأحلى الأماكن والأكل المشهور وأحسن وقت للزيارة.",
         "سياحة سفر رحلات أماكن أكل تذاكر طيران كل الدول مناطق", "tourism")
