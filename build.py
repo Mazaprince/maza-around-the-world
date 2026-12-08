@@ -3793,7 +3793,7 @@ def build_flights():
 </div>
 <script>window.AIRPORT_LANG='ar';</script>
 <script src="/assets/js/airports.js?v=20261208"></script>
-<script src="/assets/js/airport-search.js?v=20261208"></script>
+<script src="/assets/js/airport-search.js?v=20261208c"></script>
 <script>
 (function () {
   var form = document.getElementById('flights-form');
