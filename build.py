@@ -112,6 +112,7 @@ def footer():
       <a href="/immigration/">🌍 الهجرة — كل أنواع الفيز</a>
       <a href="/jobs/">💼 فرص العمل</a>
       <a href="/scholarships/">🎓 المنح الدراسية</a>
+      <a href="/tourism/">🧳 السياحة — كل دولة بمناطقها</a>
       <a href="/about/">من نحن</a>
       <a href="/privacy/">سياسة الخصوصية</a>
       <a href="/disclaimer/">إخلاء المسؤولية</a>
@@ -825,6 +826,7 @@ def build_country(c):
     <a class="active" href="/{c["slug"]}/immigration/">🌍 هجرة {c["name"]}</a>
     <a href="/{c["slug"]}/jobs/">💼 عمل في {c["name"]}</a>
     <a href="/{c["slug"]}/scholarships/">🎓 دراسة في {c["name"]}</a>
+    <a href="/{c["slug"]}/tourism/">🧳 سياحة في {c["name"]}</a>
   </nav>
   <section class="section"><h2>عن {c["name"]}</h2><p>{c["overview"]}</p></section>
   <section class="section"><h2>🌍 كل أنواع فيز {c["name"]}</h2>{visa_cards(c)}</section>
@@ -3064,7 +3066,9 @@ def header(active=""):
             f'<a class="cat-item" role="menuitem" href="/{s}/jobs/">'
             f'<span class="cat-item-icon">💼</span>عمل في {n}</a>'
             f'<a class="cat-item" role="menuitem" href="/{s}/scholarships/">'
-            f'<span class="cat-item-icon">🎓</span>دراسة في {n}</a></div>')
+            f'<span class="cat-item-icon">🎓</span>دراسة في {n}</a>'
+            f'<a class="cat-item" role="menuitem" href="/{s}/tourism/">'
+            f'<span class="cat-item-icon">🧳</span>سياحة في {n}</a></div>')
         chips += (f'<div class="cat" data-country="{s}">'
                   f'<a class="cat-chip{is_active}" href="/{s}/" aria-haspopup="true" aria-expanded="false">'
                   f'<span class="cat-flag">{c["flag"]}</span> {n}'
@@ -3191,20 +3195,20 @@ def build_home():
   <div class="hero-slides" aria-hidden="true">{hero_slides}</div>
   <div class="container hero-content">
     <h1>🌍 {SITE}</h1>
-    <p class="hero-sub">اختار الدولة اللي عايزها، وجواها هتلاقي 3 أقسام: <strong>🌍 هجرة</strong> بكل أنواع فيزها، <strong>💼 عمل</strong> بفرص الشغل المتاحة فيها، و<strong>🎓 دراسة</strong> بالمنح الدراسية اللي فيها — كله مشروح بالتفصيل وبالمصري، ومن المصدر الرسمي على طول.</p>
+    <p class="hero-sub">اختار الدولة اللي عايزها، وجواها هتلاقي 4 أقسام: <strong>🌍 هجرة</strong> بكل أنواع فيزها، <strong>💼 عمل</strong> بفرص الشغل المتاحة فيها، و<strong>🎓 دراسة</strong> بالمنح الدراسية اللي فيها، و<strong>🧳 سياحة</strong> بكل ولاية ومنطقة وأحلى أماكنها وأكلها — كله مشروح بالتفصيل وبالمصري، ومن المصدر الرسمي على طول.</p>
     <p class="hero-cta">
       <a class="btn btn-gold" href="#countries">اختار دولتك</a>
       <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">{YT_SVG} شوف فيديوهاتنا</a>
     </p>
     <div class="hero-stats">
-      <span>🗺️ 16 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span>
+      <span>🗺️ 16 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span><span>🧳 سياحة بكل المناطق</span>
     </div>
     <div class="hero-dots" role="group" aria-label="خلفيات الصفحة الرئيسية">{hero_dots}</div>
   </div>
 </section>
 <section class="section container" id="countries">
   <h2>🗺️ اختار الدولة</h2>
-  <p>دوس على أي دولة، وجواها هتلاقي: هجرة الدولة دي بكل فيزها، فرص العمل المتاحة فيها، والمنح الدراسية اللي فيها.</p>
+  <p>دوس على أي دولة، وجواها هتلاقي: هجرة الدولة دي بكل فيزها، فرص العمل المتاحة فيها، المنح الدراسية اللي فيها، وسياحتها منطقة منطقة بأحلى الأماكن والأكل.</p>
   <div class="countries-grid">{cards}</div>
 </section>
 <div class="container">
@@ -3241,6 +3245,7 @@ def build_country(c):
     <a class="main-card main-card-immigration" href="/{c["slug"]}/immigration/"><span class="main-card-icon">🌍</span><span class="main-card-title">هجرة {c["name"]}</span><span class="main-card-desc">كل أنواع فيز {c["name"]} مشروحة بالتفصيل: المتطلبات والورق والخطوات والحالة الحالية.</span><span class="main-card-more">شوف فيز {c["name"]} ←</span></a>
     <a class="main-card main-card-jobs" href="/{c["slug"]}/jobs/"><span class="main-card-icon">💼</span><span class="main-card-title">عمل في {c["name"]}</span><span class="main-card-desc">كل فرص العمل المتاحة حالياً في {c["name"]} بجميع أقسامها، بالمرتب وشروط الأجانب وطريقة التقديم القانونية.</span><span class="main-card-more">شوف فرص عمل {c["name"]} ←</span></a>
     <a class="main-card main-card-scholarships" href="/{c["slug"]}/scholarships/"><span class="main-card-icon">🎓</span><span class="main-card-title">دراسة في {c["name"]}</span><span class="main-card-desc">كل المنح الدراسية في {c["name"]}، كاملة وجزئية، بشروط الأهلية وآخر معاد وطريقة التقديم.</span><span class="main-card-more">شوف منح {c["name"]} ←</span></a>
+    <a class="main-card main-card-tourism" href="/{c["slug"]}/tourism/"><span class="main-card-icon">🧳</span><span class="main-card-title">سياحة في {c["name"]}</span><span class="main-card-desc">اكتشف {c["name"]} منطقة منطقة: أحلى الأماكن والأكل المشهور وايه اللي يتعمل وأحسن وقت للزيارة.</span><span class="main-card-more">اكتشف سياحة {c["name"]} ←</span></a>
   </div></section>
 </div>'''
     ALL_PATHS.append(page(f'/{c["slug"]}/', f'الهجرة والسفر إلى {c["name"]}',
@@ -3257,6 +3262,7 @@ def build_country(c):
     <a class="active" href="/{c["slug"]}/immigration/">🌍 هجرة {c["name"]}</a>
     <a href="/{c["slug"]}/jobs/">💼 عمل في {c["name"]}</a>
     <a href="/{c["slug"]}/scholarships/">🎓 دراسة في {c["name"]}</a>
+    <a href="/{c["slug"]}/tourism/">🧳 سياحة في {c["name"]}</a>
   </nav>
   <section class="section"><h2>عن {c["name"]}</h2><p>{c["overview"]}</p></section>
   <section class="section"><h2>🌍 كل أنواع فيز {c["name"]}</h2>{visa_cards(c)}</section>
@@ -3573,6 +3579,7 @@ def build_country_opportunity_pages():
     <a href="/{slug}/immigration/">🌍 هجرة {c["name"]}</a>
     <a class="{'active' if section=='jobs' else ''}" href="/{slug}/jobs/">💼 عمل في {c["name"]}</a>
     <a class="{'active' if section=='scholarships' else ''}" href="/{slug}/scholarships/">🎓 دراسة في {c["name"]}</a>
+    <a href="/{slug}/tourism/">🧳 سياحة في {c["name"]}</a>
   </nav>
   <section class="section"><h2>{icon} {label}</h2>
   <p>{'فرص شغل حقيقية في ' + c["name"] + ' بنراجعها من المصدر الرسمي: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها.' if section=='jobs' else 'منح دراسية في ' + c["name"] + ' كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه، آخر معاد، وطريقة التقديم خطوة بخطوة. كل المجالات.'}</p>
@@ -3607,6 +3614,110 @@ def build_immigration_hub():
     ALL_PATHS.append(page("/immigration/", "قسم الهجرة — كل أنواع الفيز في 16 دولة",
         "قسم الهجرة في ماظا حول العالم: كل أنواع الفيز في أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا، بالمتطلبات والورق والخطوات.",
         body, active="/immigration/"))
+
+
+# ------------------------------------------------------------- tourism --
+# Mohamed 2026-12-08: tourism for ALL 16 countries, each split into its
+# states/provinces/regions. Phase 1: USA all 50 states + top 6 regions
+# for each other country; remaining regions added in later phases.
+from tourism_usa_a import REGIONS as _USA_A
+from tourism_usa_b import REGIONS as _USA_B
+from tourism_world_a import REGIONS as _WORLD_A
+from tourism_world_b import REGIONS as _WORLD_B
+TOURISM = {"usa": _USA_A + _USA_B}
+TOURISM.update(_WORLD_A); TOURISM.update(_WORLD_B)
+TOURISM_UNIT = {"usa":"ولاية","canada":"مقاطعة","australia":"ولاية","new-zealand":"منطقة","uk":"منطقة","germany":"ولاية","italy":"منطقة","spain":"منطقة","netherlands":"مقاطعة","portugal":"منطقة","slovenia":"منطقة","slovakia":"منطقة","france":"منطقة","switzerland":"منطقة","ireland":"منطقة","sweden":"منطقة"}
+# total real regions per country (for honest phase reporting on hubs)
+TOURISM_TOTAL = {"usa":50,"canada":13,"australia":8,"new-zealand":16,"uk":4,"germany":16,"italy":20,"spain":19,"netherlands":12,"portugal":20,"slovenia":12,"slovakia":8,"france":13,"switzerland":26,"ireland":4,"sweden":21}
+
+def _flights_box(country_name=""):
+    return (f'<section class="section"><h2>✈️ تذاكر الطيران</h2><div class="soon-box">'
+            f'<p>قريباً هنا هتقدر تدور على تذاكر طيران من بلدك لأي بلد وتشوف أحسن العروض والأسعار{(" لرحلتك إلى " + country_name) if country_name else ""} — بنجهز محرك البحث دلوقتي.</p></div></section>')
+
+def _tourism_tabs(c, active_tourism=True):
+    return f"""<nav class="country-tabs" aria-label="أقسام {c['name']}">
+    <a href="/{c['slug']}/immigration/">🌍 هجرة {c['name']}</a>
+    <a href="/{c['slug']}/jobs/">💼 عمل في {c['name']}</a>
+    <a href="/{c['slug']}/scholarships/">🎓 دراسة في {c['name']}</a>
+    <a class="{'active' if active_tourism else ''}" href="/{c['slug']}/tourism/">🧳 سياحة في {c['name']}</a>
+  </nav>"""
+
+def build_tourism():
+    ordered = [next(c for c in COUNTRIES if c["slug"] == s) for s in ORDER]
+    cards = "".join(
+        f'<a class="news-card" href="/{c["slug"]}/tourism/"><p>{c["flag"]} سياحة {c["name"]}</p>'
+        f'<p>{len(TOURISM.get(c["slug"],[]))} {TOURISM_UNIT[c["slug"]]} ومنطقة بأحلى الأماكن والأكل</p><span>اكتشف ←</span></a>'
+        for c in ordered)
+    body = f"""
+<section class="country-hero" style="background:linear-gradient(135deg,#063a3a,#0e7a6d)">
+  <div class="container"><div class="country-hero-flag">🧳</div>
+  <h1>قسم السياحة</h1><p>اكتشف 16 دولة منطقة منطقة: أحلى الأماكن، الأكل المشهور، وايه اللي يتعمل في كل مكان — وأمريكا بخمسين ولاية كاملة.</p></div>
+</section>
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← السياحة</nav>
+  <section class="section"><h2>🧳 اختار الدولة</h2><div class="news-grid">{cards}</div></section>
+  {_flights_box()}
+</div>"""
+    ALL_PATHS.append(page("/tourism/", "قسم السياحة — كل دولة بمناطقها",
+        "سياحة 16 دولة منطقة منطقة: أحلى الأماكن والأكل المشهور وأحسن وقت للزيارة، وأمريكا بخمسين ولاية كاملة.",
+        body, active="/tourism/"))
+    for c in ordered:
+        slug = c["slug"]; regions = TOURISM.get(slug, []); unit = TOURISM_UNIT[slug]
+        rcards = "".join(
+            f'<a class="news-card" href="/{slug}/tourism/{r["slug"]}/"><p>{c["flag"]} {r["name"]}</p>'
+            f'<p>أهم مدينة: {r["capital"]}</p><p>{r["intro"]}</p><span>اكتشف {r["name"]} ←</span></a>'
+            for r in regions)
+        total = TOURISM_TOTAL.get(slug, len(regions))
+        more = (f'<p class="note">دي أهم {len(regions)} مناطق في {c["name"]} دلوقتي، وبنكمل باقي مناطقها ({total} إجمالاً) تباعاً بنفس التفصيل.</p>'
+                if len(regions) < total else f'<p class="note">كل {total} {unit} في {c["name"]} موجودة هنا بالتفصيل.</p>')
+        body = f"""
+<section class="country-hero small-hero" style="{hero_style(c)}">
+  <div class="container"><div class="country-hero-flag">{c["flag"]}</div>
+  <h1>🧳 السياحة في {c["name"]}</h1><p>{c["tagline"]}</p></div>
+</section>
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← <a href="/{slug}/">{c["name"]}</a> ← سياحة {c["name"]}</nav>
+  {_tourism_tabs(c)}
+  <section class="section"><h2>🧳 اكتشف {c["name"]} {unit} {unit}</h2>
+  <p>كل {unit} ليها صفحتها: أحلى الأماكن اللي تتزار، الأكل المشهور اللي لازم تجربه، ايه اللي يتعمل هناك، وأحسن وقت للزيارة ونصايح عملية.</p>
+  {more}<div class="news-grid">{rcards}</div></section>
+  {_flights_box(c["name"])}
+  <section class="section"><h2>أقسام {c["name"]} التانية</h2><div class="main-cards">
+    <a class="main-card main-card-immigration" href="/{slug}/immigration/"><span class="main-card-icon">🌍</span><span class="main-card-title">هجرة {c["name"]}</span><span class="main-card-desc">كل أنواع الفيز بالمتطلبات والخطوات.</span><span class="main-card-more">شوف الفيز ←</span></a>
+    <a class="main-card main-card-jobs" href="/{slug}/jobs/"><span class="main-card-icon">💼</span><span class="main-card-title">عمل في {c["name"]}</span><span class="main-card-desc">فرص شغل حقيقية بالمرتب والتقديم.</span><span class="main-card-more">شوف الفرص ←</span></a>
+    <a class="main-card main-card-scholarships" href="/{slug}/scholarships/"><span class="main-card-icon">🎓</span><span class="main-card-title">دراسة في {c["name"]}</span><span class="main-card-desc">منح كاملة وجزئية بشروطها.</span><span class="main-card-more">شوف المنح ←</span></a>
+  </div></section>
+</div>"""
+        ALL_PATHS.append(page(f"/{slug}/tourism/", f"السياحة في {c['name']} — كل المناطق",
+            f"دليل سياحة {c['name']} {unit} {unit}: أحلى الأماكن والأكل المشهور وأحسن وقت للزيارة ونصايح عملية.",
+            body, active=f"/{slug}/"))
+        for r in regions:
+            others = "".join(f'<a class="visa-card small" href="/{slug}/tourism/{o["slug"]}/"><span class="visa-icon">🧳</span><span class="visa-name">{o["name"]}</span></a>'
+                             for o in regions if o["slug"] != r["slug"])[:4000]
+            body = f"""
+<section class="country-hero small-hero" style="{hero_style(c)}">
+  <div class="container"><div class="country-hero-flag">{c["flag"]}</div>
+  <h1>🧳 السياحة في {r["name"]} — {c["name"]}</h1><p>أهم مدينة: {r["capital"]}</p></div>
+</section>
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← <a href="/{slug}/">{c["name"]}</a> ← <a href="/{slug}/tourism/">سياحة {c["name"]}</a> ← {r["name"]}</nav>
+  {_tourism_tabs(c)}
+  <section class="section"><h2>عن {r["name"]}</h2><p>{r["intro"]}</p>
+  <p><strong>🗓️ أحسن وقت للزيارة:</strong> {r["best"]}</p></section>
+  <section class="section"><h2>📍 أحلى الأماكن في {r["name"]}</h2>{ul(r["places"])}</section>
+  <section class="section two-col">
+    <div><h2>🍽️ الأكل المشهور</h2>{ul(r["food"])}</div>
+    <div><h2>🎯 ايه اللي يتعمل هناك</h2>{ul(r["do"])}</div>
+  </section>
+  <section class="section"><h2>💡 نصايح عملية</h2>{ul(r["tips"])}</section>
+  {_flights_box(c["name"])}
+  <section class="section"><h2>مناطق تانية في {c["name"]}</h2><div class="visa-grid">{others}</div></section>
+  <section class="section"><h2>عايز تعيش أو تشتغل أو تدرس في {c["name"]}؟</h2>
+  <p><a href="/{slug}/immigration/">🌍 هجرة {c["name"]} بكل الفيز</a> · <a href="/{slug}/jobs/">💼 فرص عمل في {c["name"]}</a> · <a href="/{slug}/scholarships/">🎓 منح دراسة في {c["name"]}</a></p></section>
+</div>"""
+            ALL_PATHS.append(page(f"/{slug}/tourism/{r['slug']}/", f"السياحة في {r['name']} — {c['name']}",
+                f"السياحة في {r['name']} في {c['name']}: أحلى الأماكن والأكل المشهور وايه اللي يتعمل وأحسن وقت للزيارة ونصايح عملية.",
+                body, active=f"/{slug}/"))
 
 # ----------------------------------------- smart assistant search index --
 # Mohamed's floating assistant searches ONLY this site's verified pages.
@@ -3721,6 +3832,15 @@ def build_assistant_index():
         add(f'المنح الدراسية في {c["name"]}', f'/{slug}/scholarships/', slug, c["name"], c["flag"], "🎓 منح دراسية",
             f'منح دراسية كاملة وجزئية في {c["name"]} بشروط الأهلية وآخر معاد وطريقة التقديم.',
             f'منح دراسية منحة ممولة {c["name"]} دراسة تقديم', "scholarships")
+        add(f'السياحة في {c["name"]} — كل المناطق', f'/{slug}/tourism/', slug, c["name"], c["flag"], "🧳 سياحة",
+            f'دليل سياحة {c["name"]} منطقة منطقة: أحلى الأماكن والأكل المشهور وأحسن وقت للزيارة.',
+            f'سياحة سفر رحلة أماكن أكل {c["name"]} مناطق ولايات', "tourism")
+        for r in TOURISM.get(slug, []):
+            add(f'السياحة في {r["name"]} — {c["name"]}', f'/{slug}/tourism/{r["slug"]}/', slug, c["name"], c["flag"], "🧳 سياحة",
+                r["intro"], " ".join([r["name"], r["capital"], r["intro"], " ".join(r["places"]), " ".join(r["food"]), " ".join(r["do"]), r["best"], "سياحة سفر أماكن أكل رحلة"]), "tourism")
+    add("قسم السياحة — كل دولة بمناطقها", "/tourism/", "", "كل الدول", "🧳", "🧳 سياحة",
+        "سياحة 16 دولة منطقة منطقة: أمريكا بخمسين ولاية، وكندا وأستراليا وأوروبا بأحلى الأماكن والأكل المشهور وأحسن وقت للزيارة.",
+        "سياحة سفر رحلات أماكن أكل تذاكر طيران كل الدول مناطق", "tourism")
     add("اتصل بنا", "/contact/", "", "ماظا حول العالم", "🌍", "تواصل",
         "تواصل مع ماظا حول العالم عن طريق رسائل صفحة الفيسبوك وقناة اليوتيوب.",
         "اتصل بنا تواصل فيسبوك يوتيوب سؤال رسالة", "static")
@@ -3790,5 +3910,6 @@ if __name__ == "__main__":
     build_static_pages()
     build_opportunities()
     build_country_opportunity_pages()
+    build_tourism()
     build_sitemap_robots()
     print(f"Built {len(ALL_PATHS)} pages + {assistant_entries} assistant index entries")
