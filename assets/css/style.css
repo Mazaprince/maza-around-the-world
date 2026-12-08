@@ -546,3 +546,15 @@ body.header-compact .social-icons a svg{width:24px;height:24px}
 body.header-compact .theme-toggle{width:32px;height:32px;font-size:1rem}
 body.header-compact .cat-bar-inner{padding-top:5px;padding-bottom:5px}
 body.header-compact .cat-scroll-btn{width:30px;height:30px}
+
+/* Badge opaque cover + stronger compact header (Mohamed 2026-12-08) */
+.currency-strip h2{position:relative;z-index:10;align-self:stretch;height:100%;background:#111 !important;opacity:1 !important;box-shadow:-6px 0 10px rgba(0,0,0,.35)}
+.currency-row{position:relative;z-index:1}
+body.header-compact .header-inner{min-height:34px}
+body.header-compact .logo{font-size:.92rem}
+body.header-compact .cat-bar-inner{padding-top:3px;padding-bottom:3px;gap:5px}
+body.header-compact .cat-chip{padding:3px 11px;font-size:.82rem;gap:4px}
+body.header-compact .cat-scroll-btn{width:24px;height:24px}
+body.header-compact .social-icons a svg{width:20px;height:20px}
+body.header-compact .theme-toggle{width:28px;height:28px;font-size:.9rem}
+.cat-chip{transition:padding .25s ease,font-size .25s ease}
