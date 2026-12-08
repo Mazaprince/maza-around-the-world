@@ -146,7 +146,7 @@ def page(path, title, desc, body, active=""):
 <script>(function(){{var t=null;try{{t=localStorage.getItem('maza-theme');}}catch(e){{}}if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.dataset.theme=t;}})();</script>
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261207-menu">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -156,7 +156,7 @@ def page(path, title, desc, body, active=""):
 </main>
 {footer()}
 {assistant_widget()}
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=20261207-menu"></script>
 <script src="/assets/js/assistant.js" defer></script>
 </body>
 </html>
