@@ -3041,8 +3041,9 @@ def ticker(limit=6):
     # by, each headline a link straight to its article page. Driven by
     # UPDATES (newest first), so the daily workflow refreshes it with no
     # extra work: add one UPDATES line + re-run build.py. It sits ABOVE
-    # the sticky header and is not sticky itself, so once it scrolls away
-    # the category bar sticks to the top exactly as before. The headline
+    # the header and both stick while scrolling (Mohamed 2026-12-08):
+    # ticker at top:0, header right below it — see --ticker-h in style.css.
+    # The headline
     # list is duplicated once for a seamless CSS loop (duplicate hidden
     # from assistive tech and keyboard focus).
     items = UPDATES[:limit]
