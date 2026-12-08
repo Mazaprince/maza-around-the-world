@@ -123,6 +123,7 @@ def footer():
     </nav></div>
   </div>
   <div class="container footer-bottom">
+    <p>روابط حجز قد تمنحنا عمولة دون تكلفة إضافية عليك.</p>
     <p>© 2026 {SITE} — كل المعلومات هنا للإرشاد العام، والتأكيد النهائي دايماً من الموقع الرسمي لكل دولة.</p>
   </div>
 </footer>'''
@@ -152,6 +153,15 @@ def page(path, title, desc, body, active=""):
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=20261208-tourism">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
+<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {{
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://tpembars.com/NjE0MDQy.js?t=614042';
+      document.head.appendChild(script);
+  }})();
+</script>
 </head>
 <body>
 {header(active)}
@@ -890,6 +900,8 @@ def build_static_pages():
   <h2>الإعلانات وملفات تعريف الارتباط (Cookies)</h2>
   <p>الموقع ممكن يعرض إعلانات عن طريق Google AdSense. جوجل وشركاؤها، بصفتهم جهات خارجية، ممكن يستخدموا ملفات تعريف ارتباط لعرض إعلانات بناءً على زياراتك السابقة للموقع ده أو لمواقع تانية، ولقياس أداء الإعلانات.</p>
   <p>تقدر تتحكم في الإعلانات المخصصة أو توقفها من <a href="https://adssettings.google.com" target="_blank" rel="noopener">إعدادات إعلانات جوجل</a>، وتقدر كمان تدير أو تحذف ملفات تعريف الارتباط من إعدادات متصفحك. لمزيد من التفاصيل شوف <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">سياسة جوجل للإعلانات</a> و<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية جوجل</a>.</p>
+  <h2>روابط الحجز والعمولات</h2>
+  <p>الموقع ممكن يحتوي على روابط حجز لخدمات سفر زي تذاكر الطيران والفنادق عن طريق شركاء زي Travelpayouts. روابط حجز قد تمنحنا عمولة دون تكلفة إضافية عليك — السعر اللي بتدفعه هو نفسه، والعمولة بتساعدنا نكمل تطوير الموقع والمحتوى المجاني. الحجز والدفع بيتموا مباشرة عند مقدم الخدمة، وبيخضعوا لشروطه وسياسة الخصوصية الخاصة بيه.</p>
   <h2>روابط وفيديوهات خارجية</h2>
   <p>الموقع فيه فيديوهات مضمّنة من يوتيوب وروابط لمواقع رسمية وصفحاتنا على فيسبوك ويوتيوب. استخدامك للخدمات دي بيخضع لسياسات الخصوصية الخاصة بيها، وإحنا مش مسؤولين عن محتوى أو سياسات المواقع الخارجية.</p>
   <h2>حماية نفسك</h2>
@@ -3119,6 +3131,7 @@ def footer():
     </nav></div>
   </div>
   <div class="container footer-bottom">
+    <p>روابط حجز قد تمنحنا عمولة دون تكلفة إضافية عليك.</p>
     <p>© 2026 {SITE} — كل المعلومات هنا للإرشاد العام، والتأكيد النهائي دايماً من الموقع الرسمي لكل دولة. صور المعالم والأعلام من Wikimedia Commons.</p>
   </div>
 </footer>'''
