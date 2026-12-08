@@ -435,3 +435,6 @@ body{padding-bottom:88px}
   .assistant-avatar-wrap{width:44px;height:44px}
   .assistant-panel{bottom:72px}
 }
+.main-card-tourism{background:linear-gradient(150deg,#063a3a,#0e7a6d 55%,#17a589)}
+.country-sections .main-cards{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.country-sections .main-cards{grid-template-columns:repeat(2,1fr)}}
