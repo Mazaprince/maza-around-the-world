@@ -452,3 +452,12 @@ body{padding-bottom:88px}
 .img-credit{font-size:.8rem;opacity:.75;margin:6px 2px 0}
 .info-box{background:var(--card);border:1px solid var(--card-border);border-inline-start:5px solid var(--gold);border-radius:var(--radius);padding:16px 18px}
 .info-box p{margin:0 0 8px}
+/* currency strip (2026-12-08) */
+.currency-strip{background:linear-gradient(135deg,#0b1f3a,#123a6b);color:#fff;padding:18px 0 14px}
+.currency-strip h2{margin:0 0 4px;font-size:1.15rem}
+.currency-strip .currency-note{margin:0 0 12px;font-size:.85rem;opacity:.85}
+.currency-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.currency-chip{flex:0 0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;text-align:center;min-width:118px}
+.currency-chip .cur-name{display:block;font-size:.85rem;opacity:.9}
+.currency-chip .cur-val{display:block;font-weight:900;font-size:1.05rem;color:#ffd75e;direction:ltr}
+.currency-chip .cur-code{display:block;font-size:.72rem;opacity:.7;direction:ltr}

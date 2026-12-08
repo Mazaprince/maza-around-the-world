@@ -148,10 +148,17 @@ def page(path, title, desc, body, active=""):
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
 <script>(function(){{var t=null;try{{t=localStorage.getItem('maza-theme');}}catch(e){{}}if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.dataset.theme=t;}})();</script>
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261208-tourism">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208-currency">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {{
@@ -168,10 +175,11 @@ def page(path, title, desc, body, active=""):
 <main>
 {body}
 </main>
-{footer()}
+{currency_strip() if path == '/' or path == '/flights/' or path.endswith('/tourism/') else ''}{footer()}
 {assistant_widget()}
 <script src="/assets/js/main.js?v=20261207-menu"></script>
 <script src="/assets/js/assistant.js" defer></script>
+<script src="/assets/js/currency.js" defer></script>
 </body>
 </html>
 '''
@@ -3138,6 +3146,39 @@ def footer():
     <p>© 2026 {SITE} — كل المعلومات هنا للإرشاد العام، والتأكيد النهائي دايماً من الموقع الرسمي لكل دولة. صور المعالم والأعلام من Wikimedia Commons.</p>
   </div>
 </footer>'''
+
+# Live currency strip (Mohamed 2026-12-08): USD base vs Arab + world currencies.
+# Server-rendered fallback values (8 Dec 2026, open.er-api.com); currency.js
+# lazy-updates from the free no-key API with a 6h localStorage cache.
+CURRENCIES = [
+    ("EGP","🇪🇬","جنيه مصري","54.00"), ("SAR","🇸🇦","ريال سعودي","3.75"),
+    ("AED","🇦🇪","درهم إماراتي","3.673"), ("KWD","🇰🇼","دينار كويتي","0.309"),
+    ("QAR","🇶🇦","ريال قطري","3.64"), ("EUR","🇪🇺","يورو","0.920"),
+    ("GBP","🇬🇧","جنيه إسترليني","0.770"), ("CAD","🇨🇦","دولار كندي","1.42"),
+    ("AUD","🇦🇺","دولار أسترالي","1.52"), ("MAD","🇲🇦","درهم مغربي","10.15"),
+    ("TND","🇹🇳","دينار تونسي","3.09"), ("DZD","🇩🇿","دينار جزائري","138.5"),
+    ("JOD","🇯🇴","دينار أردني","0.709"), ("IQD","🇮🇶","دينار عراقي","1,517"),
+    ("CHF","🇨🇭","فرنك سويسري","0.852"), ("SEK","🇸🇪","كرونة سويدية","10.32"),
+    ("NZD","🇳🇿","دولار نيوزيلندي","1.85"), ("TRY","🇹🇷","ليرة تركية","51.03"),
+    ("OMR","🇴🇲","ريال عماني","0.384"), ("BHD","🇧🇭","دينار بحريني","0.376"),
+    ("LYD","🇱🇾","دينار ليبي","6.48"), ("SDG","🇸🇩","جنيه سوداني","454"),
+    ("LBP","🇱🇧","ليرة لبنانية","89,500"), ("YER","🇾🇪","ريال يمني","236"),
+]
+
+def currency_strip():
+    chips = "".join(
+        f'<div class="currency-chip"><span class="cur-name">{flag} {name}</span>'
+        f'<span class="cur-val">1$ = <span data-cur="{code}">{val}</span></span>'
+        f'<span class="cur-code">{code}</span></div>'
+        for code, flag, name, val in CURRENCIES)
+    return f'''<section class="currency-strip" aria-label="أسعار العملات مقابل الدولار">
+  <div class="container">
+    <h2>💱 أسعار العملات مقابل الدولار الأمريكي</h2>
+    <p class="currency-note"><span class="currency-updated">آخر تحديث: 8 ديسمبر 2026</span> — الأسعار استرشادية وبتتغير، وسعر البنك أو الصرافة ممكن يختلف شوية.</p>
+    <div class="currency-row">{chips}</div>
+  </div>
+</section>
+'''
 
 def videos_block(videos, heading="شاهد الشرح بالفيديو"):
     if not videos:
