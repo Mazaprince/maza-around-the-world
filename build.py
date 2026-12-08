@@ -2971,6 +2971,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1738917177825580/"},
     "/jobs/canada-carpenter-surrey-2026/": {"youtube": "https://www.youtube.com/watch?v=7VsrzBbXgZk",
                               "facebook": "https://facebook.com/reel/2271522140061138/"},
+    "/germany/visa-chancenkarte/": {"youtube": "https://www.youtube.com/watch?v=j0QqRCcnIj4",
+                              "facebook": "https://facebook.com/reel/1715921063282206/"},
 }
 
 def _yt_id(value):
