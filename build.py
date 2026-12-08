@@ -3687,18 +3687,26 @@ def build_flights():
   <div class="container">
     <div class="country-hero-flag">✈️</div>
     <h1>حجز تذاكر طيران</h1>
-    <p>قارن الأسعار من بلدك لأي بلد: اختار مدينة المغادرة والوصول والتاريخ، ودوس بحث وهنفتحلك النتائج والأسعار من شركات الطيران ومواقع الحجز على طول.</p>
+    <p>قارن الأسعار من أي مدينة في العالم لأي مدينة في العالم: اكتب اسم مدينة المغادرة والوصول (بالعربي أو الإنجليزي) واختار من الاقتراحات، واختار التاريخ، ودوس بحث وهنفتحلك النتائج والأسعار من شركات الطيران ومواقع الحجز على طول.</p>
   </div>
 </section>
 <div class="container">
   <nav class="breadcrumb"><a href="/">الرئيسية</a> ← تذاكر الطيران</nav>
   <section class="section"><h2>✈️ دور على رحلتك</h2>
   <form id="flights-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end;background:rgba(20,80,140,.08);border:1px solid rgba(20,80,140,.25);border-radius:14px;padding:18px">
-    <label>من بلد / مدينة
-      <select id="flight-from" required style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px">__FROM_OPTS__</select>
+    <label>من أي مدينة / مطار في العالم — اكتب اسم المدينة
+      <span style="display:block;position:relative;margin-top:6px">
+        <input id="flight-from-text" type="text" autocomplete="off" required placeholder="مثال: القاهرة أو أورلاندو أو Tokyo" value="القاهرة — Cairo (CAI) · EG" style="display:block;width:100%;padding:10px;border-radius:8px;box-sizing:border-box">
+        <input id="flight-from" type="hidden" value="CAI">
+        <span id="flight-from-list" role="listbox" style="display:none;position:absolute;inset-inline:0;top:100%;z-index:60;background:var(--card,#fff);color:inherit;border:1px solid rgba(128,128,128,.4);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:start"></span>
+      </span>
     </label>
-    <label>إلى بلد / مدينة
-      <select id="flight-to" required style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px">__TO_OPTS__</select>
+    <label>إلى أي مدينة / مطار في العالم — اكتب اسم المدينة
+      <span style="display:block;position:relative;margin-top:6px">
+        <input id="flight-to-text" type="text" autocomplete="off" required placeholder="مثال: نيويورك أو الإسكندرية أو طوكيو" value="نيويورك — New York (NYC) · US" style="display:block;width:100%;padding:10px;border-radius:8px;box-sizing:border-box">
+        <input id="flight-to" type="hidden" value="NYC">
+        <span id="flight-to-list" role="listbox" style="display:none;position:absolute;inset-inline:0;top:100%;z-index:60;background:var(--card,#fff);color:inherit;border:1px solid rgba(128,128,128,.4);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:start"></span>
+      </span>
     </label>
     <label>تاريخ المغادرة
       <input type="date" id="flight-depart" required style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px">
@@ -3732,20 +3740,26 @@ def build_flights():
   <p class="note">الأسعار اللي هتشوفها عند شريك الحجز بتتغير حسب اليوم والموسم وتوفر المقاعد، والتأكيد النهائي للسعر وشروط التذكرة (الشنط، التغيير، الاسترداد) بيكون عند شركة الطيران أو موقع الحجز وقت الدفع.</p>
   </section>
 </div>
+<script>window.AIRPORT_LANG='ar';</script>
+<script src="/assets/js/airports.js?v=20261208"></script>
+<script src="/assets/js/airport-search.js?v=20261208"></script>
 <script>
 (function () {
   var form = document.getElementById('flights-form');
+  setupAirportInput(document.getElementById('flight-from-text'), document.getElementById('flight-from'), document.getElementById('flight-from-list'));
+  setupAirportInput(document.getElementById('flight-to-text'), document.getElementById('flight-to'), document.getElementById('flight-to-list'));
   if (!form) return;
   function ddmm(v) { var p = v.split('-'); return p[2] + p[1]; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var from = document.getElementById('flight-from').value;
-    var to = document.getElementById('flight-to').value;
+    var from = resolveAirport(document.getElementById('flight-from-text'), document.getElementById('flight-from'));
+    var to = resolveAirport(document.getElementById('flight-to-text'), document.getElementById('flight-to'));
     var depart = document.getElementById('flight-depart').value;
     var ret = document.getElementById('flight-return').value;
     var pax = document.getElementById('flight-pax').value;
     var err = document.getElementById('flights-error');
     err.textContent = '';
+    if (!from || !to) { err.textContent = 'اكتب اسم المدينة واختارها من الاقتراحات اللي هتظهر تحتها.'; return; }
     if (from === to) { err.textContent = 'اختار مدينة وصول مختلفة عن مدينة المغادرة.'; return; }
     if (!depart) { err.textContent = 'اختار تاريخ المغادرة الأول.'; return; }
     if (ret && ret < depart) { err.textContent = 'تاريخ الرجوع لازم يكون بعد تاريخ المغادرة.'; return; }
@@ -3755,8 +3769,6 @@ def build_flights():
   });
 })();
 </script>"""
-    body = body.replace("__FROM_OPTS__", _opts(_FLIGHT_ORIGINS, "CAI"))
-    body = body.replace("__TO_OPTS__", _opts(_FLIGHT_DESTS, "JFK"))
     ALL_PATHS.append(page("/flights/", "حجز تذاكر طيران — قارن الأسعار من بلدك لأي بلد",
         "دور على تذاكر طيران وقارن الأسعار من القاهرة والرياض ودبي والدوحة ومدن عربية كتير لأمريكا وكندا وأوروبا وأستراليا ونيوزيلندا، والحجز والدفع عند شركة الطيران أو موقع الحجز.",
         body, active="/flights/"))
