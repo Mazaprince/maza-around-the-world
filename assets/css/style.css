@@ -534,7 +534,7 @@ body{padding-top:var(--ticker-h);padding-bottom:var(--strip-h)}
 /* Opaque yellow currency bar + compact header on scroll (Mohamed 2026-12-08) */
 .currency-strip{background:#f7c948 !important;color:#111 !important;opacity:1}
 .currency-strip .container{background:#f7c948}
-.currency-strip h2{background:#111 !important;color:#f7c948 !important}
+.currency-strip h2{background:#a8d8f0 !important;color:#0b2a4a !important}
 .currency-chip{color:#111;border-inline-start-color:rgba(0,0,0,.35)}
 .currency-chip .cur-val{color:#111}
 .currency-chip .cur-code{color:#333;opacity:1}
@@ -548,7 +548,7 @@ body.header-compact .cat-bar-inner{padding-top:5px;padding-bottom:5px}
 body.header-compact .cat-scroll-btn{width:30px;height:30px}
 
 /* Badge opaque cover + stronger compact header (Mohamed 2026-12-08) */
-.currency-strip h2{position:relative;z-index:10;align-self:stretch;height:100%;background:#111 !important;opacity:1 !important;box-shadow:-6px 0 10px rgba(0,0,0,.35)}
+.currency-strip h2{position:relative;z-index:10;align-self:stretch;height:100%;background:#a8d8f0 !important;opacity:1 !important;box-shadow:-6px 0 10px rgba(11,42,74,.35)}
 .currency-row{position:relative;z-index:1}
 body.header-compact .header-inner{min-height:34px}
 body.header-compact .logo{font-size:.92rem}
