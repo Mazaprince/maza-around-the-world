@@ -438,3 +438,17 @@ body{padding-bottom:88px}
 .main-card-tourism{background:linear-gradient(150deg,#063a3a,#0e7a6d 55%,#17a589)}
 .country-sections .main-cards{grid-template-columns:repeat(4,1fr)}
 @media(max-width:640px){.country-sections .main-cards{grid-template-columns:repeat(2,1fr)}}
+/* tourism photo cards + detail (2026-12-08, lazy imgs, no layout shift) */
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.photo-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;color:var(--ink)}
+.photo-card:hover{text-decoration:none;transform:translateY(-3px)}
+.photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#dce6f2}
+.photo-card-body{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.photo-card-body h3{margin:0;font-size:1.1rem}
+.photo-card-body p{margin:0}
+.photo-card-more{color:var(--link);font-weight:800}
+.detail-hero{margin:0 0 8px}
+.detail-hero img{width:100%;max-height:440px;object-fit:cover;border-radius:var(--radius);display:block;background:#dce6f2}
+.img-credit{font-size:.8rem;opacity:.75;margin:6px 2px 0}
+.info-box{background:var(--card);border:1px solid var(--card-border);border-inline-start:5px solid var(--gold);border-radius:var(--radius);padding:16px 18px}
+.info-box p{margin:0 0 8px}
