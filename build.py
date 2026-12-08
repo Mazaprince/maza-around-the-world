@@ -2989,6 +2989,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1715921063282206/"},
     "/jobs/usa-landscape-laborer-colorado-h2b/": {"youtube": "https://www.youtube.com/watch?v=EnkuwBt2gVM",
                               "facebook": "https://facebook.com/reel/2376898529730527/"},
+    "/scholarships/usa-global-ugrad-exchange-2027/": {"youtube": "https://www.youtube.com/watch?v=VvBpEKE20jI",
+                              "facebook": ""},
 }
 
 def _yt_id(value):
