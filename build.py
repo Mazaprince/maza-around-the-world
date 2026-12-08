@@ -148,13 +148,9 @@ def page(path, title, desc, body, active=""):
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta name="theme-color" content="#0b1f3a">
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/assistant-avatar.png">
+<link rel="apple-touch-icon" href="/assets/img/assistant-avatar.png">
 <script>(function(){{var t=null;try{{t=localStorage.getItem('maza-theme');}}catch(e){{}}if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.dataset.theme=t;}})();</script>
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -3171,11 +3167,24 @@ def currency_strip():
         f'<span class="cur-val">1$ = <span data-cur="{code}">{val}</span></span>'
         f'<span class="cur-code">{code}</span></div>'
         for code, flag, name, val in CURRENCIES)
-    return f'''<section class="currency-strip" aria-label="أسعار العملات مقابل الدولار">
+    metals = (
+        '<div class="currency-chip metal-chip"><span class="cur-name">🥇 ذهب — أونصة</span>'
+        '<span class="cur-val">$<span data-metal="XAU">3,759</span></span>'
+        '<span class="cur-code">GOLD / OZ</span></div>'
+        '<div class="currency-chip metal-chip"><span class="cur-name">🥇 ذهب — جرام عيار 24</span>'
+        '<span class="cur-val">$<span data-metal="XAU_G">120.86</span></span>'
+        '<span class="cur-code">GOLD / GRAM</span></div>'
+        '<div class="currency-chip metal-chip"><span class="cur-name">🥈 فضة — أونصة</span>'
+        '<span class="cur-val">$<span data-metal="XAG">44.96</span></span>'
+        '<span class="cur-code">SILVER / OZ</span></div>'
+        '<div class="currency-chip metal-chip"><span class="cur-name">🥈 فضة — جرام</span>'
+        '<span class="cur-val">$<span data-metal="XAG_G">1.45</span></span>'
+        '<span class="cur-code">SILVER / GRAM</span></div>')
+    return f'''<section class="currency-strip" aria-label="أسعار العملات والذهب والفضة مقابل الدولار">
   <div class="container">
-    <h2>💱 أسعار العملات مقابل الدولار الأمريكي</h2>
-    <p class="currency-note"><span class="currency-updated">آخر تحديث: 8 ديسمبر 2026</span> — الأسعار استرشادية وبتتغير، وسعر البنك أو الصرافة ممكن يختلف شوية.</p>
-    <div class="currency-row">{chips}</div>
+    <h2>💱 أسعار العملات والذهب والفضة مقابل الدولار الأمريكي</h2>
+    <p class="currency-note"><span class="currency-updated">آخر تحديث: 8 ديسمبر 2026</span> — الأسعار استرشادية وبتتغير على مدار اليوم، وسعر البنك أو الصرافة أو محل الذهب ممكن يختلف شوية (المصنعية والضرايب مش محسوبة).</p>
+    <div class="currency-row">{metals}{chips}</div>
   </div>
 </section>
 '''

@@ -19,7 +19,32 @@
     var u = strip.querySelector('.currency-updated');
     if (u && updatedText) u.textContent = 'آخر تحديث: ' + updatedText;
   }
+
+  // Gold & silver (free no-key api.gold-api.com, USD per troy ounce; gram = oz/31.1035)
+  function renderMetals(xau, xag) {
+    var vals = { XAU: xau, XAU_G: xau / 31.1034768, XAG: xag, XAG_G: xag / 31.1034768 };
+    strip.querySelectorAll('[data-metal]').forEach(function (el) {
+      var v = vals[el.getAttribute('data-metal')];
+      if (v) el.textContent = v >= 100 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 })
+        : v.toFixed(2);
+    });
+  }
+  function loadMetals() {
+    try {
+      var c = JSON.parse(localStorage.getItem('maza-metals-v1') || 'null');
+      if (c && Date.now() - c.t < 60 * 60 * 1000) { renderMetals(c.xau, c.xag); return; }
+    } catch (e) {}
+    Promise.all([
+      fetch('https://api.gold-api.com/price/XAU').then(function (r) { return r.json(); }),
+      fetch('https://api.gold-api.com/price/XAG').then(function (r) { return r.json(); })
+    ]).then(function (d) {
+      if (!d[0].price || !d[1].price) return;
+      renderMetals(d[0].price, d[1].price);
+      try { localStorage.setItem('maza-metals-v1', JSON.stringify({ t: Date.now(), xau: d[0].price, xag: d[1].price })); } catch (e) {}
+    }).catch(function () { /* keep fallback values */ });
+  }
   function load() {
+    loadMetals();
     try {
       var c = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (c && Date.now() - c.t < TTL && c.rates) { render(c.rates, c.updated); return; }

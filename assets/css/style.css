@@ -461,3 +461,4 @@ body{padding-bottom:88px}
 .currency-chip .cur-name{display:block;font-size:.85rem;opacity:.9}
 .currency-chip .cur-val{display:block;font-weight:900;font-size:1.05rem;color:#ffd75e;direction:ltr}
 .currency-chip .cur-code{display:block;font-size:.72rem;opacity:.7;direction:ltr}
+.currency-chip.metal-chip{background:rgba(255,215,94,.14);border-color:rgba(255,215,94,.45)}
