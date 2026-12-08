@@ -2973,6 +2973,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/2271522140061138/"},
     "/germany/visa-chancenkarte/": {"youtube": "https://www.youtube.com/watch?v=j0QqRCcnIj4",
                               "facebook": "https://facebook.com/reel/1715921063282206/"},
+    "/jobs/usa-landscape-laborer-colorado-h2b/": {"youtube": "https://www.youtube.com/watch?v=EnkuwBt2gVM",
+                              "facebook": "https://facebook.com/reel/2376898529730527/"},
 }
 
 def _yt_id(value):
