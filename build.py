@@ -3121,6 +3121,7 @@ def footer():
       <a href="/immigration/">🌍 الهجرة — كل أنواع الفيز</a>
       <a href="/jobs/">💼 فرص العمل</a>
       <a href="/scholarships/">🎓 المنح الدراسية</a>
+      <a href="/flights/">✈️ تذاكر الطيران</a>
       <a href="/about/">من نحن</a>
       <a href="/privacy/">سياسة الخصوصية</a>
       <a href="/disclaimer/">إخلاء المسؤولية</a>
@@ -3658,7 +3659,106 @@ TOURISM_TOTAL = {"usa":50,"canada":13,"australia":8,"new-zealand":16,"uk":4,"ger
 
 def _flights_box(country_name=""):
     return (f'<section class="section"><h2>✈️ تذاكر الطيران</h2><div class="soon-box">'
-            f'<p>قريباً هنا هتقدر تدور على تذاكر طيران من بلدك لأي بلد وتشوف أحسن العروض والأسعار{(" لرحلتك إلى " + country_name) if country_name else ""} — بنجهز محرك البحث دلوقتي.</p></div></section>')
+            f'<p>قارن أسعار تذاكر الطيران من بلدك لأي بلد{(" لرحلتك إلى " + country_name) if country_name else ""} — اختار مدينة المغادرة والوصول والتاريخ، وهنفتحلك نتائج البحث والأسعار على طول.</p>'
+            f'<p><a class="btn btn-gold" href="/flights/">✈️ دور على تذاكر طيران من بلدك لأي بلد ←</a></p></div></section>')
+
+# --------------------------------------------------------------- flights --
+# Mohamed 2026-12-08: /flights/ search form -> Aviasales (Travelpayouts
+# marker 614042). Booking/payment happen at the airline/booking site.
+_FLIGHT_ORIGINS = [("القاهرة", "CAI"), ("الرياض", "RUH"), ("دبي", "DXB"),
+    ("الدوحة", "DOH"), ("الكويت", "KWI"), ("عمّان", "AMM"), ("بيروت", "BEY"),
+    ("الدار البيضاء", "CMN"), ("تونس", "TUN"), ("الجزائر", "ALG"), ("بغداد", "BGW")]
+_FLIGHT_DESTS = _FLIGHT_ORIGINS + [("نيويورك", "JFK"), ("لوس أنجلوس", "LAX"),
+    ("ميامي", "MIA"), ("شيكاغو", "ORD"), ("تورونتو", "YYZ"), ("فانكوفر", "YVR"),
+    ("لندن", "LHR"), ("باريس", "CDG"), ("فرانكفورت", "FRA"), ("أمستردام", "AMS"),
+    ("مدريد", "MAD"), ("روما", "FCO"), ("لشبونة", "LIS"), ("سيدني", "SYD"),
+    ("أوكلاند", "AKL"), ("زيورخ", "ZRH"), ("دبلن", "DUB"), ("ستوكهولم", "ARN"),
+    ("فيينا", "VIE"), ("براتيسلافا", "BTS"), ("ليوبليانا", "LJU")]
+
+def build_flights():
+    def _opts(cities, selected):
+        return "".join(
+            f'<option value="{code}"{" selected" if code == selected else ""}>{name} ({code})</option>'
+            for name, code in cities)
+    body = """
+<section class="country-hero" style="background:linear-gradient(135deg,#0b1f3a,#14508c)">
+  <div class="container">
+    <div class="country-hero-flag">✈️</div>
+    <h1>حجز تذاكر طيران</h1>
+    <p>قارن الأسعار من بلدك لأي بلد: اختار مدينة المغادرة والوصول والتاريخ، ودوس بحث وهنفتحلك النتائج والأسعار من شركات الطيران ومواقع الحجز على طول.</p>
+  </div>
+</section>
+<div class="container">
+  <nav class="breadcrumb"><a href="/">الرئيسية</a> ← تذاكر الطيران</nav>
+  <section class="section"><h2>✈️ دور على رحلتك</h2>
+  <form id="flights-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end;background:rgba(20,80,140,.08);border:1px solid rgba(20,80,140,.25);border-radius:14px;padding:18px">
+    <label>من بلد / مدينة
+      <select id="flight-from" required style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px">__FROM_OPTS__</select>
+    </label>
+    <label>إلى بلد / مدينة
+      <select id="flight-to" required style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px">__TO_OPTS__</select>
+    </label>
+    <label>تاريخ المغادرة
+      <input type="date" id="flight-depart" required style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px">
+    </label>
+    <label>تاريخ الرجوع (اختياري — سيبه فاضي لو ذهاب بس)
+      <input type="date" id="flight-return" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px">
+    </label>
+    <label>عدد المسافرين
+      <select id="flight-pax" style="display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px">
+        <option value="1" selected>مسافر واحد</option><option value="2">2 مسافرين</option>
+        <option value="3">3 مسافرين</option><option value="4">4 مسافرين</option>
+        <option value="5">5 مسافرين</option><option value="6">6 مسافرين</option>
+        <option value="7">7 مسافرين</option><option value="8">8 مسافرين</option>
+        <option value="9">9 مسافرين</option>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-gold" style="padding:12px 18px;border:0;cursor:pointer">🔍 ابحث وقارن الأسعار</button>
+  </form>
+  <p id="flights-error" class="note" role="alert" style="color:#b03030"></p>
+  <p>ازاي بيشتغل البحث؟ إحنا بنبعتك لصفحة نتائج البحث عند شريك الحجز (Aviasales)، وهناك هتشوف الأسعار من شركات طيران ومواقع حجز كتير وتقارن بينها. <strong>الحجز والدفع بيتموا عند شركة الطيران أو موقع الحجز نفسه</strong>، مش عندنا — احنا مش شركة طيران ولا وكالة سفر، احنا بس بنساعدك توصل لأحسن سعر. روابط الحجز قد تمنحنا عمولة دون تكلفة إضافية عليك، والسعر اللي بتدفعه هو نفسه.</p>
+  </section>
+  <section class="section"><h2>💡 نصايح قبل ما تحجز</h2>
+  <ul>
+    <li><strong>احجز بدري:</strong> كل ما حجزت بدري، خصوصاً قبل السفر بشهرين أو تلاتة، غالباً هتلاقي أسعار أحسن — والأسعار بتولّع في المواسم والأعياد.</li>
+    <li><strong>قارن أيام مختلفة:</strong> جرّب تقدّم أو تأخّر يوم أو اتنين، وأيام وسط الأسبوع غالباً أرخص من الويك إند.</li>
+    <li><strong>انتبه للشنط:</strong> اتأكد التذكرة شاملة شنطة مسجلة ولا شنطة يد بس، لأن إضافة الشنط بعدين ممكن تزود السعر كتير.</li>
+    <li><strong>انتبه للترانزيت:</strong> شوف عدد محطات التوقف ومدة الانتظار بين الرحلات، ومحطة ترانزيت طويلة أوي أو قصيرة أوي ممكن تتعبك أو تضيّع عليك الرحلة اللي بعدها.</li>
+    <li><strong>فيزا الترانزيت:</strong> بعض دول الترانزيت بتطلب فيزا ترانزيت حتى لو مش هتخرج من المطار، حسب جنسيتك ودولة التوقف — اتأكد من الموقع الرسمي أو شركة الطيران قبل الحجز.</li>
+    <li><strong>راجع الاسم والتواريخ:</strong> قبل الدفع، اتأكد اسمك مكتوب زي جواز السفر بالظبط، وإن تواريخ الذهاب والرجوع صح.</li>
+  </ul>
+  <p class="note">الأسعار اللي هتشوفها عند شريك الحجز بتتغير حسب اليوم والموسم وتوفر المقاعد، والتأكيد النهائي للسعر وشروط التذكرة (الشنط، التغيير، الاسترداد) بيكون عند شركة الطيران أو موقع الحجز وقت الدفع.</p>
+  </section>
+</div>
+<script>
+(function () {
+  var form = document.getElementById('flights-form');
+  if (!form) return;
+  function ddmm(v) { var p = v.split('-'); return p[2] + p[1]; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var from = document.getElementById('flight-from').value;
+    var to = document.getElementById('flight-to').value;
+    var depart = document.getElementById('flight-depart').value;
+    var ret = document.getElementById('flight-return').value;
+    var pax = document.getElementById('flight-pax').value;
+    var err = document.getElementById('flights-error');
+    err.textContent = '';
+    if (from === to) { err.textContent = 'اختار مدينة وصول مختلفة عن مدينة المغادرة.'; return; }
+    if (!depart) { err.textContent = 'اختار تاريخ المغادرة الأول.'; return; }
+    if (ret && ret < depart) { err.textContent = 'تاريخ الرجوع لازم يكون بعد تاريخ المغادرة.'; return; }
+    var url = 'https://www.aviasales.com/search/' + from + ddmm(depart) + to +
+              (ret ? ddmm(ret) : '') + pax + '?marker=614042';
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>"""
+    body = body.replace("__FROM_OPTS__", _opts(_FLIGHT_ORIGINS, "CAI"))
+    body = body.replace("__TO_OPTS__", _opts(_FLIGHT_DESTS, "JFK"))
+    ALL_PATHS.append(page("/flights/", "حجز تذاكر طيران — قارن الأسعار من بلدك لأي بلد",
+        "دور على تذاكر طيران وقارن الأسعار من القاهرة والرياض ودبي والدوحة ومدن عربية كتير لأمريكا وكندا وأوروبا وأستراليا ونيوزيلندا، والحجز والدفع عند شركة الطيران أو موقع الحجز.",
+        body, active="/flights/"))
+
 
 def _tourism_tabs(c, active_tourism=True):
     return f"""<nav class="country-tabs" aria-label="أقسام {c['name']}">
@@ -3944,6 +4044,9 @@ def build_assistant_index():
     add("قسم السياحة — كل دولة بمناطقها", "/tourism/", "", "كل الدول", "🧳", "🧳 سياحة",
         "سياحة 16 دولة منطقة منطقة: أمريكا بخمسين ولاية، وكندا وأستراليا وأوروبا بأحلى الأماكن والأكل المشهور وأحسن وقت للزيارة.",
         "سياحة سفر رحلات أماكن أكل تذاكر طيران كل الدول مناطق", "tourism")
+    add("حجز تذاكر طيران — قارن الأسعار من بلدك لأي بلد", "/flights/", "", "كل الدول", "✈️", "✈️ تذاكر الطيران",
+        "دور على تذاكر طيران وقارن الأسعار من القاهرة والرياض ودبي ومدن عربية كتير لأمريكا وكندا وأوروبا وأستراليا، والحجز والدفع عند شركة الطيران أو موقع الحجز.",
+        "تذاكر طيران حجز طيران أسعار رحلات سفر مطار شركة طيران ترانزيت شنط", "flights")
     add("اتصل بنا", "/contact/", "", "ماظا حول العالم", "🌍", "تواصل",
         "تواصل مع ماظا حول العالم عن طريق رسائل صفحة الفيسبوك وقناة اليوتيوب.",
         "اتصل بنا تواصل فيسبوك يوتيوب سؤال رسالة", "static")
@@ -4014,5 +4117,6 @@ if __name__ == "__main__":
     build_opportunities()
     build_country_opportunity_pages()
     build_tourism()
+    build_flights()
     build_sitemap_robots()
     print(f"Built {len(ALL_PATHS)} pages + {assistant_entries} assistant index entries")
