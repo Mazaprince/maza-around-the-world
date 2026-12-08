@@ -14,9 +14,11 @@
     strip.setAttribute('aria-label', 'أسعار العملات والذهب والفضة مقابل الدولار');
     strip.innerHTML = '<div class="container"><h2>💱 أسعار العملات والذهب والفضة مقابل الدولار الأمريكي</h2>'
       + '<p class="currency-note"><span class="currency-updated">آخر تحديث: 8 ديسمبر 2026</span> — الأسعار استرشادية وبتتغير على مدار اليوم، وسعر البنك أو الصرافة أو محل الذهب ممكن يختلف شوية (المصنعية والضرايب مش محسوبة).</p>'
-      + '<div class="currency-row">' + chips + '</div></div>';
+      + '<div class="currency-row">' + chips + chips + '</div></div>';
     document.body.appendChild(strip);
   }
+  var row = strip.querySelector('.currency-row');
+  if (row && !row.dataset.doubled && row.children.length <= 28) { row.innerHTML += row.innerHTML; row.dataset.doubled = '1'; }
   var KEY = 'maza-rates-v1', TTL = 6 * 60 * 60 * 1000;
 
   function fmt(v) {

@@ -154,7 +154,7 @@ def page(path, title, desc, body, active=""):
 <script>(function(){{var t=null;try{{t=localStorage.getItem('maza-theme');}}catch(e){{}}if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.dataset.theme=t;}})();</script>
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261208-sticky">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208-thin">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {{
@@ -175,7 +175,7 @@ def page(path, title, desc, body, active=""):
 {assistant_widget()}
 <script src="/assets/js/main.js?v=20261207-menu"></script>
 <script src="/assets/js/assistant.js" defer></script>
-<script src="/assets/js/currency.js" defer></script>
+<script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
 </html>
 '''
@@ -3185,7 +3185,7 @@ def currency_strip():
   <div class="container">
     <h2>💱 أسعار العملات والذهب والفضة مقابل الدولار الأمريكي</h2>
     <p class="currency-note"><span class="currency-updated">آخر تحديث: 8 ديسمبر 2026</span> — الأسعار استرشادية وبتتغير على مدار اليوم، وسعر البنك أو الصرافة أو محل الذهب ممكن يختلف شوية (المصنعية والضرايب مش محسوبة).</p>
-    <div class="currency-row">{metals}{chips}</div>
+    <div class="currency-row">{metals}{chips}{metals}{chips}</div>
   </div>
 </section>
 '''
