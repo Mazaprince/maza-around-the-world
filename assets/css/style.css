@@ -530,3 +530,19 @@ body{padding-top:var(--ticker-h);padding-bottom:var(--strip-h)}
   .currency-row{animation:none}
   .currency-strip .container{overflow-x:auto}
 }
+
+/* Opaque yellow currency bar + compact header on scroll (Mohamed 2026-12-08) */
+.currency-strip{background:#f7c948 !important;color:#111 !important;opacity:1}
+.currency-strip .container{background:#f7c948}
+.currency-strip h2{background:#111 !important;color:#f7c948 !important}
+.currency-chip{color:#111;border-inline-start-color:rgba(0,0,0,.35)}
+.currency-chip .cur-val{color:#111}
+.currency-chip .cur-code{color:#333;opacity:1}
+.site-header{transition:box-shadow .2s}
+.header-inner,.logo,.cat-bar-inner,.social-icons a svg,.theme-toggle{transition:all .25s ease}
+body.header-compact .header-inner{min-height:40px}
+body.header-compact .logo{font-size:1.02rem}
+body.header-compact .social-icons a svg{width:24px;height:24px}
+body.header-compact .theme-toggle{width:32px;height:32px;font-size:1rem}
+body.header-compact .cat-bar-inner{padding-top:5px;padding-bottom:5px}
+body.header-compact .cat-scroll-btn{width:30px;height:30px}

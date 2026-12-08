@@ -316,3 +316,6 @@
 
 // Sticky currency strip on every page (2026-12-08)
 (function(){if(!document.querySelector('script[src*="currency.js"]')){var s=document.createElement('script');s.src='/assets/js/currency.js';s.defer=true;document.body.appendChild(s);}})();
+
+// Compact header on scroll (Mohamed 2026-12-08)
+(function(){var ticking=false;function upd(){document.body.classList.toggle('header-compact',window.scrollY>120);ticking=false;}window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
