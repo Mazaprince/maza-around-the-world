@@ -116,6 +116,7 @@ def footer():
       <a href="/privacy/">سياسة الخصوصية</a>
       <a href="/disclaimer/">إخلاء المسؤولية</a>
       <a href="/contact/">اتصل بنا</a>
+      <a href="mailto:contact@mazaaroundtheworld.com">✉️ contact@mazaaroundtheworld.com</a>
       <a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a>
       <a href="{FB}" target="_blank" rel="noopener">صفحة الفيسبوك</a>
     </nav></div>
@@ -906,6 +907,7 @@ def build_static_pages():
     <a href="{FB}" target="_blank" rel="noopener">{FB_SVG} صفحة الفيسبوك — ابعتلنا رسالة</a>
     <a href="{YT}" target="_blank" rel="noopener">{YT_SVG} قناة اليوتيوب</a>
   </p>
+  <p>أو ابعتلنا إيميل على: <a href="mailto:contact@mazaaroundtheworld.com" dir="ltr">contact@mazaaroundtheworld.com</a></p>
   <p>قبل ما تبعت، جرّب زر «اسألني» اللي تحت في الموقع أو دور في صفحة الدولة اللي تهمك — غالباً هتلاقي الإجابة بشرح مفصّل والمصدر الرسمي.</p>
   <p class="note">ملحوظة مهمة: إحنا موقع معلوماتي ومش مكتب هجرة ولا محامين ولا مستشارين مرخصين. المعلومات هنا للإرشاد العام من المصادر الرسمية، وقرارات الفيزا والقبول دايماً من الجهات الرسمية لكل دولة. وما تبعتش أبداً صور مستنداتك الشخصية أو بياناتك البنكية لأي حد.</p>
   </section>
@@ -3103,6 +3105,7 @@ def footer():
       <a href="/privacy/">سياسة الخصوصية</a>
       <a href="/disclaimer/">إخلاء المسؤولية</a>
       <a href="/contact/">اتصل بنا</a>
+      <a href="mailto:contact@mazaaroundtheworld.com">✉️ contact@mazaaroundtheworld.com</a>
       <a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a>
       <a href="{FB}" target="_blank" rel="noopener">صفحة الفيسبوك</a>
     </nav></div>
