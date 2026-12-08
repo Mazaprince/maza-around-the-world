@@ -230,9 +230,24 @@
     var left = Math.max(10, Math.min(r.right - w, window.innerWidth - w - 10));
     menu.style.width = w + 'px';
     menu.style.left = left + 'px';
-    menu.style.top = (r.bottom + 8) + 'px';
+    // No gap: menu overlaps the chip's bottom edge by 4px so the pointer
+    // never crosses dead space moving chip → menu (Mohamed 2026-12-07:
+    // menu vanished while moving down to an item).
+    menu.style.top = (r.bottom - 4) + 'px';
+  }
+  // Hover-intent: closing is delayed ~350ms and cancelled if the pointer
+  // re-enters the chip or the menu, so diagonal/slow movement is safe.
+  var closeTimers = new WeakMap();
+  function cancelClose(cat) {
+    var t = closeTimers.get(cat);
+    if (t) { clearTimeout(t); closeTimers.delete(cat); }
+  }
+  function scheduleClose(cat) {
+    cancelClose(cat);
+    closeTimers.set(cat, setTimeout(function () { close(cat); }, 350));
   }
   function open(cat) {
+    cancelClose(cat);
     if (openCat && openCat !== cat) close(openCat);
     position(cat);
     cat.classList.add('open');
@@ -241,6 +256,7 @@
     openCat = cat;
   }
   function close(cat) {
+    cancelClose(cat);
     cat.classList.remove('open');
     var chip = chipOf(cat);
     if (chip) chip.setAttribute('aria-expanded', 'false');
@@ -262,8 +278,19 @@
       if (hoverable.matches) open(cat);
     });
     cat.addEventListener('mouseleave', function () {
-      if (hoverable.matches) close(cat);
+      if (hoverable.matches) scheduleClose(cat);
     });
+    // Pointer over the menu itself keeps it open (menu is fixed-position,
+    // so listen on it directly as well as on the chip wrapper).
+    var menu = menuOf(cat);
+    if (menu) {
+      menu.addEventListener('mouseenter', function () {
+        if (hoverable.matches) { cancelClose(cat); open(cat); }
+      });
+      menu.addEventListener('mouseleave', function () {
+        if (hoverable.matches) scheduleClose(cat);
+      });
+    }
     chip.addEventListener('focus', function () {
       if (hoverable.matches) open(cat);
     });
