@@ -558,3 +558,10 @@ body.header-compact .cat-scroll-btn{width:24px;height:24px}
 body.header-compact .social-icons a svg{width:20px;height:20px}
 body.header-compact .theme-toggle{width:28px;height:28px;font-size:.9rem}
 .cat-chip{transition:padding .25s ease,font-size .25s ease}
+
+/* Navy/gold currency badge + prominent flights links (Mohamed 2026-12-08) */
+.currency-strip h2{background:linear-gradient(90deg,#143d6e,#1d5a96 58%,#143d6e) !important;color:var(--gold2) !important;opacity:1 !important}
+.cat-item.cat-flights{font-weight:900;color:#0b2a4a;background:#fff3c4}
+.cat-item.cat-flights:hover{background:#ffe58a}
+.btn-flights{background:linear-gradient(135deg,#f0c75e,#d4a437);color:#231a04 !important;font-weight:900;box-shadow:0 4px 16px rgba(212,164,55,.45)}
+.btn-flights:hover{filter:brightness(1.06);text-decoration:none}

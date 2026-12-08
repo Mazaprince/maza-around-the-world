@@ -154,7 +154,7 @@ def page(path, title, desc, body, active=""):
 <script>(function(){{var t=null;try{{t=localStorage.getItem('maza-theme');}}catch(e){{}}if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.dataset.theme=t;}})();</script>
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261208-badge3">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208-flightsnav">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {{
@@ -775,6 +775,7 @@ def build_home():
     <p class="hero-cta">
       <a class="btn btn-gold" href="#countries">اختار دولتك</a>
       <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">{YT_SVG} شوف فيديوهاتنا</a>
+      <a class="btn btn-flights" href="/flights/">✈️ احجز تذكرتك</a>
     </p>
   </div>
 </section>
@@ -3087,7 +3088,9 @@ def header(active=""):
             f'<a class="cat-item" role="menuitem" href="/{s}/scholarships/">'
             f'<span class="cat-item-icon">🎓</span>دراسة في {n}</a>'
             f'<a class="cat-item" role="menuitem" href="/{s}/tourism/">'
-            f'<span class="cat-item-icon">🧳</span>سياحة في {n}</a></div>')
+            f'<span class="cat-item-icon">🧳</span>سياحة في {n}</a>'
+            f'<a class="cat-item cat-flights" role="menuitem" href="/flights/">'
+            f'<span class="cat-item-icon">✈️</span>احجز تذكرة طيران</a></div>')
         chips += (f'<div class="cat" data-country="{s}">'
                   f'<a class="cat-chip{is_active}" href="/{s}/" aria-haspopup="true" aria-expanded="false">'
                   f'<span class="cat-flag">{c["flag"]}</span> {n}'
@@ -3266,6 +3269,7 @@ def build_home():
     <p class="hero-cta">
       <a class="btn btn-gold" href="#countries">اختار دولتك</a>
       <a class="btn btn-outline" href="{YT}" target="_blank" rel="noopener">{YT_SVG} شوف فيديوهاتنا</a>
+      <a class="btn btn-flights" href="/flights/">✈️ احجز تذكرتك</a>
     </p>
     <div class="hero-stats">
       <span>🗺️ 16 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span><span>🧳 سياحة بكل المناطق</span>
