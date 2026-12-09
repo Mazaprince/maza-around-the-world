@@ -2989,6 +2989,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/5832158590341680/"},
     "/jobs/canada-chef-windsor-2026/": {"youtube": "https://www.youtube.com/watch?v=g_2_pm3E0K0",
                               "facebook": "https://facebook.com/reel/1476097544498713/"},
+    "/scholarships/canada-york-pise-2027/": {"youtube": "https://www.youtube.com/watch?v=cuXQUToH_Fw",
+                              "facebook": "https://facebook.com/reel/1914917089649565/"},
 }
 
 def _yt_id(value):
