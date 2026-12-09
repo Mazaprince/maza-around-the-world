@@ -3947,7 +3947,7 @@ def build_tourism():
                 food_html = (f'<section class="section two-col"><div><h2>🍽️ الأكل المشهور</h2>{ul(r["food"])}</div>'
                              f'<div><h2>🎯 ايه اللي يتعمل هناك</h2>{ul(r["do"])}</div></section>')
             others = "".join(f'<a class="visa-card small" href="/{slug}/tourism/{o["slug"]}/"><span class="visa-icon">🧳</span><span class="visa-name notranslate" translate="no">{o["name"]}</span></a>'
-                             for o in regions if o["slug"] != r["slug"])[:4000]
+                             for o in [x for x in regions if x["slug"] != r["slug"]][:24])
             body = f"""
 <section class="country-hero small-hero" style="{hero_style(c)}">
   <div class="container"><div class="country-hero-flag">{c["flag"]}</div>
