@@ -3751,14 +3751,14 @@ def build_flights():
   <form id="flights-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;align-items:end;background:rgba(20,80,140,.08);border:1px solid rgba(20,80,140,.25);border-radius:14px;padding:18px">
     <label>من أي مدينة / مطار في العالم — اكتب اسم المدينة
       <span style="display:block;position:relative;margin-top:6px">
-        <input id="flight-from-text" type="text" autocomplete="off" required placeholder="مثال: القاهرة أو أورلاندو أو Tokyo" value="القاهرة — Cairo (CAI) · EG" style="display:block;width:100%;padding:10px;border-radius:8px;box-sizing:border-box">
+        <input id="flight-from-text" type="text" autocomplete="off" required placeholder="e.g. Egypt, Cairo, Orlando, Tokyo" value="Cairo (CAI)" style="display:block;width:100%;padding:10px;border-radius:8px;box-sizing:border-box">
         <input id="flight-from" type="hidden" value="CAI">
         <span id="flight-from-list" role="listbox" style="display:none;position:absolute;inset-inline:0;top:100%;z-index:60;background:var(--card,#fff);color:inherit;border:1px solid rgba(128,128,128,.4);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:start"></span>
       </span>
     </label>
     <label>إلى أي مدينة / مطار في العالم — اكتب اسم المدينة
       <span style="display:block;position:relative;margin-top:6px">
-        <input id="flight-to-text" type="text" autocomplete="off" required placeholder="مثال: نيويورك أو الإسكندرية أو طوكيو" value="نيويورك — New York (NYC) · US" style="display:block;width:100%;padding:10px;border-radius:8px;box-sizing:border-box">
+        <input id="flight-to-text" type="text" autocomplete="off" required placeholder="e.g. Canada, New York, Alexandria, Tokyo" value="New York (NYC)" style="display:block;width:100%;padding:10px;border-radius:8px;box-sizing:border-box">
         <input id="flight-to" type="hidden" value="NYC">
         <span id="flight-to-list" role="listbox" style="display:none;position:absolute;inset-inline:0;top:100%;z-index:60;background:var(--card,#fff);color:inherit;border:1px solid rgba(128,128,128,.4);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:start"></span>
       </span>
@@ -3797,7 +3797,7 @@ def build_flights():
 </div>
 <script>window.AIRPORT_LANG='ar';</script>
 <script src="/assets/js/airports.js?v=20261208"></script>
-<script src="/assets/js/airport-search.js?v=20261208c"></script>
+<script src="/assets/js/airport-search.js?v=20261208d"></script>
 <script>
 (function () {
   var form = document.getElementById('flights-form');
