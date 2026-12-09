@@ -774,7 +774,7 @@ def build_home():
 </section>
 <div class="container">
 <section class="section"><h2>💼 فرص شغل و🎓 منح دراسية</h2>
-<p>مش بس فيز: بنغطي فرص شغل حقيقية ومنح دراسية كاملة أو جزئية (50% على الأقل) في الـ16 دولة كلها، وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وغيرها. كل فرصة متأكدين منها من المصدر الرسمي، بالمرتب أو التمويل وطريقة التقديم خطوة بخطوة.</p>
+<p>مش بس فيز: بنغطي فرص شغل حقيقية ومنح دراسية كاملة أو جزئية (50% على الأقل) في الـ20 دولة كلها، وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وغيرها. كل فرصة متأكدين منها من المصدر الرسمي، بالمرتب أو التمويل وطريقة التقديم خطوة بخطوة.</p>
 <p class="socials"><a href="/jobs/">💼 شوف فرص الشغل</a> <a href="/scholarships/">🎓 شوف المنح الدراسية</a></p></section>
 {videos_block(latest_videos, "أحدث الفيديوهات")}
 {news_block(latest_news)}
@@ -1421,6 +1421,17 @@ FLAGS = {
  "ireland": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Ireland.svg?width=1280",
  "sweden": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Sweden.svg?width=1280",
 }
+
+# Expansion countries (Mohamed 2026-12-09: 16 -> 50, batch by batch).
+# Each new country ships as countries_extra_<slug>.py (COUNTRIES/PHOTOS/FLAGS)
+# + content_parts/<slug>.py + opportunities_extra_<slug>.py + tourism files.
+import glob as _ce_glob, importlib as _ce_il
+for _f in sorted(_ce_glob.glob(os.path.join(ROOT, "countries_extra_*.py"))):
+    _m = _ce_il.import_module(os.path.splitext(os.path.basename(_f))[0])
+    for _c in _m.COUNTRIES:
+        if _c["slug"] not in ORDER:
+            COUNTRIES.append(_c); ORDER.append(_c["slug"])
+    PHOTOS.update(getattr(_m, "PHOTOS", {})); FLAGS.update(getattr(_m, "FLAGS", {}))
 
 # Facebook Reel for the same video (cross-linking site <-> YouTube <-> Facebook)
 FB_REELS = {
@@ -3267,7 +3278,7 @@ def build_home():
       <a class="btn btn-flights" href="/flights/">✈️ احجز تذكرتك</a>
     </p>
     <div class="hero-stats">
-      <span>🗺️ 16 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span><span>🧳 سياحة بكل المناطق</span>
+      <span>🗺️ 20 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span><span>🧳 سياحة بكل المناطق</span>
     </div>
     <div class="hero-dots" role="group" aria-label="خلفيات الصفحة الرئيسية">{hero_dots}</div>
   </div>
@@ -3572,9 +3583,9 @@ for _m in sorted(_opp_glob.glob('opportunities_extra_*.py')):
 def build_opportunities():
     for section, hub_title, icon, intro in [
         ("jobs", "فرص العمل", "💼",
-         "فرص شغل حقيقية بنراجعها من المصدر الرسمي قبل النشر: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. بنلف على الـ16 دولة كلها — أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا وفرنسا وسويسرا وأيرلندا والسويد — وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها."),
+         "فرص شغل حقيقية بنراجعها من المصدر الرسمي قبل النشر: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. بنلف على الـ20 دولة كلها — وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها."),
         ("scholarships", "منح دراسية", "🎓",
-         "منح دراسية كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه بالظبط، آخر معاد، وطريقة التقديم خطوة بخطوة. بنلف على الـ16 دولة كلها وفي كل المجالات: طب وهندسة وزراعة وتقنية وإدارة وغيرها.")]:
+         "منح دراسية كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه بالظبط، آخر معاد، وطريقة التقديم خطوة بخطوة. بنلف على الـ20 دولة كلها وفي كل المجالات: طب وهندسة وزراعة وتقنية وإدارة وغيرها.")]:
         items = [o for o in OPPORTUNITIES if o["section"] == section]
         countries_f = sorted({(o["country_slug"], o["flag"]+" "+o["country"]) for o in items})
         fields_f = sorted({o["field"] for o in items})
@@ -3634,7 +3645,7 @@ def country_opportunities_preview(c, section):
         inner = f'<div class="news-grid">{"".join(opp_card(o) for o in items)}</div>'
     else:
         inner = (f'<div class="soon-box"><p>لسه بنجهّز أول {"فرص عمل" if section=="jobs" else "منح دراسية"} حقيقية ومتأكد منها من المصدر الرسمي في {c["name"]} — جاي قريباً. '
-                 f'تابعنا وهننشرها هنا أول ما تجهز، وشوف في نفس الوقت <a href="/{section}/">كل {"فرص العمل" if section=="jobs" else "المنح الدراسية"} في الـ16 دولة</a>.</p></div>')
+                 f'تابعنا وهننشرها هنا أول ما تجهز، وشوف في نفس الوقت <a href="/{section}/">كل {"فرص العمل" if section=="jobs" else "المنح الدراسية"} في الـ20 دولة</a>.</p></div>')
     return (f'<section class="section" id="{section}-{c["slug"]}"><h2>{icon} {label}</h2>{inner}'
             f'<p class="socials"><a href="/{c["slug"]}/{section}/">{icon} ادخل قسم {label} ←</a></p></section>')
 
@@ -3655,7 +3666,7 @@ def build_country_opportunity_pages():
                 inner = filter_html + f'<div class="news-grid">{"".join(opp_card(o) for o in items)}</div>'
             else:
                 inner = (f'<div class="soon-box"><p>جاي قريباً — بنراجع دلوقتي أول {"فرص عمل" if section=="jobs" else "منح دراسية"} في {c["name"]} من المصادر الرسمية، وهننشرها هنا بالمرتب أو التمويل وطريقة التقديم خطوة بخطوة أول ما نتأكد منها.</p>'
-                         f'<p class="socials"><a href="/{section}/">شوف كل {"فرص العمل" if section=="jobs" else "المنح الدراسية"} في الـ16 دولة</a> '
+                         f'<p class="socials"><a href="/{section}/">شوف كل {"فرص العمل" if section=="jobs" else "المنح الدراسية"} في الـ20 دولة</a> '
                          f'<a href="{YT}" target="_blank" rel="noopener">{YT_SVG} اشترك في اليوتيوب</a></p></div>')
             body = f"""
 <section class="country-hero small-hero" style="{hero_style(c)}">
@@ -3686,7 +3697,7 @@ def build_immigration_hub():
   <div class="container">
     <div class="country-hero-flag">🌍</div>
     <h1>قسم الهجرة</h1>
-    <p>كل أنواع الفيز في 16 دولة، مفصّصة حتة حتة ومشروحة بالتفصيل من المصدر الرسمي.</p>
+    <p>كل أنواع الفيز في 20 دولة، مفصّصة حتة حتة ومشروحة بالتفصيل من المصدر الرسمي.</p>
   </div>
 </section>
 <div class="container">
@@ -3696,11 +3707,11 @@ def build_immigration_hub():
   <div class="countries-grid">{cards}</div></section>
   <section class="section"><h2>أقسام الموقع التانية</h2>
   <div class="main-cards">
-    <a class="main-card main-card-jobs" href="/jobs/"><span class="main-card-icon">💼</span><span class="main-card-title">فرص العمل</span><span class="main-card-desc">فرص شغل حقيقية بالمرتب وطريقة التقديم القانونية في الـ16 دولة.</span><span class="main-card-more">شوف فرص العمل ←</span></a>
-    <a class="main-card main-card-scholarships" href="/scholarships/"><span class="main-card-icon">🎓</span><span class="main-card-title">المنح الدراسية</span><span class="main-card-desc">منح كاملة وجزئية 50% على الأقل في الـ16 دولة وكل المجالات.</span><span class="main-card-more">شوف المنح الدراسية ←</span></a>
+    <a class="main-card main-card-jobs" href="/jobs/"><span class="main-card-icon">💼</span><span class="main-card-title">فرص العمل</span><span class="main-card-desc">فرص شغل حقيقية بالمرتب وطريقة التقديم القانونية في الـ20 دولة.</span><span class="main-card-more">شوف فرص العمل ←</span></a>
+    <a class="main-card main-card-scholarships" href="/scholarships/"><span class="main-card-icon">🎓</span><span class="main-card-title">المنح الدراسية</span><span class="main-card-desc">منح كاملة وجزئية 50% على الأقل في الـ20 دولة وكل المجالات.</span><span class="main-card-more">شوف المنح الدراسية ←</span></a>
   </div></section>
 </div>'''
-    ALL_PATHS.append(page("/immigration/", "قسم الهجرة — كل أنواع الفيز في 16 دولة",
+    ALL_PATHS.append(page("/immigration/", "قسم الهجرة — كل أنواع الفيز في 20 دولة",
         "قسم الهجرة في ماظا حول العالم: كل أنواع الفيز في أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا، بالمتطلبات والورق والخطوات.",
         body, active="/immigration/"))
 
@@ -3728,6 +3739,8 @@ for _f in sorted(_glob.glob(os.path.join(ROOT, "tourism_images_*.py"))):
     TOURISM_IMAGES.update(_il.import_module(_m).IMAGES)
 TOURISM = {"usa": _USA_A + _USA_B}
 TOURISM.update(_WORLD_A); TOURISM.update(_WORLD_B)
+for _f in sorted(_glob.glob(os.path.join(ROOT, "tourism_regions_extra_*.py"))):
+    TOURISM.update(_il.import_module(os.path.splitext(os.path.basename(_f))[0]).REGIONS)
 TOURISM_UNIT = {"usa":"ولاية","canada":"مقاطعة","australia":"ولاية","new-zealand":"منطقة","uk":"منطقة","germany":"ولاية","italy":"منطقة","spain":"منطقة","netherlands":"مقاطعة","portugal":"منطقة","slovenia":"منطقة","slovakia":"منطقة","france":"منطقة","switzerland":"منطقة","ireland":"منطقة","sweden":"منطقة"}
 # total real regions per country (for honest phase reporting on hubs)
 TOURISM_TOTAL = {"usa":50,"canada":13,"australia":8,"new-zealand":16,"uk":4,"germany":16,"italy":20,"spain":19,"netherlands":12,"portugal":20,"slovenia":12,"slovakia":8,"france":13,"switzerland":26,"ireland":4,"sweden":21}
@@ -3857,7 +3870,7 @@ def _tourism_tabs(c, active_tourism=True):
 
 def _photo_card(href, item):
     im = TOURISM_IMAGES.get(item.get("img_slug", item["slug"]), {})
-    img = (f'<img src="{im["img"]}" alt="{html.escape(item["name"])}" loading="lazy" decoding="async" width="800" height="600">'
+    img = (f'<img src="{im["img"]}" alt="{html.escape(item["name"])}" loading="lazy" decoding="async" width="800" height="600" onerror="this.remove()">'
            if im.get("img") else "")
     return (f'<a class="photo-card" href="{href}">{img}<span class="photo-card-body">'
             f'<h3>{item["name"]}</h3><p>{item["tagline"]}</p>'
@@ -3869,7 +3882,7 @@ def _detail_page(c, slug, r, item, kind):
     kind_ar = {"places":"أحلى الأماكن","food":"الأكل المشهور","activities":"ايه اللي يتعمل هناك"}[kind]
     credit = (f'<p class="img-credit">📷 الصورة: <a href="{im["src"]}" target="_blank" rel="noopener">Wikimedia Commons</a>'
               f'{" — " + html.escape(im["artist"]) if im.get("artist") else ""} ({html.escape(im.get("lic",""))})</p>') if im.get("img") else ""
-    hero = (f'<figure class="detail-hero"><img src="{im["img"]}" alt="{html.escape(item["name"])}" loading="eager" decoding="async" width="800" height="600">{credit}</figure>') if im.get("img") else ""
+    hero = (f'<figure class="detail-hero"><img src="{im["img"]}" alt="{html.escape(item["name"])}" loading="eager" decoding="async" width="800" height="600" onerror="this.remove()">{credit}</figure>') if im.get("img") else ""
     eat_label = {"places":"🍽️ كل واشرب ايه هناك","food":"📍 تتاكل فين","activities":"🍽️ كل واشرب ايه حوالين النشاط"}[kind]
     body = f"""
 <section class="country-hero small-hero" style="{hero_style(c)}">
@@ -3915,12 +3928,12 @@ def build_tourism():
     ordered = [next(c for c in COUNTRIES if c["slug"] == s) for s in ORDER]
     cards = "".join(
         f'<a class="news-card" href="/{c["slug"]}/tourism/"><p>{c["flag"]} سياحة {c["name"]}</p>'
-        f'<p>{len(TOURISM.get(c["slug"],[]))} {TOURISM_UNIT[c["slug"]]} ومنطقة بأحلى الأماكن والأكل</p><span>اكتشف ←</span></a>'
+        f'<p>{len(TOURISM.get(c["slug"],[]))} {TOURISM_UNIT.get(c["slug"], "منطقة")} ومنطقة بأحلى الأماكن والأكل</p><span>اكتشف ←</span></a>'
         for c in ordered)
     body = f"""
 <section class="country-hero" style="background:linear-gradient(135deg,#063a3a,#0e7a6d)">
   <div class="container"><div class="country-hero-flag">🧳</div>
-  <h1>قسم السياحة</h1><p>اكتشف 16 دولة منطقة منطقة: أحلى الأماكن، الأكل المشهور، وايه اللي يتعمل في كل مكان — وأمريكا بخمسين ولاية كاملة.</p></div>
+  <h1>قسم السياحة</h1><p>اكتشف 20 دولة منطقة منطقة: أحلى الأماكن، الأكل المشهور، وايه اللي يتعمل في كل مكان — وأمريكا بخمسين ولاية كاملة.</p></div>
 </section>
 <div class="container">
   <nav class="breadcrumb"><a href="/">الرئيسية</a> ← السياحة</nav>
@@ -3928,10 +3941,10 @@ def build_tourism():
   {_flights_box()}
 </div>"""
     ALL_PATHS.append(page("/tourism/", "قسم السياحة — كل دولة بمناطقها",
-        "سياحة 16 دولة منطقة منطقة: أحلى الأماكن والأكل المشهور وأحسن وقت للزيارة، وأمريكا بخمسين ولاية كاملة.",
+        "سياحة 20 دولة منطقة منطقة: أحلى الأماكن والأكل المشهور وأحسن وقت للزيارة، وأمريكا بخمسين ولاية كاملة.",
         body, active="/tourism/"))
     for c in ordered:
-        slug = c["slug"]; regions = TOURISM.get(slug, []); unit = TOURISM_UNIT[slug]
+        slug = c["slug"]; regions = TOURISM.get(slug, []); unit = TOURISM_UNIT.get(slug, "منطقة")
         rcards = "".join(
             f'<a class="news-card" href="/{slug}/tourism/{r["slug"]}/"><p>{c["flag"]} <span class="notranslate" translate="no">{r["name"]}</span></p>'
             f'<p>أهم مدينة: {r["capital"]}</p><p>{r["intro"]}</p><span>اكتشف <span class="notranslate" translate="no">{r["name"]}</span> ←</span></a>'
@@ -4048,7 +4061,7 @@ def build_assistant_index():
 
     add("ماظا حول العالم — دليلك للسفر والهجرة", "/", "", "كل الدول", "🌍",
         "الصفحة الرئيسية",
-        "16 دولة مفصّصة فيزا فيزا: عمل وسياحة ودراسة وهجرة ولم شمل واستثمار، بالمتطلبات والورق والخطوات واحدة واحدة.",
+        "20 دولة مفصّصة فيزا فيزا: عمل وسياحة ودراسة وهجرة ولم شمل واستثمار، بالمتطلبات والورق والخطوات واحدة واحدة.",
         "الرئيسية الدول الهجرة السفر الفيز أرخص أسهل طريقة مقارنة", "home")
 
     category_labels = {
@@ -4094,14 +4107,14 @@ def build_assistant_index():
                               p["fees"], p["time"], p["source_name"]]),
                     "visa")
 
-    add("قسم الهجرة — كل أنواع الفيز في 16 دولة", "/immigration/", "", "كل الدول", "🌍", "🌍 الهجرة",
+    add("قسم الهجرة — كل أنواع الفيز في 20 دولة", "/immigration/", "", "كل الدول", "🌍", "🌍 الهجرة",
         "كل أنواع الفيز في أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا: عمل وسياحة ودراسة وهجرة ولم شمل واستثمار.",
         "هجرة فيز كل أنواع الفيز الدول قسم الهجرة", "immigration")
-    add("فرص شغل حقيقية في 16 دولة", "/jobs/", "", "كل الدول", "💼", "💼 فرص شغل",
+    add("فرص شغل حقيقية في 20 دولة", "/jobs/", "", "كل الدول", "💼", "💼 فرص شغل",
         "فرص شغل حقيقية متأكد منها من المصدر الرسمي في أمريكا وكندا وأستراليا ونيوزيلندا وإنجلترا وألمانيا وإيطاليا وإسبانيا وهولندا والبرتغال وسلوفينيا وسلوفاكيا، كل المجالات طب وتمريض وهندسة وزراعة وصناعة وتقنية، بالمرتب وطريقة التقديم.",
         "فرص شغل وظائف عمل مرتب تقديم أجانب تصريح عمل كفالة", "jobs")
     add("منح دراسية كاملة وجزئية", "/scholarships/", "", "كل الدول", "🎓", "🎓 منح دراسية",
-        "منح دراسية كاملة أو 80% أو 50% على الأقل في الـ16 دولة، كل المجالات، بشروط الأهلية وطريقة التقديم وآخر معاد من المصدر الرسمي.",
+        "منح دراسية كاملة أو 80% أو 50% على الأقل في الـ20 دولة، كل المجالات، بشروط الأهلية وطريقة التقديم وآخر معاد من المصدر الرسمي.",
         "منح دراسية منحة كاملة ممولة دراسة ماجستير دكتوراه تقديم", "scholarships")
     for o in OPPORTUNITIES:
         add(o["title"], f'/{o["section"]}/{o["slug"]}/', o["country_slug"], o["country"], o["flag"],
@@ -4137,7 +4150,7 @@ def build_assistant_index():
                         add(f'{i["name"]} — {r["name"]}، {c["name"]}', f'/{slug}/tourism/{r["slug"]}/{i["slug"]}/', slug, c["name"], c["flag"], "🧳 سياحة",
                             i["tagline"], " ".join([i["name"], i["desc"], i["location"], i["price"], "سياحة أكل أسعار عنوان"]), "tourism")
     add("قسم السياحة — كل دولة بمناطقها", "/tourism/", "", "كل الدول", "🧳", "🧳 سياحة",
-        "سياحة 16 دولة منطقة منطقة: أمريكا بخمسين ولاية، وكندا وأستراليا وأوروبا بأحلى الأماكن والأكل المشهور وأحسن وقت للزيارة.",
+        "سياحة 20 دولة منطقة منطقة: أمريكا بخمسين ولاية، وكندا وأستراليا وأوروبا بأحلى الأماكن والأكل المشهور وأحسن وقت للزيارة.",
         "سياحة سفر رحلات أماكن أكل تذاكر طيران كل الدول مناطق", "tourism")
     add("حجز تذاكر طيران — قارن الأسعار من بلدك لأي بلد", "/flights/", "", "كل الدول", "✈️", "✈️ تذاكر الطيران",
         "دور على تذاكر طيران وقارن الأسعار من القاهرة والرياض ودبي ومدن عربية كتير لأمريكا وكندا وأوروبا وأستراليا، والحجز والدفع عند شركة الطيران أو موقع الحجز.",
@@ -4170,13 +4183,34 @@ def build_assistant_index():
             "kind": "update",
         })
 
-    out = os.path.join(ROOT, "assets", "js", "assistant-data.js")
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as f:
+    # Split index into <=1.2MB parts: GitHub snapshot push rejects >~2MiB bodies,
+    # and the index grows with every country (50-country target).
+    jsdir = os.path.join(ROOT, "assets", "js")
+    os.makedirs(jsdir, exist_ok=True)
+    parts, cur, cur_size = [], [], 0
+    for e in entries:
+        blob = json.dumps(e, ensure_ascii=False, separators=(",", ":"))
+        size = len(blob.encode("utf-8")) + 1
+        if cur and cur_size + size > 1200000:
+            parts.append(cur); cur, cur_size = [], 0
+        cur.append(blob); cur_size += size
+    if cur:
+        parts.append(cur)
+    for i, part in enumerate(parts, 1):
+        with open(os.path.join(jsdir, f"assistant-data-{i}.js"), "w", encoding="utf-8") as f:
+            f.write("// Generated by build.py — do not edit by hand.\n")
+            f.write("window.MAZA_ASSISTANT_INDEX=(window.MAZA_ASSISTANT_INDEX||[]).concat([")
+            f.write(",".join(part))
+            f.write("]);\n")
+    # remove stale higher-numbered parts from earlier larger builds
+    n = len(parts) + 1
+    while os.path.exists(os.path.join(jsdir, f"assistant-data-{n}.js")):
+        os.remove(os.path.join(jsdir, f"assistant-data-{n}.js")); n += 1
+    with open(os.path.join(jsdir, "assistant-data-manifest.js"), "w", encoding="utf-8") as f:
         f.write("// Generated by build.py — do not edit by hand.\n")
-        f.write("window.MAZA_ASSISTANT_INDEX = ")
-        json.dump(entries, f, ensure_ascii=False, separators=(",", ":"))
-        f.write(";\n")
+        f.write(f"window.MAZA_ASSISTANT_PARTS={len(parts)};\n")
+    with open(os.path.join(jsdir, "assistant-data.js"), "w", encoding="utf-8") as f:
+        f.write("// Generated by build.py — index is split into assistant-data-N.js parts; see assistant-data-manifest.js\n")
     return len(entries)
 
 _page = page
