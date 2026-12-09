@@ -443,7 +443,7 @@
         if (entry.kind === 'hub') score += 8;
       }
 
-      return { entry: entry, score: score };
+      return { entry: entry, score: score, exact: exact };
     }).filter(function (item) {
       return item.score >= 28;
     }).sort(function (a, b) {
@@ -590,20 +590,19 @@
       return entry.kind === section && entry.u.indexOf('/' + section + '/') === 0 && entry.u.split('/').length > 3;
     }).map(function (entry) {
       var score = 0;
+      var exact = false;
       var titleField = normalize([entry.t, entry.field || ''].join(' '));
       terms.forEach(function (term) {
-        // Arabic ال-prefix: «التمريض» must match term «تمريض».
+        // STRICT: profession must appear in title/field, not just body text.
         if (hasPhrase(titleField, term) ||
-            (term.length >= 4 && titleField.indexOf(term) !== -1)) score += 60;
-        else if (hasPhrase(entry._normAll, term) ||
-            (term.length >= 4 && entry._normAll.indexOf(term) !== -1)) score += 18;
+            (term.length >= 4 && titleField.indexOf(term) !== -1)) { score += 60; exact = true; }
       });
       score += overlapScore(queryTokens, entry._titleTokens, 10, 40);
       if (!professions.length) score += 50;
       if (entry.pay) score += 4;
-      return { entry: entry, score: score };
+      return { entry: entry, score: score, exact: exact };
     }).sort(function (a, b) { return b.score - a.score; });
-    var strong = scored.filter(function (item) { return item.score >= 40; });
+    var strong = professions.length ? scored.filter(function (i){return i.exact;}) : scored.filter(function (item) { return item.score >= 40; });
 
     var inCountry = countries.length
       ? strong.filter(function (i) { return countries.indexOf(i.entry.c) !== -1; })
@@ -614,14 +613,9 @@
       elsewhere: !inCountry.length
         ? (function () {
             var rel = scored.filter(function (i) {
-              return i.score >= 18 &&
+              return i.exact &&
                 (!countries.length || countries.indexOf(i.entry.c) === -1);
             }).slice(0, 3).map(function (i) { return i.entry; });
-            if (!rel.length && section === 'jobs' && professions.length) {
-              rel = scored.filter(function (i) {
-                return /بناء|عامل|construction/i.test(i.entry.t + ' ' + (i.entry.field || ''));
-              }).slice(0, 3).map(function (i) { return i.entry; });
-            }
             return rel;
           })() : []
     };
@@ -763,7 +757,7 @@
           (section === 'jobs' ? 'فرصة شغل مطابقة لمهنتك' : 'منحة مطابقة لمجالك') +
           ' على الموقع. الفرص بتتحدث كل يوم، فتابع قسم ' +
           (section === 'jobs' ? 'فرص الشغل' : 'المنح') +
-          ' وجرّب دولة تانية أو اكتب مهنتك بطريقة تانية.' + disclaimer,
+          ' وجرّب دولة تانية. لو تحب أوريك أقرب مجالات (مش مطابقة لمهنتك بالظبط) اكتب: وريني الأقرب.' + disclaimer,
         results: [], fallback: true,
         found: { intents: [], countries: rec.countries, concepts: [], recommend: section }
       };
