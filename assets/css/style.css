@@ -565,3 +565,5 @@ body.header-compact .theme-toggle{width:28px;height:28px;font-size:.9rem}
 .cat-item.cat-flights:hover{background:#ffe58a}
 .btn-flights{background:linear-gradient(135deg,#f0c75e,#d4a437);color:#231a04 !important;font-weight:900;box-shadow:0 4px 16px rgba(212,164,55,.45)}
 .btn-flights:hover{filter:brightness(1.06);text-decoration:none}
+.assistant-result-facts{background:var(--surface-muted,#f4f6fb);border:1px solid var(--card-border);border-radius:10px;padding:8px 11px;margin:0 0 10px;font-size:.9rem;line-height:1.75}
+.assistant-result-facts div{overflow-wrap:anywhere}

@@ -25,7 +25,11 @@
     'netherlands': ['هولندا', 'هولندي', 'هولنديه', 'امستردام', 'netherlands', 'holland', 'dutch'],
     'portugal': ['البرتغال', 'برتغال', 'برتغالي', 'لشبونه', 'portugal', 'portuguese'],
     'slovenia': ['سلوفينيا', 'سلوفيني', 'slovenia', 'slovenian'],
-    'slovakia': ['سلوفاكيا', 'سلوفاكي', 'slovakia', 'slovak']
+    'slovakia': ['سلوفاكيا', 'سلوفاكي', 'slovakia', 'slovak'],
+    'france': ['فرنسا', 'فرنسي', 'فرنسيه', 'باريس', 'france', 'french', 'paris'],
+    'switzerland': ['سويسرا', 'سويسري', 'زيورخ', 'جنيف', 'switzerland', 'swiss', 'zurich', 'geneva'],
+    'ireland': ['ايرلندا', 'أيرلندا', 'ايرلندي', 'دبلن', 'ireland', 'irish', 'dublin'],
+    'sweden': ['السويد', 'سويد', 'سويدي', 'ستوكهولم', 'sweden', 'swedish', 'stockholm']
   };
 
   var CONCEPTS = {
@@ -311,6 +315,181 @@
     };
   }
 
+
+  // Profession/field synonyms (Arabic + English). The assistant matches
+  // the visitor's own profession against the site's real job/scholarship
+  // pages only — it never invents an opening.
+  var PROFESSIONS = {
+    carpenter: ['نجار', 'نجاره', 'نجارين', 'carpenter', 'carpentry', 'joiner'],
+    nurse: ['ممرض', 'ممرضه', 'تمريض', 'nurse', 'nursing'],
+    doctor: ['طبيب', 'دكتور', 'طب', 'اطباء', 'doctor', 'physician', 'medical doctor'],
+    engineer: ['مهندس', 'مهندسه', 'هندسه', 'engineer', 'engineering'],
+    civil: ['مدني', 'انشاءات', 'civil engineer'],
+    electrical: ['كهرباء', 'كهربائي', 'electrical', 'electrician'],
+    mechanical: ['ميكانيكا', 'ميكانيكي', 'mechanical', 'mechanic'],
+    software: ['برمجه', 'مبرمج', 'برمجيات', 'سوفتوير', 'software', 'programmer', 'developer', 'devops'],
+    it: ['تقنيه معلومات', 'علوم حاسب', 'حاسب', 'كمبيوتر', 'ذكاء اصطناعي', 'بيانات', 'computer science', 'data', 'ai'],
+    teacher: ['مدرس', 'مدرسه', 'معلم', 'معلمه', 'تدريس', 'teacher', 'teaching', 'lecturer', 'محاضر'],
+    chef: ['طباخ', 'شيف', 'طهي', 'مطبخ', 'chef', 'cook', 'cooking'],
+    driver: ['سواق', 'سائق', 'قياده', 'شاحنه', 'شاحنات', 'driver', 'truck', 'trucker'],
+    plumber: ['سباك', 'سباكه', 'plumber', 'plumbing'],
+    welder: ['لحام', 'لحامه', 'welder', 'welding'],
+    farmer: ['مزارع', 'زراعه', 'زراعي', 'حصاد', 'farmer', 'agriculture', 'farm', 'harvest'],
+    construction: ['بناء', 'عامل بناء', 'مقاولات', 'construction', 'builder'],
+    accountant: ['محاسب', 'محاسبه', 'accountant', 'accounting'],
+    pharmacist: ['صيدلي', 'صيدله', 'pharmacist', 'pharmacy'],
+    dentist: ['اسنان', 'طبيب اسنان', 'dentist', 'dental'],
+    physio: ['علاج طبيعي', 'physiotherapist', 'physiotherapy'],
+    hospitality: ['فندق', 'فنادق', 'ضيافه', 'سياحه وفنادق', 'hospitality', 'hotel'],
+    caregiver: ['رعايه', 'مسنين', 'مقدم رعايه', 'caregiver', 'care worker', 'healthcare assistant'],
+    painter: ['دهان', 'دهانات', 'نقاش', 'painter', 'painting'],
+    cleaner: ['تنظيف', 'تنضيف', 'عامل نظافه', 'cleaner', 'cleaning', 'housekeeping'],
+    security: ['امن', 'حارس', 'security', 'guard'],
+    sales: ['مبيعات', 'بائع', 'sales'],
+    marketing: ['تسويق', 'marketing'],
+    researcher: ['باحث', 'بحث', 'دكتوراه', 'researcher', 'research', 'phd', 'postdoc'],
+    architect: ['معماري', 'عماره', 'architect', 'architecture'],
+    veterinarian: ['بيطري', 'veterinarian', 'vet'],
+    laboratory: ['مختبر', 'معمل', 'تحاليل', 'laboratory', 'lab'],
+    radiology: ['اشعه', 'موجات فوق صوتيه', 'سونار', 'radiology', 'ultrasound', 'sonographer'],
+    childcare: ['حضانه', 'رعايه اطفال', 'childcare', 'kindergarten'],
+    hairdresser: ['حلاق', 'كوافير', 'hairdresser', 'barber'],
+    tailor: ['خياط', 'خياطه', 'tailor'],
+    baker: ['خباز', 'مخبز', 'baker', 'bakery'],
+    butcher: ['جزار', 'butcher'],
+    fisherman: ['صياد', 'صيد', 'fisherman', 'fishing'],
+    lawyer: ['محامي', 'قانون', 'lawyer', 'law', 'legal'],
+    translator: ['مترجم', 'ترجمه', 'translator', 'translation'],
+    designer: ['مصمم', 'تصميم', 'designer', 'design'],
+    photographer: ['مصور', 'تصوير', 'photographer'],
+    social: ['اخصائي اجتماعي', 'خدمه اجتماعيه', 'social worker'],
+    psychology: ['نفسي', 'صحه نفسيه', 'psychologist', 'psychology', 'mental health'],
+    business: ['اداره اعمال', 'اداره', 'بيزنس', 'business', 'management', 'mba'],
+    economics: ['اقتصاد', 'economics', 'finance', 'تمويل', 'بنوك'],
+    energy: ['طاقه', 'بترول', 'نفط', 'غاز', 'energy', 'oil', 'petroleum'],
+    aviation: ['طيران', 'طيار', 'aviation', 'pilot'],
+    environment: ['بيئه', 'مناخ', 'environment', 'climate'],
+    chemistry: ['كيمياء', 'كيميائي', 'chemistry', 'chemical'],
+    physics: ['فيزياء', 'physics'],
+    biology: ['احياء', 'بيولوجي', 'biology', 'genomics', 'جينوم'],
+    mathematics: ['رياضيات', 'mathematics', 'math'],
+    language: ['لغات', 'ادب', 'فلسفه', 'تاريخ', 'languages', 'literature', 'philosophy', 'history']
+  };
+
+  var JOB_INTENT = ['شغل', 'وظيفه', 'وظائف', 'فرصه عمل', 'فرص عمل', 'اشتغل', 'بشتغل', 'مهنتي', 'مهنه', 'خبره', 'خبرتي', 'بدور علي شغل', 'عاوز اشتغل', 'عاوزه اشتغل', 'job', 'jobs', 'work', 'career', 'profession'];
+  var SCHOLARSHIP_INTENT = ['منحه', 'منح', 'scholarship', 'scholarships', 'تمويل دراسه', 'دراسه مموله', 'ماجستير ممول', 'دكتوراه مموله'];
+
+  function detectProfessions(normalizedQuery) {
+    return detectFromMap(normalizedQuery, PROFESSIONS);
+  }
+
+  // Recommend real site pages: kind jobs/scholarships detail pages only.
+  // Country named -> filter to it; none named -> best matches anywhere.
+  function recommend(query, index, section) {
+    var normalizedQuery = normalize(query);
+    var countries = detectCountries(normalizedQuery);
+    var professions = detectProfessions(normalizedQuery);
+    var terms = [];
+    professions.forEach(function (p) {
+      PROFESSIONS[p].forEach(function (t) { terms.push(normalize(t)); });
+    });
+    var queryTokens = tokens(query, false);
+
+    var scored = (index || []).map(prepareEntry).filter(function (entry) {
+      return entry.kind === section && entry.u.indexOf('/' + section + '/') === 0 && entry.u.split('/').length > 3;
+    }).map(function (entry) {
+      var score = 0;
+      var titleField = normalize([entry.t, entry.field || ''].join(' '));
+      terms.forEach(function (term) {
+        // Arabic ال-prefix: «التمريض» must match term «تمريض».
+        if (hasPhrase(titleField, term) ||
+            (term.length >= 4 && titleField.indexOf(term) !== -1)) score += 60;
+        else if (hasPhrase(entry._normAll, term) ||
+            (term.length >= 4 && entry._normAll.indexOf(term) !== -1)) score += 18;
+      });
+      score += overlapScore(queryTokens, entry._titleTokens, 10, 40);
+      if (!professions.length) score += 50;
+      if (entry.pay) score += 4;
+      return { entry: entry, score: score };
+    }).sort(function (a, b) { return b.score - a.score; });
+    var strong = scored.filter(function (item) { return item.score >= 40; });
+
+    var inCountry = countries.length
+      ? strong.filter(function (i) { return countries.indexOf(i.entry.c) !== -1; })
+      : strong;
+    return {
+      countries: countries, professions: professions,
+      results: inCountry.slice(0, 4).map(function (i) { return i.entry; }),
+      elsewhere: !inCountry.length
+        ? scored.filter(function (i) {
+            return i.score >= 18 &&
+              (!countries.length || countries.indexOf(i.entry.c) === -1);
+          }).slice(0, 3).map(function (i) { return i.entry; }) : []
+    };
+  }
+
+
+  var MONTHS = {
+    1: ['يناير', 'january', 'jan'], 2: ['فبراير', 'february', 'feb'],
+    3: ['مارس', 'march', 'mar'], 4: ['ابريل', 'april', 'apr'],
+    5: ['مايو', 'may'], 6: ['يونيو', 'يونيه', 'june', 'jun'],
+    7: ['يوليو', 'يوليه', 'july', 'jul'], 8: ['اغسطس', 'august', 'aug'],
+    9: ['سبتمبر', 'september', 'sep', 'sept'], 10: ['اكتوبر', 'october', 'oct'],
+    11: ['نوفمبر', 'november', 'nov'], 12: ['ديسمبر', 'december', 'dec']
+  };
+  var MONTH_NAMES = ['', 'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function detectMonth(normalizedQuery) {
+    var found = 0;
+    Object.keys(MONTHS).forEach(function (m) {
+      if (MONTHS[m].some(function (t) { return hasPhrase(normalizedQuery, t); })) {
+        found = Number(m);
+      }
+    });
+    return found;
+  }
+
+  function detectAge(normalizedQuery) {
+    var match = normalizedQuery.match(/(?:عمري|عندي|سنّي|سني|age)\s*(\d{1,2})/) ||
+      normalizedQuery.match(/(\d{1,2})\s*(?:سنه|سنوات|عام|years old)/);
+    if (!match) return 0;
+    var age = Number(match[1]);
+    return age >= 10 && age <= 80 ? age : 0;
+  }
+
+  // General seasonal guidance only — never an exact fare. Exact prices
+  // come from the live search on /flights/.
+  function travelAdvice(query, index) {
+    var normalizedQuery = normalize(query);
+    var countries = detectCountries(normalizedQuery);
+    var month = detectMonth(normalizedQuery);
+    var southern = countries.some(function (c) {
+      return c === 'australia' || c === 'new-zealand';
+    });
+    var parts = [];
+    if (month) {
+      var peak = [6, 7, 8, 12].indexOf(month) !== -1;
+      var cheap = [1, 2, 9, 10, 11].indexOf(month) !== -1;
+      if (southern) { peak = [12, 1, 2].indexOf(month) !== -1; cheap = [6, 7, 8].indexOf(month) !== -1; }
+      parts.push('شهر ' + MONTH_NAMES[month] + (peak
+        ? ' غالبًا من أغلى الشهور للسفر (موسم ذروة وإجازات)، فالأسعار بتكون أعلى من المعتاد.'
+        : cheap
+          ? ' غالبًا من الشهور الأرخص للسفر لأنه بره موسم الذروة، ففرصتك في سعر كويس أعلى.'
+          : ' شهر متوسط في الأسعار عادةً، لا ذروة ولا أرخص حاجة.'));
+    }
+    parts.push(southern
+      ? 'خد بالك إن أستراليا ونيوزيلندا فصولهم معكوسة: صيفهم في ديسمبر ويناير وهو الذروة والأغلى، وشتاهم من يونيو لأغسطس أرخص عادةً.'
+      : 'بشكل عام أرخص فترات السفر لأوروبا وأمريكا وكندا بتكون منتصف يناير لفبراير، وسبتمبر لنوفمبر (بره إجازات المدارس)، وأغلى فترات هي الصيف من يونيو لأغسطس وحوالين الكريسماس وراس السنة وعيد الفصح، وكمان مواسم الأعياد للوجهات العربية.');
+    parts.push('نصايح بتفرق فعلًا: سافر وسط الأسبوع (التلات والأربع أرخص غالبًا من الجمعة والحد)، احجز الدولي قبلها بـ6 لـ8 أسابيع تقريبًا، وخليك مرن يوم أو اتنين حوالين معادك وقارن مطارات قريبة.');
+    parts.push('دي إرشادات موسمية عامة مش أسعار مضمونة، والأسعار بتتغير كل يوم حسب شركة الطيران والمقاعد. ادخل صفحة حجز الطيران ودور بتواريخك بالظبط عشان تشوف السعر الحقيقي وتقارن:');
+    var flights = (index || []).filter(function (e) { return e.u === '/flights/'; });
+    return {
+      text: parts.join(' '), results: flights, fallback: !flights.length,
+      found: { intents: ['travel-time'], countries: countries, concepts: [] }
+    };
+  }
+
   function shortText(text, maxLength) {
     var clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (clean.length <= maxLength) return clean;
@@ -318,6 +497,68 @@
   }
 
   function answer(query, index) {
+    var normalizedQuery = normalize(query);
+    var professions = detectProfessions(normalizedQuery);
+    var wantsScholarship = SCHOLARSHIP_INTENT.some(function (t) {
+      return hasPhrase(normalizedQuery, t);
+    });
+    var wantsJob = JOB_INTENT.some(function (t) {
+      return hasPhrase(normalizedQuery, t);
+    });
+    var mentionsVisa = hasPhrase(normalizedQuery, 'فيزا') ||
+      hasPhrase(normalizedQuery, 'visa');
+    var wantsTravelTime = ['ارخص وقت', 'احسن وقت', 'افضل وقت', 'امتي اسافر',
+      'امتى اسافر', 'متى اسافر', 'وقت السفر', 'cheapest time', 'best time to travel',
+      'best time to fly', 'when to travel', 'when to fly'].some(function (t) {
+        return hasPhrase(normalizedQuery, t);
+      }) || (detectMonth(normalizedQuery) &&
+        ['سفر', 'السفر', 'اسافر', 'طيران', 'تذكره', 'تذاكر', 'رحله', 'غالي', 'رخيص', 'اسعار', 'travel', 'flight', 'fly', 'expensive', 'cheap']
+          .some(function (t) { return hasPhrase(normalizedQuery, t); }));
+    if (wantsTravelTime && !mentionsVisa) return travelAdvice(query, index);
+    // A named profession (or منحة + field) means: recommend real pages.
+    // Plain visa questions keep the normal visa search.
+    if ((wantsScholarship && (professions.length || detectCountries(normalizedQuery).length)) ||
+        (!wantsScholarship && professions.length && (wantsJob || !mentionsVisa)) ||
+        (!wantsScholarship && wantsJob && !mentionsVisa &&
+         detectCountries(normalizedQuery).length)) {
+      var section = wantsScholarship ? 'scholarships' : 'jobs';
+      var rec = recommend(query, index, section);
+      var disclaimer = ' دي فرص حقيقية من صفحات الموقع من مصادر رسمية، بس التقديم والقبول مش مضمونين لأي حد — اقرأ الشروط كويس وقدم بنفسك من المصدر الرسمي، ومحدش يطلب منك فلوس توظيف.';
+      var age = detectAge(normalizedQuery);
+      var ageNote = age && section === 'scholarships'
+        ? ' وبما إن عمرك ' + age + ' سنة، راجع شرط السن في كل منحة قبل التقديم لأن منح كتير ليها حد أقصى للسن بيختلف من منحة للتانية.'
+        : '';
+      if (rec.results.length) {
+        return {
+          text: (section === 'jobs'
+            ? 'تمام، بناءً على مهنتك دي أنسب فرص الشغل اللي عندنا على الموقع دلوقتي، بالمرتب وآخر معاد وخطوات التقديم:'
+            : 'تمام، دي أنسب المنح اللي عندنا على الموقع لمجالك دلوقتي، بالتمويل وآخر معاد وخطوات التقديم:') + disclaimer,
+          results: rec.results, fallback: false,
+          found: { intents: [], countries: rec.countries, concepts: [], recommend: section }
+        };
+      }
+      if (rec.elsewhere.length) {
+        return {
+          text: 'بصراحة، ما عندناش دلوقتي ' +
+            (section === 'jobs' ? 'فرصة شغل مطابقة لمهنتك' : 'منحة مطابقة لمجالك') +
+            (rec.countries.length
+              ? ' في الدولة اللي اخترتها على الموقع. دي أقرب فرص مطابقة في دول تانية:'
+              : ' مطابقة تمامًا على الموقع. دي أقرب فرص لمجالك:') + ageNote + disclaimer,
+          results: rec.elsewhere, fallback: false,
+          found: { intents: [], countries: rec.countries, concepts: [], recommend: section }
+        };
+      }
+      return {
+        text: 'بصراحة، ما لقيتش دلوقتي ' +
+          (section === 'jobs' ? 'فرصة شغل مطابقة لمهنتك' : 'منحة مطابقة لمجالك') +
+          ' على الموقع. الفرص بتتحدث كل يوم، فتابع قسم ' +
+          (section === 'jobs' ? 'فرص الشغل' : 'المنح') +
+          ' وجرّب دولة تانية أو اكتب مهنتك بطريقة تانية.' + disclaimer,
+        results: [], fallback: true,
+        found: { intents: [], countries: rec.countries, concepts: [], recommend: section }
+      };
+    }
+
     var found = search(query, index, 3);
     var results = found.results.map(function (item) { return item.entry; });
 
@@ -356,6 +597,8 @@
     normalize: normalize,
     search: search,
     answer: answer,
+    recommend: recommend,
+    PROFESSIONS: PROFESSIONS,
     COUNTRY_ALIASES: COUNTRY_ALIASES,
     CONCEPTS: CONCEPTS
   };
@@ -454,6 +697,32 @@
         summary.textContent = shortText(useStatus && entry.st ? entry.st : entry.s, 190);
         card.appendChild(summary);
 
+        if (entry.pay || entry.dl) {
+          var facts = document.createElement('div');
+          facts.className = 'assistant-result-facts';
+          if (entry.pay) {
+            var payLine = document.createElement('div');
+            payLine.textContent = (entry.kind === 'scholarships' ? '🎓 التمويل: ' : '💰 المرتب: ') + entry.pay;
+            facts.appendChild(payLine);
+          }
+          if (entry.dl) {
+            var dlLine = document.createElement('div');
+            dlLine.textContent = '⏰ آخر معاد: ' + entry.dl;
+            facts.appendChild(dlLine);
+          }
+          if (entry.steps) {
+            var stepsLine = document.createElement('div');
+            stepsLine.textContent = '📝 التقديم: ' + entry.steps;
+            facts.appendChild(stepsLine);
+          }
+          if (entry.src) {
+            var srcLine = document.createElement('div');
+            srcLine.textContent = 'المصدر: ' + entry.src;
+            facts.appendChild(srcLine);
+          }
+          card.appendChild(facts);
+        }
+
         var link = document.createElement('a');
         link.className = 'assistant-result-link';
         link.href = entry.u;
@@ -518,7 +787,7 @@
         loadIndex();
         if (!openedOnce) {
           openedOnce = true;
-          addMessage('أهلاً بيك في ماظا حول العالم 🌍 أنا المساعد الذكي بتاع الموقع. اسألني عن أي دولة أو فيزا، وأنا أوديك للشرح الصح على طول.', 'bot');
+          addMessage('أهلاً بيك في ماظا حول العالم 🌍 اسألني عن أي دولة أو فيزا، أو قولّي مهنتك وخبرتك والدولة اللي عاوزها — زي «أنا نجار وعاوز شغل في كندا» — وأرشح لك أنسب فرص الشغل والمنح اللي عندنا على الموقع.', 'bot');
         }
         window.setTimeout(function () { input.focus(); }, 60);
       } else {

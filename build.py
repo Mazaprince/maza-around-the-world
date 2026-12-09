@@ -50,11 +50,11 @@ def assistant_widget():
     # article — no external AI, so it cannot invent visa information.
     chips = [
         "فيزا سياحة أمريكا",
+        "أنا نجار وعاوز شغل في كندا",
+        "أنا مهندس، إيه أنسب شغل ليا؟",
+        "منحة ماجستير هندسة",
         "قرعة الهجرة فتحت؟",
-        "هجرة كندا Express Entry",
-        "أرخص طريقة للهجرة",
         "لم شمل في كندا",
-        "دراسة في ألمانيا",
     ]
     chip_buttons = "".join(
         f'<button type="button" data-assistant-question="{html.escape(q)}">{html.escape(q)}</button>'
@@ -65,7 +65,7 @@ def assistant_widget():
       <span class="assistant-header-avatar"><img src="/assets/img/assistant-avatar.png?v=2" alt="لوجو ماظا حول العالم"></span>
       <span class="assistant-header-text">
         <strong id="maza-assistant-title">مساعد ماظا حول العالم</strong>
-        <small>اسألني عن أي فيزا أو دولة</small>
+        <small>اسألني عن فيزا أو شغل أو منحة — قولّي مهنتك</small>
       </span>
       <button type="button" class="assistant-close" aria-label="اقفل المساعد">×</button>
     </div>
@@ -73,7 +73,7 @@ def assistant_widget():
     <div class="assistant-chips" aria-label="أسئلة سريعة">{chip_buttons}</div>
     <form class="assistant-form">
       <label class="assistant-sr-only" for="maza-assistant-input">اكتب سؤالك</label>
-      <input class="assistant-input" id="maza-assistant-input" type="text" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك هنا…">
+      <input class="assistant-input" id="maza-assistant-input" type="text" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل">
       <button class="assistant-send" type="submit">ابعت</button>
     </form>
   </section>
@@ -4011,8 +4011,8 @@ def build_assistant_index():
     entries = []
 
     def add(title, url, country_slug, country_name, flag, category,
-            summary, keywords, kind):
-        entries.append({
+            summary, keywords, kind, extra=None):
+        entry = {
             "t": _assistant_clean(title),
             "u": url,
             "c": country_slug or "",
@@ -4023,7 +4023,10 @@ def build_assistant_index():
             "k": _assistant_short(keywords, 1500),
             "st": _assistant_short(" ".join(STATUS.get(url, [])), 560),
             "kind": kind,
-        })
+        }
+        if extra:
+            entry.update(extra)
+        entries.append(entry)
 
     add("ماظا حول العالم — دليلك للسفر والهجرة", "/", "", "كل الدول", "🌍",
         "الصفحة الرئيسية",
@@ -4086,7 +4089,12 @@ def build_assistant_index():
         add(o["title"], f'/{o["section"]}/{o["slug"]}/', o["country_slug"], o["country"], o["flag"],
             "💼 فرص شغل" if o["section"]=="jobs" else "🎓 منح دراسية",
             o["summary"], " ".join([o["title"],o["country"],o["field"],o["pay"],o["deadline"]," ".join(o["eligibility"])," ".join(o["steps"]),o["source_name"]]),
-            o["section"])
+            o["section"],
+            extra={"pay": _assistant_short(o.get("pay",""), 160),
+                   "dl": _assistant_short(o.get("deadline",""), 120),
+                   "field": _assistant_clean(o.get("field","")),
+                   "steps": _assistant_short(" • ".join((o.get("steps") or [])[:3]), 340),
+                   "src": _assistant_clean(o.get("source_name",""))})
     for slug in ORDER:
         c = by_slug[slug]
         add(f'هجرة {c["name"]} — كل أنواع الفيز', f'/{slug}/immigration/', slug, c["name"], c["flag"], "🌍 الهجرة",
