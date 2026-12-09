@@ -858,19 +858,22 @@
     var indexPromise = null;
     var openedOnce = false;
     var busy = false;
+    var busySince = 0;
+    if (input) input.setAttribute('dir', 'auto');
 
     function loadIndex() {
       if (index.length) return Promise.resolve(index);
       if (indexPromise) return indexPromise;
       indexPromise = new Promise(function (resolve) {
         var script = document.createElement('script');
-        script.src = '/assets/js/assistant-data.js';
+        script.src = '/assets/js/assistant-data.js?v=20261208-fix2';
         script.async = true;
         script.onload = function () {
           index = global.MAZA_ASSISTANT_INDEX || [];
           resolve(index);
         };
         script.onerror = function () { resolve(index); };
+        window.setTimeout(function () { resolve(index); }, 6000);
         document.head.appendChild(script);
       });
       return indexPromise;
@@ -987,8 +990,10 @@
 
     function ask(question) {
       var clean = String(question || '').trim();
-      if (!clean || busy) return;
+      if (!clean) return;
+      if (busy && Date.now() - busySince < 10000) return;
       busy = true;
+      busySince = Date.now();
       sendButton.disabled = true;
       addMessage(clean, 'user');
       input.value = '';
@@ -1014,6 +1019,12 @@
         sendButton.disabled = false;
         input.focus();
       });
+      window.setTimeout(function () {
+        if (busy && Date.now() - busySince >= 9000) {
+          busy = false;
+          sendButton.disabled = false;
+        }
+      }, 9500);
     }
 
     function setOpen(open) {
@@ -1043,6 +1054,7 @@
     var listening = false;      // user wants the mic on
     var sendOnStop = false;     // second tap: stop, then ask()
     var fatalMicError = false;  // permission denied etc: do not restart
+    var micRestarts = 0;
     var finalText = '';
     var defaultPlaceholder = 'اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل';
     function setMicUi(on) {
@@ -1066,7 +1078,7 @@
       recognition = new SpeechRecognition();
       recognition.lang = 'ar-EG';
       recognition.interimResults = true;
-      recognition.continuous = true;
+      recognition.continuous = false;
       recognition.maxAlternatives = 1;
       recognition.onresult = function (event) {
         var interim = '';
@@ -1077,7 +1089,15 @@
         }
         input.value = (finalText + (interim ? ' ' + interim : '')).trim();
       };
+      recognition.onstart = function () { micRestarts = 0; };
       recognition.onerror = function (event) {
+        if (event.error === 'network' || event.error === 'audio-capture') {
+          micRestarts += 1;
+          if (micRestarts >= 3) {
+            fatalMicError = true;
+            addMessage('المايك مش شغال دلوقتي على المتصفح ده. جرّب تقفل وتفتح الصفحة، أو اكتب سؤالك هنا على طول.', 'bot');
+          }
+        }
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
           fatalMicError = true;
           addMessage('المايك مقفول للموقع ده. فعّل إذن المايك من إعدادات المتصفح (علامة القفل جنب عنوان الموقع) وجرّب تاني، أو اكتب سؤالك.', 'bot');
@@ -1093,7 +1113,8 @@
           // Mohamed can keep talking; finalText already holds his words.
           window.setTimeout(function () {
             if (listening && !sendOnStop) {
-              try { startRecognition(); } catch (e) { finishListening(false); }
+              micRestarts = 0;
+      try { startRecognition(); } catch (e) { addMessage('المايك مش شغال دلوقتي. اكتب سؤالك هنا على طول.', 'bot'); finishListening(false); }
             }
           }, 250);
           return;
@@ -1122,7 +1143,8 @@
       fatalMicError = false;
       finalText = (input.value || '').trim();
       setMicUi(true);
-      try { startRecognition(); } catch (e) { finishListening(false); }
+      micRestarts = 0;
+      try { startRecognition(); } catch (e) { addMessage('المايك مش شغال دلوقتي. اكتب سؤالك هنا على طول.', 'bot'); finishListening(false); }
     }
     function cancelListening() {
       if (!listening) return;

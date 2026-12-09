@@ -346,7 +346,7 @@ html.theme-ready .page-updated,html.theme-ready .site-footer{
 .assistant-chips button{border:1px solid var(--soon-border);background:var(--surface-soft);color:var(--heading);font:inherit;font-size:.9rem;font-weight:800;line-height:1.4;border-radius:999px;padding:7px 12px;cursor:pointer}
 .assistant-chips button:hover{background:var(--overview-bg);border-color:var(--gold)}
 .assistant-form{display:flex;gap:8px;padding:12px;background:var(--card);border-top:1px solid var(--card-border)}
-.assistant-input{flex:1 1 auto;min-width:0;border:1.5px solid var(--soon-border);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-weight:650;padding:10px 15px}
+.assistant-input{direction:auto;text-align:start;flex:1 1 auto;min-width:0;border:1.5px solid var(--soon-border);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-weight:650;padding:10px 15px}
 .assistant-input:focus{outline:3px solid rgba(212,164,55,.35);border-color:var(--gold)}
 .assistant-send{flex:0 0 auto;border:0;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#231a04;font:inherit;font-weight:900;padding:10px 19px;cursor:pointer}
 .assistant-send:hover:not(:disabled){filter:brightness(1.05)}
