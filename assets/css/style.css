@@ -574,3 +574,13 @@ body.header-compact .theme-toggle{width:28px;height:28px;font-size:.9rem}
 .assistant-mic.is-listening{background:#c0392b;border-color:#c0392b;animation:assistant-mic-pulse 1.1s ease-in-out infinite}
 @keyframes assistant-mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.45)}50%{box-shadow:0 0 0 9px rgba(192,57,43,0)}}
 @media (prefers-reduced-motion:reduce){.assistant-mic.is-listening{animation:none}}
+
+/* Assistant panel fit (Mohamed 2026-12-08): panel was too tall, top hidden
+   under عاجل ticker + header. Height now = viewport minus ticker, header
+   allowance, launcher offset and currency strip; messages scroll inside. */
+.assistant-panel{bottom:calc(var(--strip-h) + 92px);height:min(620px,calc(100dvh - var(--ticker-h) - var(--strip-h) - 92px - 158px));max-height:calc(100dvh - var(--ticker-h) - var(--strip-h) - 92px - 158px)}
+.assistant-header,.assistant-chips,.assistant-form{flex:0 0 auto}
+.assistant-messages{flex:1 1 auto;min-height:0;overflow-y:auto}
+@media(max-width:640px){
+  .assistant-panel{bottom:calc(var(--strip-h) + 76px);height:min(620px,calc(100dvh - var(--ticker-h) - var(--strip-h) - 76px - 150px));max-height:calc(100dvh - var(--ticker-h) - var(--strip-h) - 76px - 150px)}
+}
