@@ -29,7 +29,11 @@
     'france': ['فرنسا', 'فرنسي', 'فرنسيه', 'باريس', 'france', 'french', 'paris'],
     'switzerland': ['سويسرا', 'سويسري', 'زيورخ', 'جنيف', 'switzerland', 'swiss', 'zurich', 'geneva'],
     'ireland': ['ايرلندا', 'أيرلندا', 'ايرلندي', 'دبلن', 'ireland', 'irish', 'dublin'],
-    'sweden': ['السويد', 'سويد', 'سويدي', 'ستوكهولم', 'sweden', 'swedish', 'stockholm']
+    'sweden': ['السويد', 'سويد', 'سويدي', 'ستوكهولم', 'sweden', 'swedish', 'stockholm'],
+    'norway': ['النرويج', 'نرويج', 'نرويجي', 'اوسلو', 'norway', 'norwegian', 'oslo'],
+    'denmark': ['الدنمارك', 'دنمارك', 'دنماركي', 'كوبنهاجن', 'denmark', 'danish', 'copenhagen'],
+    'finland': ['فنلندا', 'فنلندي', 'هلسنكي', 'finland', 'finnish', 'helsinki'],
+    'belgium': ['بلجيكا', 'بلجيكي', 'بروكسل', 'belgium', 'belgian', 'brussels']
   };
 
   var CONCEPTS = {
@@ -278,10 +282,10 @@
     'الصين':'الصين','china':'الصين','الهند':'الهند','india':'الهند','باكستان':'باكستان','pakistan':'باكستان',
     'كوريا':'كوريا','korea':'كوريا','روسيا':'روسيا','russia':'روسيا','اوكرانيا':'أوكرانيا','ukraine':'أوكرانيا',
     'اليونان':'اليونان','greece':'اليونان','قبرص':'قبرص','cyprus':'قبرص','مالطا':'مالطا','malta':'مالطا',
-    'بلجيكا':'بلجيكا','belgium':'بلجيكا','النمسا':'النمسا','austria':'النمسا','التشيك':'التشيك','czech':'التشيك',
+    'النمسا':'النمسا','austria':'النمسا','التشيك':'التشيك','czech':'التشيك',
     'بولندا':'بولندا','poland':'بولندا','المجر':'المجر','hungary':'المجر','رومانيا':'رومانيا','romania':'رومانيا',
     'بلغاريا':'بلغاريا','bulgaria':'بلغاريا','كرواتيا':'كرواتيا','croatia':'كرواتيا','صربيا':'صربيا','serbia':'صربيا',
-    'الدنمارك':'الدنمارك','denmark':'الدنمارك','النرويج':'النرويج','norway':'النرويج','فنلندا':'فنلندا','finland':'فنلندا',
+    
     'ايسلندا':'أيسلندا','iceland':'أيسلندا','المكسيك':'المكسيك','mexico':'المكسيك','البرازيل':'البرازيل','brazil':'البرازيل',
     'الارجنتين':'الأرجنتين','argentina':'الأرجنتين','تشيلي':'تشيلي','chile':'تشيلي','كولومبيا':'كولومبيا','colombia':'كولومبيا',
     'جنوب افريقيا':'جنوب أفريقيا','south africa':'جنوب أفريقيا','نيجيريا':'نيجيريا','nigeria':'نيجيريا',
@@ -714,7 +718,7 @@
     if (outsideCountry && !detectCountries(normalizedQuery).length &&
         !hasPhrase(normalizedQuery, 'تذكره') && !hasPhrase(normalizedQuery, 'طيران')) {
       return {
-        text: 'بصراحة، ' + outsideCountry + ' مش من الـ16 دولة اللي الموقع بيغطيها دلوقتي، فما عندناش صفحات هجرة أو شغل أو منح ليها ومش هقدر أجاوبك عنها من مصادرنا. الدول اللي بنغطيها: أمريكا، كندا، أستراليا، نيوزيلندا، إنجلترا، ألمانيا، إيطاليا، إسبانيا، هولندا، البرتغال، سلوفينيا، سلوفاكيا، فرنسا، سويسرا، أيرلندا، والسويد. اسألني عن أي دولة فيهم وأنا أرشح لك المناسب. ولو عاوز تذاكر طيران لأي بلد في العالم، دي موجودة في صفحة حجز الطيران.',
+        text: 'بصراحة، ' + outsideCountry + ' مش من الـ20 دولة اللي الموقع بيغطيها دلوقتي، فما عندناش صفحات هجرة أو شغل أو منح ليها ومش هقدر أجاوبك عنها من مصادرنا. الدول اللي بنغطيها: أمريكا، كندا، أستراليا، نيوزيلندا، إنجلترا، ألمانيا، إيطاليا، إسبانيا، هولندا، البرتغال، سلوفينيا، سلوفاكيا، فرنسا، سويسرا، أيرلندا، السويد، النرويج، الدنمارك، فنلندا، وبلجيكا. اسألني عن أي دولة فيهم وأنا أرشح لك المناسب. ولو عاوز تذاكر طيران لأي بلد في العالم، دي موجودة في صفحة حجز الطيران.',
         results: [], fallback: true,
         found: { intents: [], countries: [], concepts: [], outsideCountry: outsideCountry }
       };
@@ -919,16 +923,30 @@
       if (index.length) return Promise.resolve(index);
       if (indexPromise) return indexPromise;
       indexPromise = new Promise(function (resolve) {
-        var script = document.createElement('script');
-        script.src = '/assets/js/assistant-data.js?v=20261208-fix2';
-        script.async = true;
-        script.onload = function () {
+        var done = false;
+        function finish() {
+          if (done) return; done = true;
           index = global.MAZA_ASSISTANT_INDEX || [];
           resolve(index);
-        };
-        script.onerror = function () { resolve(index); };
-        window.setTimeout(function () { resolve(index); }, 6000);
-        document.head.appendChild(script);
+        }
+        function loadScript(src, cb) {
+          var script = document.createElement('script');
+          script.src = src; script.async = true;
+          script.onload = function () { cb(true); };
+          script.onerror = function () { cb(false); };
+          document.head.appendChild(script);
+        }
+        var v = '?v=20261209-parts';
+        loadScript('/assets/js/assistant-data-manifest.js' + v, function (ok) {
+          var total = ok && global.MAZA_ASSISTANT_PARTS ? global.MAZA_ASSISTANT_PARTS : 0;
+          if (!total) { finish(); return; }
+          var i = 1;
+          (function next() {
+            if (i > total) { finish(); return; }
+            loadScript('/assets/js/assistant-data-' + i + '.js' + v, function () { i += 1; next(); });
+          })();
+        });
+        window.setTimeout(finish, 20000);
       });
       return indexPromise;
     }
