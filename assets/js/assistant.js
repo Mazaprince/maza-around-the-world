@@ -858,42 +858,52 @@
     // the visitor typed (mostly Latin letters -> en-US, Arabic -> ar-EG),
     // remember the choice, and show a small عربي/EN toggle next to the
     // mic to switch before speaking.
+    var listening = false; var recognition = null; var finalText = ''; var recGen = 0;
     var micLang = 'ar-EG';
     try { micLang = window.localStorage.getItem('maza-mic-lang') || 'ar-EG'; } catch (e) {}
     if (micLang !== 'en-US') micLang = 'ar-EG';
-    var micLangButton = null;
-    function detectLang(text) {
-      var latin = (String(text || '').match(/[A-Za-z]/g) || []).length;
-      var arabic = (String(text || '').match(/[\u0600-\u06FF]/g) || []).length;
-      if (latin >= 3 && latin > arabic) return 'en-US';
-      if (arabic >= 2) return 'ar-EG';
-      return null;
-    }
+    var micLangButtons = {};
+    var micStatus = null;
+    function micLangLabel() { return micLang === 'en-US' ? 'English (EN)' : 'عربي'; }
     function setMicLang(lang, save) {
       micLang = (lang === 'en-US') ? 'en-US' : 'ar-EG';
       if (save) { try { window.localStorage.setItem('maza-mic-lang', micLang); } catch (e) {} }
-      if (micLangButton) {
-        micLangButton.textContent = micLang === 'en-US' ? 'EN' : 'عربي';
-        micLangButton.title = micLang === 'en-US'
-          ? 'Microphone language: English — tap for Arabic'
-          : 'لغة المايك: عربي — دوس للإنجليزي';
-        micLangButton.setAttribute('aria-label', micLangButton.title);
-      }
+      ['ar-EG','en-US'].forEach(function (l) {
+        var b = micLangButtons[l]; if (!b) return;
+        var active = l === micLang;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.style.background = active ? '#f7c948' : 'var(--bg,#fff)';
+        b.style.color = active ? '#10233f' : 'inherit';
+        b.style.borderColor = active ? '#f7c948' : 'var(--soon-border,#ccc)';
+      });
+      if (micStatus && !listening) micStatus.textContent = micLang === 'en-US' ? '🎤 Mic: English — tap 🎤 and speak' : '🎤 المايك: عربي — دوس 🎤 واتكلم';
     }
     if (micButton && micButton.parentNode) {
-      micLangButton = document.createElement('button');
-      micLangButton.type = 'button';
-      micLangButton.className = 'assistant-mic-lang';
-      micLangButton.style.cssText = 'flex:0 0 auto;height:46px;min-width:46px;padding:0 8px;border:1.5px solid var(--soon-border,#ccc);border-radius:999px;background:var(--bg,#fff);color:inherit;font-size:.85rem;font-weight:700;cursor:pointer';
-      micButton.parentNode.insertBefore(micLangButton, micButton);
-      micLangButton.addEventListener('click', function () {
-        setMicLang(micLang === 'en-US' ? 'ar-EG' : 'en-US', true);
-        if (listening) { // restart in the new language right away
-          // abort -> onend restarts automatically in the new language
-          try { if (recognition) recognition.abort(); } catch (e) {}
-        }
-        input.focus();
+      var wrap = document.createElement('span');
+      wrap.className = 'assistant-mic-lang-wrap';
+      wrap.setAttribute('role','group'); wrap.setAttribute('aria-label','لغة المايك / Mic language');
+      wrap.style.cssText = 'flex:0 0 auto;display:inline-flex;gap:2px';
+      [['ar-EG','عربي'],['en-US','EN']].forEach(function (pair) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'assistant-mic-lang'; b.textContent = pair[1];
+        b.style.cssText = 'height:46px;min-width:42px;padding:0 7px;border:1.5px solid var(--soon-border,#ccc);border-radius:999px;background:var(--bg,#fff);color:inherit;font-size:.85rem;font-weight:800;cursor:pointer';
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (micLang === pair[0]) return;
+          setMicLang(pair[0], true);
+          // Explicit choice wins: clear stale transcript in the other
+          // language so it cannot flip detection or pollute the question.
+          if (!listening) { input.value = ''; finalText = ''; }
+          if (listening) restartRecognitionInNewLang();
+        });
+        micLangButtons[pair[0]] = b; wrap.appendChild(b);
       });
+      micButton.parentNode.insertBefore(wrap, micButton);
+      micStatus = document.createElement('div');
+      micStatus.className = 'assistant-mic-status';
+      micStatus.setAttribute('aria-live','polite');
+      micStatus.style.cssText = 'font-size:.8rem;font-weight:700;padding:2px 6px 0;opacity:.85';
+      if (form && form.parentNode) form.parentNode.insertBefore(micStatus, form);
       setMicLang(micLang, false);
     }
     root.querySelectorAll('.assistant-chips').forEach(function (el) { el.remove(); });
@@ -1038,8 +1048,7 @@
       // Remember the language for the mic: Arabic script -> ar-EG, clear
       // English words -> en-US (Franco-Arabic typed in Latin letters must
       // NOT switch the mic to English, so require real English words).
-      if (/[\u0600-\u06FF]/.test(clean)) setMicLang('ar-EG', true);
-      else if (/\b(how|what|where|when|move|moving|live|job|jobs|visa|work|study|scholarship|i am|i want|can i)\b/i.test(clean)) setMicLang('en-US', true);
+      // Mic language is the explicit عربي/EN choice only; never auto-flip it.
       if (busy && Date.now() - busySince < 10000) return;
       busy = true;
       busySince = Date.now();
@@ -1099,12 +1108,10 @@
     // pauses (continuous mode + auto-restart if the browser ends the
     // session on silence); it never auto-sends. Second tap stops and
     // sends what was heard, like pressing إرسال.
-    var recognition = null;
-    var listening = false;      // user wants the mic on
+    // recognition/listening/finalText declared above (toggle uses them)
     var sendOnStop = false;     // second tap: stop, then ask()
     var fatalMicError = false;  // permission denied etc: do not restart
     var micRestarts = 0;
-    var finalText = '';
     var defaultPlaceholder = 'اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل';
     function setMicUi(on) {
       if (!micButton) return;
@@ -1113,6 +1120,9 @@
       micButton.title = on
         ? (micLang === 'en-US' ? 'Listening… tap again when done to send' : 'بسمعك… دوس تاني لما تخلص عشان أبعت')
         : (micLang === 'en-US' ? 'Speak instead of typing (English)' : 'اتكلم بدل ما تكتب');
+      if (micStatus) micStatus.textContent = on
+        ? (micLang === 'en-US' ? '🎤 Listening in English… tap 🎤 again to send' : '🎤 بسمعك بالعربي… دوس 🎤 تاني للإرسال')
+        : (micLang === 'en-US' ? '🎤 Mic: English — tap 🎤 and speak' : '🎤 المايك: عربي — دوس 🎤 واتكلم');
       input.placeholder = on
         ? (micLang === 'en-US' ? 'Listening… speak English, tap the mic again when done 🎤' : 'بسمعك… اتكلم براحتك، ودوس المايك تاني لما تخلص 🎤')
         : defaultPlaceholder;
@@ -1126,24 +1136,49 @@
       if (send && spoken) ask(spoken);
       else input.focus();
     }
+    function restartRecognitionInNewLang() {
+      recGen += 1; // invalidate old session handlers
+      var old = recognition; recognition = null;
+      if (old) { try { old.abort(); } catch (e) {} }
+      finalText = ''; input.value = '';
+      setMicUi(true);
+      window.setTimeout(function () {
+        if (listening && !sendOnStop) {
+          try { startRecognition(); } catch (e) { addMessage('المايك مش شغال دلوقتي. اكتب سؤالك هنا على طول.', 'bot'); finishListening(false); }
+        }
+      }, 350);
+    }
     function startRecognition() {
       var SpeechRecognition = global.SpeechRecognition || global.webkitSpeechRecognition;
-      recognition = new SpeechRecognition();
-      recognition.lang = micLang;
-      recognition.interimResults = true;
-      recognition.continuous = false;
-      recognition.maxAlternatives = 1;
-      recognition.onresult = function (event) {
+      var gen = ++recGen;
+      var rec = new SpeechRecognition();
+      recognition = rec;
+      rec.lang = micLang; // en-US or ar-EG, set BEFORE start (Android)
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 3;
+      var lastFinal = '';
+      rec.onresult = function (event) {
+        if (gen !== recGen) return;
         var interim = '';
         for (var i = event.resultIndex; i < event.results.length; i++) {
-          var transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) finalText = (finalText + ' ' + transcript).trim();
-          else interim += transcript;
+          var best = event.results[i][0].transcript;
+          // Prefer the alternative actually in the chosen language.
+          for (var a = 0; a < event.results[i].length; a++) {
+            var t = event.results[i][a].transcript;
+            if (micLang === 'en-US' && /[A-Za-z]/.test(t) && !/[\u0600-\u06FF]/.test(t)) { best = t; break; }
+            if (micLang === 'ar-EG' && /[\u0600-\u06FF]/.test(t)) { best = t; break; }
+          }
+          if (event.results[i].isFinal) {
+            var seg = best.trim();
+            if (seg && seg !== lastFinal) { finalText = (finalText + ' ' + seg).trim(); lastFinal = seg; }
+          } else interim += best;
         }
         input.value = (finalText + (interim ? ' ' + interim : '')).trim();
+        input.dir = micLang === 'en-US' ? 'ltr' : 'auto';
       };
-      recognition.onstart = function () { micRestarts = 0; };
-      recognition.onerror = function (event) {
+      rec.onstart = function () { if (gen === recGen) micRestarts = 0; };
+      rec.onerror = function (event) { if (gen !== recGen) return;
         if (event.error === 'network' || event.error === 'audio-capture') {
           micRestarts += 1;
           if (micRestarts >= 3) {
@@ -1158,7 +1193,7 @@
         // 'no-speech' / 'aborted' / network hiccups: onend restarts us
         // while the user still wants to talk; nothing is sent.
       };
-      recognition.onend = function () {
+      rec.onend = function () { if (gen !== recGen) return;
         if (fatalMicError) { finishListening(false); return; }
         if (sendOnStop) { finishListening(true); return; }
         if (listening) {
@@ -1174,7 +1209,7 @@
         }
         finishListening(false);
       };
-      recognition.start();
+      rec.start();
     }
     function toggleListening() {
       var SpeechRecognition = global.SpeechRecognition || global.webkitSpeechRecognition;
@@ -1191,12 +1226,16 @@
         else finishListening(true);
         return;
       }
-      var typedLang = detectLang(input.value);
-      if (typedLang) setMicLang(typedLang, true);
+      // NEVER override the explicit عربي/EN toggle from stale input text.
       listening = true;
       sendOnStop = false;
       fatalMicError = false;
       finalText = (input.value || '').trim();
+      // Stale text in the other language must not pollute/flip the session.
+      if ((micLang === 'en-US' && /[\u0600-\u06FF]/.test(finalText)) ||
+          (micLang === 'ar-EG' && finalText && !/[\u0600-\u06FF]/.test(finalText) && /[A-Za-z]{3,}/.test(finalText))) {
+        finalText = ''; input.value = '';
+      }
       setMicUi(true);
       micRestarts = 0;
       try { startRecognition(); } catch (e) { addMessage('المايك مش شغال دلوقتي. اكتب سؤالك هنا على طول.', 'bot'); finishListening(false); }
@@ -1206,6 +1245,7 @@
       listening = false;
       sendOnStop = false;
       finalText = '';
+      recGen += 1;
       setMicUi(false);
       if (recognition) { try { recognition.abort(); } catch (e) {} }
     }
