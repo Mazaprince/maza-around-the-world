@@ -852,6 +852,50 @@
     // Quick-chips section removed (Mohamed 2026-12-08): strip it from any
     // older page that still carries the markup, and label the send button
     // «إرسال» everywhere.
+    // Mic language (Mohamed 2026-12-08): Arabic speech worked, English
+    // speech was mangled because recognition was locked to ar-EG. Web
+    // Speech takes ONE language per session, so: auto-detect from what
+    // the visitor typed (mostly Latin letters -> en-US, Arabic -> ar-EG),
+    // remember the choice, and show a small عربي/EN toggle next to the
+    // mic to switch before speaking.
+    var micLang = 'ar-EG';
+    try { micLang = window.localStorage.getItem('maza-mic-lang') || 'ar-EG'; } catch (e) {}
+    if (micLang !== 'en-US') micLang = 'ar-EG';
+    var micLangButton = null;
+    function detectLang(text) {
+      var latin = (String(text || '').match(/[A-Za-z]/g) || []).length;
+      var arabic = (String(text || '').match(/[\u0600-\u06FF]/g) || []).length;
+      if (latin >= 3 && latin > arabic) return 'en-US';
+      if (arabic >= 2) return 'ar-EG';
+      return null;
+    }
+    function setMicLang(lang, save) {
+      micLang = (lang === 'en-US') ? 'en-US' : 'ar-EG';
+      if (save) { try { window.localStorage.setItem('maza-mic-lang', micLang); } catch (e) {} }
+      if (micLangButton) {
+        micLangButton.textContent = micLang === 'en-US' ? 'EN' : 'عربي';
+        micLangButton.title = micLang === 'en-US'
+          ? 'Microphone language: English — tap for Arabic'
+          : 'لغة المايك: عربي — دوس للإنجليزي';
+        micLangButton.setAttribute('aria-label', micLangButton.title);
+      }
+    }
+    if (micButton && micButton.parentNode) {
+      micLangButton = document.createElement('button');
+      micLangButton.type = 'button';
+      micLangButton.className = 'assistant-mic-lang';
+      micLangButton.style.cssText = 'flex:0 0 auto;height:46px;min-width:46px;padding:0 8px;border:1.5px solid var(--soon-border,#ccc);border-radius:999px;background:var(--bg,#fff);color:inherit;font-size:.85rem;font-weight:700;cursor:pointer';
+      micButton.parentNode.insertBefore(micLangButton, micButton);
+      micLangButton.addEventListener('click', function () {
+        setMicLang(micLang === 'en-US' ? 'ar-EG' : 'en-US', true);
+        if (listening) { // restart in the new language right away
+          // abort -> onend restarts automatically in the new language
+          try { if (recognition) recognition.abort(); } catch (e) {}
+        }
+        input.focus();
+      });
+      setMicLang(micLang, false);
+    }
     root.querySelectorAll('.assistant-chips').forEach(function (el) { el.remove(); });
     if (sendButton) sendButton.textContent = 'إرسال';
     var index = global.MAZA_ASSISTANT_INDEX || [];
@@ -991,6 +1035,11 @@
     function ask(question) {
       var clean = String(question || '').trim();
       if (!clean) return;
+      // Remember the language for the mic: Arabic script -> ar-EG, clear
+      // English words -> en-US (Franco-Arabic typed in Latin letters must
+      // NOT switch the mic to English, so require real English words).
+      if (/[\u0600-\u06FF]/.test(clean)) setMicLang('ar-EG', true);
+      else if (/\b(how|what|where|when|move|moving|live|job|jobs|visa|work|study|scholarship|i am|i want|can i)\b/i.test(clean)) setMicLang('en-US', true);
       if (busy && Date.now() - busySince < 10000) return;
       busy = true;
       busySince = Date.now();
@@ -1035,7 +1084,7 @@
         loadIndex();
         if (!openedOnce) {
           openedOnce = true;
-          addMessage('أهلاً بيك في ماظا حول العالم 🌍 اسألني عن أي دولة أو فيزا، أو قولّي مهنتك وخبرتك والدولة اللي عاوزها — زي «أنا نجار وعاوز شغل في كندا» — وأرشح لك أنسب فرص الشغل والمنح اللي عندنا على الموقع.', 'bot');
+          addMessage('أهلاً بيك في ماظا حول العالم 🌍 اسألني عن أي دولة أو فيزا، أو قولّي مهنتك وخبرتك والدولة اللي عاوزها — زي «أنا نجار وعاوز شغل في كندا» — وأرشح لك أنسب فرص الشغل والمنح اللي عندنا على الموقع. 🎤 تقدر تتكلم بالمايك عربي أو English — بدّل اللغة من زرار عربي/EN جنب المايك.', 'bot');
         }
         window.setTimeout(function () { input.focus(); }, 60);
       } else {
@@ -1061,8 +1110,12 @@
       if (!micButton) return;
       micButton.classList.toggle('is-listening', on);
       micButton.setAttribute('aria-pressed', on ? 'true' : 'false');
-      micButton.title = on ? 'بسمعك… دوس تاني لما تخلص عشان أبعت' : 'اتكلم بدل ما تكتب';
-      input.placeholder = on ? 'بسمعك… اتكلم براحتك، ودوس المايك تاني لما تخلص 🎤' : defaultPlaceholder;
+      micButton.title = on
+        ? (micLang === 'en-US' ? 'Listening… tap again when done to send' : 'بسمعك… دوس تاني لما تخلص عشان أبعت')
+        : (micLang === 'en-US' ? 'Speak instead of typing (English)' : 'اتكلم بدل ما تكتب');
+      input.placeholder = on
+        ? (micLang === 'en-US' ? 'Listening… speak English, tap the mic again when done 🎤' : 'بسمعك… اتكلم براحتك، ودوس المايك تاني لما تخلص 🎤')
+        : defaultPlaceholder;
     }
     function finishListening(send) {
       listening = false;
@@ -1076,7 +1129,7 @@
     function startRecognition() {
       var SpeechRecognition = global.SpeechRecognition || global.webkitSpeechRecognition;
       recognition = new SpeechRecognition();
-      recognition.lang = 'ar-EG';
+      recognition.lang = micLang;
       recognition.interimResults = true;
       recognition.continuous = false;
       recognition.maxAlternatives = 1;
@@ -1138,6 +1191,8 @@
         else finishListening(true);
         return;
       }
+      var typedLang = detectLang(input.value);
+      if (typedLang) setMicLang(typedLang, true);
       listening = true;
       sendOnStop = false;
       fatalMicError = false;
