@@ -163,7 +163,7 @@ def page(path, title, desc, body, active=""):
 {currency_strip()}{footer()}
 {assistant_widget()}
 <script src="/assets/js/main.js?v=20261208-compact"></script>
-<script src="/assets/js/assistant.js?v=20261208-mic2" defer></script>
+<script src="/assets/js/assistant.js?v=20261208-franco2" defer></script>
 <script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
 </html>

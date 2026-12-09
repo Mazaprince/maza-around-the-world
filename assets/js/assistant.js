@@ -215,6 +215,25 @@
     'slovenya':'سلوفينيا','slovakya':'سلوفاكيا','swisra':'سويسرا','suesra':'سويسرا',
     'zurich':'زيورخ','geneva':'جنيف','irlanda':'ايرلندا','dublin':'دبلن',
     'sweed':'السويد','alsweed':'السويد','stockholm':'ستوكهولم',
+    'ashtghal':'اشتغل','ashtaghal':'اشتغل','ashtagal':'اشتغل','beshtaghal':'بشتغل','bashtaghal':'بشتغل',
+    'badawar':'بدور','badawwar':'بدور','badawer':'بدور','momken':'ممكن','momkin':'ممكن','mumken':'ممكن',
+    'delwa2ty':'دلوقتي','delwa2ti':'دلوقتي','dilwa2ty':'دلوقتي','bokra':'بكره','bokrah':'بكره',
+    'a7la':'احلى','ahla':'احلى','akbar':'اكبر','aghla':'اغلى','asra3':'اسرع','ashal':'اسهل','a2rab':'اقرب',
+    'taklefa':'تكلفه','taklifa':'تكلفه','masareef':'مصاريف','masarif':'مصاريف','floos':'فلوس','feloos':'فلوس','flous':'فلوس',
+    'awra2':'اوراق','ora2':'اوراق','mostanadat':'مستندات','mostanad':'مستند','shahada':'شهاده','shehada':'شهاده',
+    '5ebra':'خبره','khebrety':'خبرتي','5ebrety':'خبرتي','mehnety':'مهنتي','mehnty':'مهنتي',
+    'najaar':'نجار','mohands':'مهندس','mohandess':'مهندس','momarreda':'ممرضه','momarrda':'ممرضه','momarred':'ممرض',
+    'modarres':'مدرس','sawaq':'سواق','sabbaak':'سباك','la77am':'لحام','mozara3':'مزارع','mo7aseb':'محاسب',
+    'saydalani':'صيدلي','kahraba2i':'كهربائي','mekaniki':'ميكانيكي','mobarmaj':'مبرمج','daahhan':'دهان',
+    'elshoghl':'شغل','elhegra':'هجره','elseyaha':'سياحه','elderasa':'دراسه','elmenha':'منحه',
+    'shoghly':'شغلي','hegraty':'هجرتي','safary':'سفري','visa':'فيزا','feza':'فيزا','fiza':'فيزا',
+    'a2rab':'اقرب','madina':'مدينه','balad':'بلد','dawla':'دوله','dawlah':'دوله','bilaad':'بلاد',
+    '3a2ela':'عائله','3ela':'عيله','ahl':'اهل','walday':'والدي','waldty':'والدتي','aboya':'ابويا','ommy':'امي',
+    'ezayak':'ازيك','salam':'سلام','shokran':'شكرا','law':'لو','sama7t':'سمحت','please':'لو سمحت',
+    'masr':'مصر','kwait':'الكويت','elkwait':'الكويت','yaban':'اليابان','elyaban':'اليابان',
+    'emarat':'الامارات','elemarat':'الامارات','torkya':'تركيا','maghreb':'المغرب','elmaghreb':'المغرب',
+    'saudia':'السعوديه','qatar':'قطر','ordan':'الاردن','lebnan':'لبنان','sorya':'سوريا','3eraq':'العراق',
+    'tonis':'تونس','gazaer':'الجزائر','libya':'ليبيا','sodan':'السودان','yaman':'اليمن',
     // months (franco)
     'yanayer':'يناير','yanayir':'يناير','febrayer':'فبراير','fibrayir':'فبراير',
     'mares':'مارس','maris':'مارس','abrel':'ابريل','abril':'ابريل',
@@ -229,10 +248,60 @@
     if (!/[a-z]/i.test(raw)) return raw;
     var extra = [];
     raw.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').forEach(function (token) {
-      if (token && FRANCO[token]) extra.push(FRANCO[token]);
-      else if (/^\d+$/.test(token)) extra.push(token);
+      if (!token) return;
+      var cands = [token,
+        token.replace(/^(el|al|lel|bel|wel|fel)/, ''),
+        token.replace(/(.)\1+/g, '$1'),
+        token.replace(/^(el|al|lel|bel|wel|fel)/, '').replace(/(.)\1+/g, '$1'),
+        token.replace(/(y|a|ah|eh)$/, ''),
+        token.replace(/2/g, ''), token.replace(/3/g, 'a'), token.replace(/7/g, 'h')];
+      for (var i = 0; i < cands.length; i++) {
+        if (cands[i] && FRANCO[cands[i]]) { extra.push(FRANCO[cands[i]]); return; }
+      }
+      if (/^\d+$/.test(token)) extra.push(token);
     });
     return extra.length ? raw + ' ' + extra.join(' ') : raw;
+  }
+
+
+  var OUTSIDE_COUNTRIES = {
+    'الكويت':'الكويت','kuwait':'الكويت','kwait':'الكويت','elkwait':'الكويت','alkuwait':'الكويت',
+    'اليابان':'اليابان','japan':'اليابان','yaban':'اليابان','elyaban':'اليابان',
+    'الامارات':'الإمارات','emirates':'الإمارات','uae':'الإمارات','emarat':'الإمارات','elemarat':'الإمارات','dubai':'الإمارات','دبي':'الإمارات',
+    'السعوديه':'السعودية','saudi':'السعودية','saudia':'السعودية','else3odeya':'السعودية','الرياض':'السعودية',
+    'قطر':'قطر','qatar':'قطر','البحرين':'البحرين','bahrain':'البحرين','oman':'عُمان',
+    'مصر':'مصر','egypt':'مصر','masr':'مصر','المغرب':'المغرب','morocco':'المغرب','maghreb':'المغرب','elmaghreb':'المغرب',
+    'تونس':'تونس','tunisia':'تونس','الجزائر':'الجزائر','algeria':'الجزائر','ليبيا':'ليبيا','libya':'ليبيا',
+    'الاردن':'الأردن','jordan':'الأردن','لبنان':'لبنان','lebanon':'لبنان','سوريا':'سوريا','syria':'سوريا',
+    'العراق':'العراق','iraq':'العراق','اليمن':'اليمن','yemen':'اليمن','السودان':'السودان','sudan':'السودان',
+    'تركيا':'تركيا','turkey':'تركيا','turkiye':'تركيا','torkya':'تركيا','eltorkya':'تركيا',
+    'الصين':'الصين','china':'الصين','الهند':'الهند','india':'الهند','باكستان':'باكستان','pakistan':'باكستان',
+    'كوريا':'كوريا','korea':'كوريا','روسيا':'روسيا','russia':'روسيا','اوكرانيا':'أوكرانيا','ukraine':'أوكرانيا',
+    'اليونان':'اليونان','greece':'اليونان','قبرص':'قبرص','cyprus':'قبرص','مالطا':'مالطا','malta':'مالطا',
+    'بلجيكا':'بلجيكا','belgium':'بلجيكا','النمسا':'النمسا','austria':'النمسا','التشيك':'التشيك','czech':'التشيك',
+    'بولندا':'بولندا','poland':'بولندا','المجر':'المجر','hungary':'المجر','رومانيا':'رومانيا','romania':'رومانيا',
+    'بلغاريا':'بلغاريا','bulgaria':'بلغاريا','كرواتيا':'كرواتيا','croatia':'كرواتيا','صربيا':'صربيا','serbia':'صربيا',
+    'الدنمارك':'الدنمارك','denmark':'الدنمارك','النرويج':'النرويج','norway':'النرويج','فنلندا':'فنلندا','finland':'فنلندا',
+    'ايسلندا':'أيسلندا','iceland':'أيسلندا','المكسيك':'المكسيك','mexico':'المكسيك','البرازيل':'البرازيل','brazil':'البرازيل',
+    'الارجنتين':'الأرجنتين','argentina':'الأرجنتين','تشيلي':'تشيلي','chile':'تشيلي','كولومبيا':'كولومبيا','colombia':'كولومبيا',
+    'جنوب افريقيا':'جنوب أفريقيا','south africa':'جنوب أفريقيا','نيجيريا':'نيجيريا','nigeria':'نيجيريا',
+    'كينيا':'كينيا','kenya':'كينيا','اثيوبيا':'إثيوبيا','ethiopia':'إثيوبيا','زامبيا':'زامبيا','zambia':'زامبيا',
+    'مدغشقر':'مدغشقر','madagascar':'مدغشقر','تايلاند':'تايلاند','thailand':'تايلاند','ماليزيا':'ماليزيا','malaysia':'ماليزيا',
+    'اندونيسيا':'إندونيسيا','indonesia':'إندونيسيا','الفلبين':'الفلبين','philippines':'الفلبين','فيتنام':'فيتنام','vietnam':'فيتنام',
+    'سنغافوره':'سنغافورة','singapore':'سنغافورة','ايران':'إيران','iran':'إيران','افغانستان':'أفغانستان','afghanistan':'أفغانستان'
+  };
+  function detectOutsideCountry(normalizedQuery, rawQuery) {
+    var keys = Object.keys(OUTSIDE_COUNTRIES).sort(function(a,b){return b.length-a.length;});
+    for (var i=0;i<keys.length;i++) {
+      var k = normalize(keys[i]);
+      if (!hasPhrase(normalizedQuery, k) && !hasPhrase(normalize(rawQuery), k)) continue;
+      // Origin mention («انا من مصر عايز شغل») is not asking ABOUT that country.
+      if ((hasPhrase(normalizedQuery, 'من ' + k) || hasPhrase(normalizedQuery, 'men ' + k) || hasPhrase(normalizedQuery, 'min ' + k)) &&
+          !hasPhrase(normalizedQuery, 'في ' + k) && !hasPhrase(normalizedQuery, 'ل ' + k) &&
+          !hasPhrase(normalizedQuery, 'fe ' + k) && !hasPhrase(normalizedQuery, 'le ' + k)) continue;
+      return OUTSIDE_COUNTRIES[keys[i]];
+    }
+    return '';
   }
 
   function detectCountries(normalizedQuery) {
@@ -543,10 +612,18 @@
       countries: countries, professions: professions,
       results: inCountry.slice(0, 4).map(function (i) { return i.entry; }),
       elsewhere: !inCountry.length
-        ? scored.filter(function (i) {
-            return i.score >= 18 &&
-              (!countries.length || countries.indexOf(i.entry.c) === -1);
-          }).slice(0, 3).map(function (i) { return i.entry; }) : []
+        ? (function () {
+            var rel = scored.filter(function (i) {
+              return i.score >= 18 &&
+                (!countries.length || countries.indexOf(i.entry.c) === -1);
+            }).slice(0, 3).map(function (i) { return i.entry; });
+            if (!rel.length && section === 'jobs' && professions.length) {
+              rel = scored.filter(function (i) {
+                return /بناء|عامل|construction/i.test(i.entry.t + ' ' + (i.entry.field || ''));
+              }).slice(0, 3).map(function (i) { return i.entry; });
+            }
+            return rel;
+          })() : []
     };
   }
 
@@ -635,10 +712,19 @@
       'امتى اسافر', 'متى اسافر', 'وقت السفر', 'cheapest time', 'best time to travel',
       'best time to fly', 'when to travel', 'when to fly'].some(function (t) {
         return hasPhrase(normalizedQuery, t);
-      }) || (detectMonth(normalizedQuery) &&
+      }) || hasPhrase(normalizedQuery, 'تذكره') || hasPhrase(normalizedQuery, 'تذاكر') || (detectMonth(normalizedQuery) &&
         ['سفر', 'السفر', 'اسافر', 'طيران', 'تذكره', 'تذاكر', 'رحله', 'غالي', 'رخيص', 'اسعار', 'travel', 'flight', 'fly', 'expensive', 'cheap']
           .some(function (t) { return hasPhrase(normalizedQuery, t); }));
     if (wantsTravelTime && !mentionsVisa) return travelAdvice(query, index);
+    var outsideCountry = detectOutsideCountry(normalizedQuery, query);
+    if (outsideCountry && !detectCountries(normalizedQuery).length &&
+        !hasPhrase(normalizedQuery, 'تذكره') && !hasPhrase(normalizedQuery, 'طيران')) {
+      return {
+        text: 'بصراحة، ' + outsideCountry + ' مش من الـ16 دولة اللي الموقع بيغطيها دلوقتي، فما عندناش صفحات هجرة أو شغل أو منح ليها ومش هقدر أجاوبك عنها من مصادرنا. الدول اللي بنغطيها: أمريكا، كندا، أستراليا، نيوزيلندا، إنجلترا، ألمانيا، إيطاليا، إسبانيا، هولندا، البرتغال، سلوفينيا، سلوفاكيا، فرنسا، سويسرا، أيرلندا، والسويد. اسألني عن أي دولة فيهم وأنا أرشح لك المناسب. ولو عاوز تذاكر طيران لأي بلد في العالم، دي موجودة في صفحة حجز الطيران.',
+        results: [], fallback: true,
+        found: { intents: [], countries: [], concepts: [], outsideCountry: outsideCountry }
+      };
+    }
     // A named profession (or منحة + field) means: recommend real pages.
     // Plain visa questions keep the normal visa search.
     if ((wantsScholarship && (professions.length || detectCountries(normalizedQuery).length)) ||
