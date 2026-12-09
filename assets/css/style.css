@@ -584,3 +584,22 @@ body.header-compact .theme-toggle{width:28px;height:28px;font-size:.9rem}
 @media(max-width:640px){
   .assistant-panel{bottom:calc(var(--strip-h) + 76px);height:min(620px,calc(100dvh - var(--ticker-h) - var(--strip-h) - 76px - 150px));max-height:calc(100dvh - var(--ticker-h) - var(--strip-h) - 76px - 150px)}
 }
+
+/* QA responsive pass (2026-12-08 mobile+desktop) */
+.assistant-panel{top:auto;max-width:calc(100vw - 24px)}
+@media(max-height:560px){
+  .assistant-panel{bottom:calc(var(--strip-h) + 8px);height:calc(100dvh - var(--ticker-h) - var(--strip-h) - 16px);max-height:calc(100dvh - var(--ticker-h) - var(--strip-h) - 16px)}
+  .assistant-chips{display:none}
+  .assistant-header{padding:8px 12px}.assistant-header-avatar{width:40px;height:40px}
+}
+#flights-form input,#flights-form select{box-sizing:border-box;font-size:16px;min-height:48px;max-width:100%}
+#flight-from-list,#flight-to-list{max-height:min(320px,52dvh) !important}
+.cat-menu{max-height:min(72dvh,calc(100dvh - 190px))}
+.assistant-input{font-size:16px}
+@media(max-width:380px){
+  .logo{font-size:.98rem}.social-icons a svg{width:24px;height:24px}
+  .theme-toggle{width:36px;height:36px}
+  .assistant-send{padding:10px 13px}.assistant-mic{width:42px;height:42px}
+  .ticker-badge{padding:6px 10px}
+}
+html,body{overflow-x:clip}
