@@ -747,6 +747,16 @@
     var input = root.querySelector('.assistant-input');
     var sendButton = root.querySelector('.assistant-send');
     var micButton = root.querySelector('.assistant-mic');
+    if (!micButton && sendButton) { // older pages without the button markup
+      micButton = document.createElement('button');
+      micButton.type = 'button';
+      micButton.className = 'assistant-mic';
+      micButton.textContent = '🎤';
+      micButton.setAttribute('aria-label', 'اتكلم بالمايك بدل الكتابة');
+      micButton.setAttribute('aria-pressed', 'false');
+      micButton.title = 'اتكلم بدل ما تكتب';
+      sendButton.parentNode.insertBefore(micButton, sendButton);
+    }
     var chips = Array.prototype.slice.call(root.querySelectorAll('[data-assistant-question]'));
     var index = global.MAZA_ASSISTANT_INDEX || [];
     var indexPromise = null;
