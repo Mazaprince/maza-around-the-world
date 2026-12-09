@@ -48,17 +48,6 @@ def assistant_widget():
     # PNG, whole diameter + text visible, no crop) as the avatar. The brain in assets/js/assistant.js searches the generated
     # index of this site's own pages and links visitors to the right
     # article — no external AI, so it cannot invent visa information.
-    chips = [
-        "فيزا سياحة أمريكا",
-        "أنا نجار وعاوز شغل في كندا",
-        "أنا مهندس، إيه أنسب شغل ليا؟",
-        "منحة ماجستير هندسة",
-        "قرعة الهجرة فتحت؟",
-        "لم شمل في كندا",
-    ]
-    chip_buttons = "".join(
-        f'<button type="button" data-assistant-question="{html.escape(q)}">{html.escape(q)}</button>'
-        for q in chips)
     return f'''<div class="maza-assistant" data-maza-assistant>
   <section class="assistant-panel" id="maza-assistant-panel" role="dialog" aria-modal="false" aria-labelledby="maza-assistant-title" hidden>
     <div class="assistant-header">
@@ -70,12 +59,11 @@ def assistant_widget():
       <button type="button" class="assistant-close" aria-label="اقفل المساعد">×</button>
     </div>
     <div class="assistant-messages" aria-live="polite"></div>
-    <div class="assistant-chips" aria-label="أسئلة سريعة">{chip_buttons}</div>
     <form class="assistant-form">
       <label class="assistant-sr-only" for="maza-assistant-input">اكتب سؤالك</label>
       <input class="assistant-input" id="maza-assistant-input" type="text" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل">
       <button class="assistant-mic" type="button" aria-label="اتكلم بالمايك بدل الكتابة" aria-pressed="false" title="اتكلم بدل ما تكتب">🎤</button>
-      <button class="assistant-send" type="submit">ابعت</button>
+      <button class="assistant-send" type="submit">إرسال</button>
     </form>
   </section>
   <button type="button" class="assistant-launcher" aria-label="افتح مساعد ماظا حول العالم" aria-expanded="false" aria-controls="maza-assistant-panel">
@@ -175,7 +163,7 @@ def page(path, title, desc, body, active=""):
 {currency_strip()}{footer()}
 {assistant_widget()}
 <script src="/assets/js/main.js?v=20261208-compact"></script>
-<script src="/assets/js/assistant.js?v=20261208-mic" defer></script>
+<script src="/assets/js/assistant.js?v=20261208-mic2" defer></script>
 <script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
 </html>

@@ -757,7 +757,11 @@
       micButton.title = 'اتكلم بدل ما تكتب';
       sendButton.parentNode.insertBefore(micButton, sendButton);
     }
-    var chips = Array.prototype.slice.call(root.querySelectorAll('[data-assistant-question]'));
+    // Quick-chips section removed (Mohamed 2026-12-08): strip it from any
+    // older page that still carries the markup, and label the send button
+    // «إرسال» everywhere.
+    root.querySelectorAll('.assistant-chips').forEach(function (el) { el.remove(); });
+    if (sendButton) sendButton.textContent = 'إرسال';
     var index = global.MAZA_ASSISTANT_INDEX || [];
     var indexPromise = null;
     var openedOnce = false;
@@ -927,79 +931,111 @@
         }
         window.setTimeout(function () { input.focus(); }, 60);
       } else {
+        cancelListening();
         launcher.focus();
       }
     }
 
 
-    // Voice input (Web Speech API). Arabic dialects first (ar-EG covers
-    // Egyptian; recognition also handles other Arabic dialects well),
-    // English words mixed in are transcribed by the same engine. If the
-    // browser has no SpeechRecognition (Firefox/Safari older), explain
-    // gracefully instead of failing silently.
+    // Voice input (Web Speech API) — tap-to-talk toggle (Mohamed
+    // 2026-12-08): first tap starts listening and KEEPS listening through
+    // pauses (continuous mode + auto-restart if the browser ends the
+    // session on silence); it never auto-sends. Second tap stops and
+    // sends what was heard, like pressing إرسال.
     var recognition = null;
-    var listening = false;
-    function stopListening() {
-      listening = false;
-      if (micButton) {
-        micButton.classList.remove('is-listening');
-        micButton.setAttribute('aria-pressed', 'false');
-        micButton.title = 'اتكلم بدل ما تكتب';
-      }
+    var listening = false;      // user wants the mic on
+    var sendOnStop = false;     // second tap: stop, then ask()
+    var fatalMicError = false;  // permission denied etc: do not restart
+    var finalText = '';
+    var defaultPlaceholder = 'اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل';
+    function setMicUi(on) {
+      if (!micButton) return;
+      micButton.classList.toggle('is-listening', on);
+      micButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+      micButton.title = on ? 'بسمعك… دوس تاني لما تخلص عشان أبعت' : 'اتكلم بدل ما تكتب';
+      input.placeholder = on ? 'بسمعك… اتكلم براحتك، ودوس المايك تاني لما تخلص 🎤' : defaultPlaceholder;
     }
-    function startListening() {
+    function finishListening(send) {
+      listening = false;
+      sendOnStop = false;
+      setMicUi(false);
+      var spoken = (finalText || input.value || '').trim();
+      finalText = '';
+      if (send && spoken) ask(spoken);
+      else input.focus();
+    }
+    function startRecognition() {
+      var SpeechRecognition = global.SpeechRecognition || global.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.lang = 'ar-EG';
+      recognition.interimResults = true;
+      recognition.continuous = true;
+      recognition.maxAlternatives = 1;
+      recognition.onresult = function (event) {
+        var interim = '';
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+          var transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalText = (finalText + ' ' + transcript).trim();
+          else interim += transcript;
+        }
+        input.value = (finalText + (interim ? ' ' + interim : '')).trim();
+      };
+      recognition.onerror = function (event) {
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          fatalMicError = true;
+          addMessage('المايك مقفول للموقع ده. فعّل إذن المايك من إعدادات المتصفح (علامة القفل جنب عنوان الموقع) وجرّب تاني، أو اكتب سؤالك.', 'bot');
+        }
+        // 'no-speech' / 'aborted' / network hiccups: onend restarts us
+        // while the user still wants to talk; nothing is sent.
+      };
+      recognition.onend = function () {
+        if (fatalMicError) { finishListening(false); return; }
+        if (sendOnStop) { finishListening(true); return; }
+        if (listening) {
+          // Browser ended the session on a pause — restart silently so
+          // Mohamed can keep talking; finalText already holds his words.
+          window.setTimeout(function () {
+            if (listening && !sendOnStop) {
+              try { startRecognition(); } catch (e) { finishListening(false); }
+            }
+          }, 250);
+          return;
+        }
+        finishListening(false);
+      };
+      recognition.start();
+    }
+    function toggleListening() {
       var SpeechRecognition = global.SpeechRecognition || global.webkitSpeechRecognition;
       if (!SpeechRecognition) {
         addMessage('معلش، المتصفح ده مش بيدعم الكلام بالمايك. جرّب تفتح الموقع من متصفح كروم على الموبايل أو الكمبيوتر، أو اكتب سؤالك هنا على طول.', 'bot');
         input.focus();
         return;
       }
-      if (listening && recognition) { recognition.stop(); return; }
-      recognition = new SpeechRecognition();
-      recognition.lang = 'ar-EG';
-      recognition.interimResults = true;
-      recognition.continuous = false;
-      recognition.maxAlternatives = 1;
-      var finalText = '';
-      recognition.onstart = function () {
-        listening = true;
-        if (micButton) {
-          micButton.classList.add('is-listening');
-          micButton.setAttribute('aria-pressed', 'true');
-          micButton.title = 'بسمعك… دوس تاني عشان توقف';
-        }
-        input.placeholder = 'بسمعك… اتكلم دلوقتي 🎤';
-      };
-      recognition.onresult = function (event) {
-        var interim = '';
-        for (var i = event.resultIndex; i < event.results.length; i++) {
-          var transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) finalText += transcript;
-          else interim += transcript;
-        }
-        input.value = (finalText || interim).trim();
-      };
-      recognition.onerror = function (event) {
-        stopListening();
-        input.placeholder = 'اكتب سؤالك أو مهنتك هنا…';
-        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          addMessage('المايك مقفول للموقع ده. فعّل إذن المايك من إعدادات المتصفح (علامة القفل جنب عنوان الموقع) وجرّب تاني، أو اكتب سؤالك.', 'bot');
-        } else if (event.error === 'no-speech') {
-          addMessage('ما سمعتش حاجة، قرّب من المايك وجرّب تاني أو اكتب سؤالك.', 'bot');
-        } else if (event.error !== 'aborted') {
-          addMessage('حصلت مشكلة في المايك، جرّب تاني أو اكتب سؤالك هنا.', 'bot');
-        }
-      };
-      recognition.onend = function () {
-        stopListening();
-        input.placeholder = 'اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل';
-        var spoken = (finalText || input.value || '').trim();
-        if (spoken) ask(spoken);
-        else input.focus();
-      };
-      try { recognition.start(); } catch (e) { stopListening(); }
+      if (listening) {
+        // Second tap = done talking: stop and send.
+        sendOnStop = true;
+        setMicUi(false);
+        if (recognition) { try { recognition.stop(); } catch (e) { finishListening(true); } }
+        else finishListening(true);
+        return;
+      }
+      listening = true;
+      sendOnStop = false;
+      fatalMicError = false;
+      finalText = (input.value || '').trim();
+      setMicUi(true);
+      try { startRecognition(); } catch (e) { finishListening(false); }
     }
-    if (micButton) micButton.addEventListener('click', startListening);
+    function cancelListening() {
+      if (!listening) return;
+      listening = false;
+      sendOnStop = false;
+      finalText = '';
+      setMicUi(false);
+      if (recognition) { try { recognition.abort(); } catch (e) {} }
+    }
+    if (micButton) micButton.addEventListener('click', toggleListening);
 
     launcher.addEventListener('click', function () {
       setOpen(panel.hidden);
@@ -1012,12 +1048,9 @@
     });
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      ask(input.value);
-    });
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        ask(chip.getAttribute('data-assistant-question') || chip.textContent);
-      });
+      var typed = input.value;
+      cancelListening();
+      ask(typed);
     });
   }
 
