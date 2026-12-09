@@ -2985,6 +2985,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/2376898529730527/"},
     "/scholarships/usa-global-ugrad-exchange-2027/": {"youtube": "https://www.youtube.com/watch?v=VvBpEKE20jI",
                               "facebook": "https://facebook.com/reel/1694703062091591/"},
+    "/usa/visa-f1/": {"youtube": "https://www.youtube.com/watch?v=rb-ZniLwA60",
+                              "facebook": "https://facebook.com/reel/5832158590341680/"},
 }
 
 def _yt_id(value):
