@@ -18,7 +18,7 @@
     'canada': ['كندا', 'كندي', 'كنديه', 'canada', 'canadian'],
     'australia': ['استراليا', 'استرالي', 'استراليه', 'australia', 'australian'],
     'new-zealand': ['نيوزيلندا', 'نيوزيلاندا', 'نيوزلندا', 'new zealand', 'nz'],
-    'uk': ['انجلترا', 'بريطانيا', 'المملكه المتحده', 'بريطاني', 'لندن', 'uk', 'england', 'britain', 'united kingdom', 'british'],
+    'uk': ['انجلترا', 'بريطانيا', 'المملكه المتحده', 'بريطاني', 'لندن', 'اسكتلندا', 'اسكوتلندا', 'ويلز', 'ايرلندا الشماليه', 'ادنبره', 'غلاسكو', 'uk', 'england', 'britain', 'united kingdom', 'british', 'scotland', 'scottish', 'wales', 'welsh', 'northern ireland', 'edinburgh', 'glasgow'],
     'germany': ['المانيا', 'الماني', 'المانيه', 'germany', 'german', 'deutschland'],
     'italy': ['ايطاليا', 'ايطالي', 'ايطاليه', 'italy', 'italian'],
     'spain': ['اسبانيا', 'اسباني', 'اسبانيه', 'spain', 'spanish'],
@@ -36,7 +36,7 @@
     tourist: ['سياحه', 'سياحي', 'زياره', 'زائر', 'زوار', 'اجازه', 'visit', 'visitor', 'tourist', 'tourism'],
     study: ['دراسه', 'طالب', 'طلاب', 'جامعه', 'جامعي', 'ماجستير', 'دكتوراه', 'تعليم', 'لغه', 'study', 'student', 'university', 'college'],
     work: ['شغل', 'عمل', 'وظيفه', 'وظائف', 'مهنه', 'عامل', 'عمال', 'توظيف', 'مهاره', 'مهارات', 'work', 'job', 'jobs', 'worker', 'employment', 'skilled'],
-    immigration: ['هجره', 'مهاجر', 'اهاجر', 'اقامه دائمه', 'اقامه', 'استقرار', 'اعيش', 'عيشه', 'immigration', 'immigrant', 'migrate', 'residency', 'permanent residence'],
+    immigration: ['هجره', 'مهاجر', 'اهاجر', 'اقامه دائمه', 'اقامه', 'استقرار', 'اعيش', 'عيشه', 'انتقل', 'انتقال', 'immigration', 'immigrant', 'migrate', 'migration', 'residency', 'permanent residence', 'move to', 'moving to', 'relocate', 'relocating', 'live in', 'living in', 'settle in'],
     family: ['لم شمل', 'عيله', 'عائله', 'اسره', 'زوج', 'زوجه', 'جواز', 'زواج', 'خطوبه', 'خطيب', 'خطيبه', 'اهل', 'والدين', 'والدي', 'والدتي', 'ابويا', 'امي', 'اخوات', 'اباء', 'لاباء', 'اجداد', 'لاجداد', 'اولاد', 'ابن', 'ابنه', 'لاهل', 'للوالدين', 'family', 'spouse', 'marriage', 'fiance', 'fiancee', 'parents', 'reunification'],
     investment: ['استثمار', 'مستثمر', 'فيزا ذهبيه', 'ذهبيه', 'مشروع', 'بيزنس', 'شركه', 'رياده اعمال', 'رائد اعمال', 'investment', 'investor', 'golden visa', 'business', 'entrepreneur'],
     asylum: ['لجوء', 'لاجئ', 'حمايه', 'اضطهاد', 'asylum', 'refugee', 'protection'],
@@ -443,7 +443,7 @@
         if (entry.kind === 'hub') score += 8;
       }
 
-      return { entry: entry, score: score, exact: exact };
+      return { entry: entry, score: score };
     }).filter(function (item) {
       return item.score >= 28;
     }).sort(function (a, b) {
@@ -719,6 +719,18 @@
         found: { intents: [], countries: [], concepts: [], outsideCountry: outsideCountry }
       };
     }
+    // Scotland/Wales/Northern Ireland are part of the UK: immigration
+    // routes are UK-wide, so point to the UK pages and say so plainly.
+    var ukPart = ['scotland','اسكتلندا','اسكوتلندا','wales','ويلز','northern ireland','ايرلندا الشماليه']
+      .some(function (t) { return hasPhrase(normalizedQuery, t); });
+    if (ukPart) {
+      var ukFound = search(query, index, 3);
+      return {
+        text: 'اسكتلندا وويلز وأيرلندا الشمالية جزء من المملكة المتحدة، فطرق الهجرة والشغل ليهم هي نفس طرق إنجلترا والمملكة المتحدة كلها. دي صفحات المملكة المتحدة عندنا، فيها كل الطرق بالمتطلبات والخطوات:',
+        results: ukFound.results.map(function (i) { return i.entry; }),
+        fallback: !ukFound.results.length, found: ukFound
+      };
+    }
     // A named profession (or منحة + field) means: recommend real pages.
     // Plain visa questions keep the normal visa search.
     if ((wantsScholarship && (professions.length || detectCountries(normalizedQuery).length)) ||
@@ -991,8 +1003,13 @@
         typing.remove();
         var reply = answer(clean, index);
         addMessage(reply.text, 'bot');
-        addResultCards(reply.results, reply.found.intents.indexOf('status') !== -1);
+        addResultCards(reply.results, reply.found && reply.found.intents && reply.found.intents.indexOf('status') !== -1);
         if (reply.fallback) addFallbackLinks();
+      }).catch(function () {
+        typing.remove();
+        addMessage('معلش، حصلت مشكلة لحظية وأنا بدوّر. جرّب تبعت سؤالك تاني، أو اكتب اسم الدولة ونوع الفيزا زي: «هجرة إنجلترا».', 'bot');
+        addFallbackLinks();
+      }).then(function () {
         busy = false;
         sendButton.disabled = false;
         input.focus();

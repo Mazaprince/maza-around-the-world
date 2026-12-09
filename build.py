@@ -163,7 +163,7 @@ def page(path, title, desc, body, active=""):
 {currency_strip()}{footer()}
 {assistant_widget()}
 <script src="/assets/js/main.js?v=20261208-compact"></script>
-<script src="/assets/js/assistant.js?v=20261208-strict1" defer></script>
+<script src="/assets/js/assistant.js?v=20261208-scotland1" defer></script>
 <script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
 </html>
@@ -3906,8 +3906,8 @@ def build_tourism():
     for c in ordered:
         slug = c["slug"]; regions = TOURISM.get(slug, []); unit = TOURISM_UNIT[slug]
         rcards = "".join(
-            f'<a class="news-card" href="/{slug}/tourism/{r["slug"]}/"><p>{c["flag"]} {r["name"]}</p>'
-            f'<p>أهم مدينة: {r["capital"]}</p><p>{r["intro"]}</p><span>اكتشف {r["name"]} ←</span></a>'
+            f'<a class="news-card" href="/{slug}/tourism/{r["slug"]}/"><p>{c["flag"]} <span class="notranslate" translate="no">{r["name"]}</span></p>'
+            f'<p>أهم مدينة: {r["capital"]}</p><p>{r["intro"]}</p><span>اكتشف <span class="notranslate" translate="no">{r["name"]}</span> ←</span></a>'
             for r in regions)
         total = TOURISM_TOTAL.get(slug, len(regions))
         more = (f'<p class="note">دي أهم {len(regions)} مناطق في {c["name"]} دلوقتي، وبنكمل باقي مناطقها ({total} إجمالاً) تباعاً بنفس التفصيل.</p>'
@@ -3946,12 +3946,12 @@ def build_tourism():
                 places_html = f'<section class="section"><h2>📍 أحلى الأماكن في {r["name"]}</h2>{ul(r["places"])}</section>'
                 food_html = (f'<section class="section two-col"><div><h2>🍽️ الأكل المشهور</h2>{ul(r["food"])}</div>'
                              f'<div><h2>🎯 ايه اللي يتعمل هناك</h2>{ul(r["do"])}</div></section>')
-            others = "".join(f'<a class="visa-card small" href="/{slug}/tourism/{o["slug"]}/"><span class="visa-icon">🧳</span><span class="visa-name">{o["name"]}</span></a>'
+            others = "".join(f'<a class="visa-card small" href="/{slug}/tourism/{o["slug"]}/"><span class="visa-icon">🧳</span><span class="visa-name notranslate" translate="no">{o["name"]}</span></a>'
                              for o in regions if o["slug"] != r["slug"])[:4000]
             body = f"""
 <section class="country-hero small-hero" style="{hero_style(c)}">
   <div class="container"><div class="country-hero-flag">{c["flag"]}</div>
-  <h1>🧳 السياحة في {r["name"]} — {c["name"]}</h1><p>أهم مدينة: {r["capital"]}</p></div>
+  <h1>🧳 السياحة في <span class="notranslate" translate="no">{r["name"]}</span> — {c["name"]}</h1><p>أهم مدينة: {r["capital"]}</p></div>
 </section>
 <div class="container">
   <nav class="breadcrumb"><a href="/">الرئيسية</a> ← <a href="/{slug}/">{c["name"]}</a> ← <a href="/{slug}/tourism/">سياحة {c["name"]}</a> ← {r["name"]}</nav>
