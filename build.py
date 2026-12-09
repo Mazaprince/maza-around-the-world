@@ -74,6 +74,7 @@ def assistant_widget():
     <form class="assistant-form">
       <label class="assistant-sr-only" for="maza-assistant-input">اكتب سؤالك</label>
       <input class="assistant-input" id="maza-assistant-input" type="text" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل">
+      <button class="assistant-mic" type="button" aria-label="اتكلم بالمايك بدل الكتابة" aria-pressed="false" title="اتكلم بدل ما تكتب">🎤</button>
       <button class="assistant-send" type="submit">ابعت</button>
     </form>
   </section>
@@ -154,7 +155,7 @@ def page(path, title, desc, body, active=""):
 <script>(function(){{var t=null;try{{t=localStorage.getItem('maza-theme');}}catch(e){{}}if(t!=='dark'&&t!=='light'){{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.dataset.theme=t;}})();</script>
 {extra_head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261208-flightsnav">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208-mic">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {{
@@ -174,7 +175,7 @@ def page(path, title, desc, body, active=""):
 {currency_strip()}{footer()}
 {assistant_widget()}
 <script src="/assets/js/main.js?v=20261208-compact"></script>
-<script src="/assets/js/assistant.js" defer></script>
+<script src="/assets/js/assistant.js?v=20261208-mic" defer></script>
 <script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
 </html>

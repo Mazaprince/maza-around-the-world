@@ -115,6 +115,126 @@
     return (' ' + normalizedText + ' ').indexOf(' ' + needle + ' ') !== -1;
   }
 
+
+  // Franco-Arabic (Arabizi): visitors often type Arabic in Latin letters
+  // with digits (3=ع, 5=خ, 7=ح, 2=ء, 8=غ, 9=ص). Map common spellings to
+  // the Arabic keywords the matcher already understands, then append the
+  // translation to the query (original kept, so English still works).
+  var FRANCO = {
+    // pronouns / question words / fillers
+    'ana':'انا','enta':'انت','enty':'انتي','eh':'ايه','eyh':'ايه','eih':'ايه',
+    'ezay':'ازاي','ezzay':'ازاي','izzay':'ازاي','emta':'امتى','imta':'امتى',
+    'feen':'فين','fen':'فين','leh':'ليه','3ashan':'عشان','ashan':'عشان',
+    '3ayez':'عايز','3awez':'عايز','3ayz':'عايز','3awza':'عايزه','3ayza':'عايزه',
+    '3awz':'عايز','awz':'عايز','ayez':'عايز','biddi':'بدي','badi':'بدي',
+    'fe':'في','fi':'في','men':'من','min':'من','3ala':'على','ala':'على',
+    'lel':'ل','w':'و','wa':'و','aw':'او','wala':'ولا','ma3a':'مع','ma3':'مع',
+    '3andy':'عندي','3andi':'عندي','andy':'عندي','3omry':'عمري','omry':'عمري',
+    'sana':'سنه','senin':'سنين','seneen':'سنين','khebra':'خبره','5ebra':'خبره',
+    'a2dam':'اقدم','aqdam':'اقدم','ta2deem':'تقديم','taqdeem':'تقديم',
+    'shoroot':'شروط','shorot':'شروط','wra2':'ورق','wara2':'ورق',
+    'bekam':'بكام','bikam':'بكام','so2al':'سؤال','soal':'سؤال',
+    // concepts
+    'shoghl':'شغل','shoghol':'شغل','shughl':'شغل','shogl':'شغل','sheghl':'شغل',
+    'wazifa':'وظيفه','wazefah':'وظيفه','wazayef':'وظائف','faras':'فرص',
+    'hegra':'هجره','hijra':'هجره','hegrah':'هجره','ahager':'اهاجر','ahajir':'اهاجر',
+    'seyaha':'سياحه','siyaha':'سياحه','seyahah':'سياحه','zeyara':'زياره','ziyara':'زياره',
+    'derasa':'دراسه','dirasa':'دراسه','derasah':'دراسه','taleb':'طالب','talib':'طالب',
+    'gam3a':'جامعه','jam3a':'جامعه','game3a':'جامعه',
+    'menha':'منحه','minha':'منحه','men7a':'منحه','menah':'منح','minah':'منح',
+    'magester':'ماجستير','magister':'ماجستير','master':'ماجستير','doktorah':'دكتوراه','doctorah':'دكتوراه',
+    'safar':'سفر','asafer':'اسافر','asafer':'اسافر','tazkara':'تذكره','tazkera':'تذكره',
+    'tazaker':'تذاكر','tayaran':'طيران','re7la':'رحله','rehla':'رحله',
+    'ar5as':'ارخص','arkhas':'ارخص','rakhees':'رخيص','ra5ees':'رخيص',
+    'a7san':'احسن','ahsan':'احسن','afdal':'افضل','wa2t':'وقت','waqt':'وقت',
+    'shahr':'شهر','ghaly':'غالي','ghali':'غالي','asa3ar':'اسعار','as3ar':'اسعار',
+    'e2ama':'اقامه','iqama':'اقامه','lam':'لم','shaml':'شمل','gawaz':'جواز',
+    'zawag':'زواج','zowag':'زواج','5otoba':'خطوبه','khotoba':'خطوبه',
+    'estethmar':'استثمار','istithmar':'استثمار','mashro3':'مشروع',
+    'logo2':'لجوء','lojo2':'لجوء','laju2':'لجوء','2or3a':'قرعه','or3a':'قرعه','qor3a':'قرعه',
+    'green':'جرين','card':'كارد','shengen':'شنجن','shenghen':'شنجن',
+    'tadreeb':'تدريب','tadrib':'تدريب','mawsamy':'موسمي','mawsami':'موسمي',
+    '5ereeg':'خريج','khereeg':'خريج','kharig':'خريج',
+    // professions
+    'nagar':'نجار','naggar':'نجار','najjar':'نجار','negara':'نجاره',
+    'mohandes':'مهندس','mohandis':'مهندس','muhandis':'مهندس','mohandsa':'مهندسه',
+    'handasa':'هندسه','handasah':'هندسه',
+    'momareda':'ممرضه','momarida':'ممرضه','mumarrida':'ممرضه','momared':'ممرض',
+    'tamreed':'تمريض','tamrid':'تمريض',
+    'tabib':'طبيب','tabeeb':'طبيب','teb':'طب','tibb':'طب',
+    'modares':'مدرس','mudarris':'مدرس','mo3alem':'معلم','mualim':'معلم','tadrees':'تدريس',
+    'tabakh':'طباخ','taba5':'طباخ','chef':'شيف',
+    'sawa2':'سواق','sawe2':'سواق','sayeq':'سائق','sa2eq':'سائق','sha7na':'شاحنه',
+    'sabak':'سباك','sabbak':'سباك','laham':'لحام','la7am':'لحام',
+    'mozare3':'مزارع','mozarea':'مزارع','zera3a':'زراعه','zira3a':'زراعه','hasad':'حصاد',
+    'mohaseb':'محاسب','muhasib':'محاسب','mohasba':'محاسبه',
+    'saydaly':'صيدلي','saydali':'صيدلي','saydala':'صيدله','saydaleya':'صيدله',
+    'kahraba2y':'كهربائي','kahraba':'كهرباء','kahrabai':'كهربائي',
+    'mekaniky':'ميكانيكي','mekanika':'ميكانيكا','mikaniky':'ميكانيكي',
+    'mobarmeg':'مبرمج','mubarmij':'مبرمج','barmaga':'برمجه','barmaj':'برمجه',
+    'komputer':'كمبيوتر','computer':'كمبيوتر','7aseb':'حاسب',
+    'bana2':'بناء','banna':'بناء','moqawlat':'مقاولات','muqawalat':'مقاولات',
+    'asnan':'اسنان','3elag':'علاج','tabi3y':'طبيعي','tabi3i':'طبيعي',
+    'fondo2':'فندق','fonduq':'فندق','fanade2':'فنادق','deyafa':'ضيافه',
+    're3aya':'رعايه','ri3aya':'رعايه','moseneen':'مسنين','musinnin':'مسنين',
+    'dahhan':'دهان','dahan':'دهان','naqash':'نقاش','na2ash':'نقاش',
+    'tandeef':'تنظيف','tandif':'تنظيف','nazafa':'نظافه',
+    '7ares':'حارس','haris':'حارس','amn':'امن',
+    'mabee3at':'مبيعات','mabi3at':'مبيعات','taswee2':'تسويق','taswiq':'تسويق',
+    'ba7eth':'باحث','bahith':'باحث','ba7s':'بحث','bahs':'بحث',
+    'me3mary':'معماري','mi3mari':'معماري','3emara':'عماره','imara':'عماره',
+    'baytary':'بيطري','baytari':'بيطري','mo5tabar':'مختبر','mokhtabar':'مختبر',
+    'ma3mal':'معمل','ta7aleel':'تحاليل','tahalil':'تحاليل',
+    'ashe3a':'اشعه','ashi3a':'اشعه','sonar':'سونار',
+    '7adana':'حضانه','hadana':'حضانه','atfal':'اطفال',
+    '7ala2':'حلاق','halaq':'حلاق','kuwafer':'كوافير',
+    '5ayat':'خياط','khayat':'خياط','5eyata':'خياطه',
+    '5abaz':'خباز','khabbaz':'خباز','ma5baz':'مخبز',
+    'gazar':'جزار','jazzar':'جزار','sayad':'صياد','sayyad':'صياد','sayd':'صيد',
+    'mo7amy':'محامي','muhami':'محامي','qanoon':'قانون','qanun':'قانون',
+    'motargem':'مترجم','mutarjim':'مترجم','targama':'ترجمه','tarjama':'ترجمه',
+    'mosamem':'مصمم','musammim':'مصمم','tasmeem':'تصميم','tasmim':'تصميم',
+    'mosawer':'مصور','musawwir':'مصور','tasweer':'تصوير','taswir':'تصوير',
+    'nafsy':'نفسي','nafsi':'نفسي','se7a':'صحه','siha':'صحه',
+    'edara':'اداره','idara':'اداره','a3mal':'اعمال','eqtesad':'اقتصاد','iqtisad':'اقتصاد',
+    'tamweel':'تمويل','tamwil':'تمويل','taqa':'طاقه','ta2a':'طاقه','betrol':'بترول','naft':'نفط',
+    'tayyar':'طيار','tayar':'طيار','bee2a':'بيئه','bi2a':'بيئه','mana5':'مناخ','manakh':'مناخ',
+    'kemya':'كيمياء','kimya':'كيمياء','fizya':'فيزياء','a7ya2':'احياء','ahyaa':'احياء',
+    'reyadeyat':'رياضيات','riyadiyat':'رياضيات','loghat':'لغات','lughat':'لغات',
+    'adab':'ادب','falsafa':'فلسفه','taree5':'تاريخ','tarikh':'تاريخ',
+    'madany':'مدني','madani':'مدني','ensha2at':'انشاءات','inshaat':'انشاءات',
+    // countries (franco spellings)
+    'amreeka':'امريكا','amerika':'امريكا','amerka':'امريكا','amrika':'امريكا',
+    'kanada':'كندا','ostralya':'استراليا','ustralya':'استراليا',
+    'newzelanda':'نيوزيلندا','nyozelanda':'نيوزيلندا',
+    'engeltera':'انجلترا','ingiltera':'انجلترا','britanya':'بريطانيا','london':'لندن',
+    'almanya':'المانيا','almania':'المانيا','faransa':'فرنسا','fransa':'فرنسا','barees':'باريس','baris':'باريس',
+    'italya':'ايطاليا','etalya':'ايطاليا','espanya':'اسبانيا','isbania':'اسبانيا',
+    'holanda':'هولندا','holand':'هولندا','amsterdam':'امستردام',
+    'portoghal':'البرتغال','bortoghal':'البرتغال','leshbona':'لشبونه',
+    'slovenya':'سلوفينيا','slovakya':'سلوفاكيا','swisra':'سويسرا','suesra':'سويسرا',
+    'zurich':'زيورخ','geneva':'جنيف','irlanda':'ايرلندا','dublin':'دبلن',
+    'sweed':'السويد','alsweed':'السويد','stockholm':'ستوكهولم',
+    // months (franco)
+    'yanayer':'يناير','yanayir':'يناير','febrayer':'فبراير','fibrayir':'فبراير',
+    'mares':'مارس','maris':'مارس','abrel':'ابريل','abril':'ابريل',
+    'mayo':'مايو','yonyo':'يونيو','yunyu':'يونيو','yolyo':'يوليو','yulyu':'يوليو',
+    'aghostos':'اغسطس','aghustus':'اغسطس','sebtember':'سبتمبر','sibtambar':'سبتمبر',
+    'oktober':'اكتوبر','uktubar':'اكتوبر','november':'نوفمبر','nufambar':'نوفمبر',
+    'december':'ديسمبر','disambar':'ديسمبر'
+  };
+
+  function expandFranco(query) {
+    var raw = String(query == null ? '' : query);
+    if (!/[a-z]/i.test(raw)) return raw;
+    var extra = [];
+    raw.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').forEach(function (token) {
+      if (token && FRANCO[token]) extra.push(FRANCO[token]);
+      else if (/^\d+$/.test(token)) extra.push(token);
+    });
+    return extra.length ? raw + ' ' + extra.join(' ') : raw;
+  }
+
   function detectCountries(normalizedQuery) {
     var found = [];
     Object.keys(COUNTRY_ALIASES).forEach(function (slug) {
@@ -165,6 +285,7 @@
   }
 
   function search(query, index, limit) {
+    query = expandFranco(query);
     var entries = (index || []).map(prepareEntry);
     var normalizedQuery = normalize(query);
     var queryTokens = tokens(query, false);
@@ -386,6 +507,7 @@
   // Recommend real site pages: kind jobs/scholarships detail pages only.
   // Country named -> filter to it; none named -> best matches anywhere.
   function recommend(query, index, section) {
+    query = expandFranco(query);
     var normalizedQuery = normalize(query);
     var countries = detectCountries(normalizedQuery);
     var professions = detectProfessions(normalizedQuery);
@@ -461,6 +583,7 @@
   // General seasonal guidance only — never an exact fare. Exact prices
   // come from the live search on /flights/.
   function travelAdvice(query, index) {
+    query = expandFranco(query);
     var normalizedQuery = normalize(query);
     var countries = detectCountries(normalizedQuery);
     var month = detectMonth(normalizedQuery);
@@ -497,6 +620,7 @@
   }
 
   function answer(query, index) {
+    query = expandFranco(query);
     var normalizedQuery = normalize(query);
     var professions = detectProfessions(normalizedQuery);
     var wantsScholarship = SCHOLARSHIP_INTENT.some(function (t) {
@@ -595,6 +719,7 @@
 
   var api = {
     normalize: normalize,
+    expandFranco: expandFranco,
     search: search,
     answer: answer,
     recommend: recommend,
@@ -621,6 +746,7 @@
     var form = root.querySelector('.assistant-form');
     var input = root.querySelector('.assistant-input');
     var sendButton = root.querySelector('.assistant-send');
+    var micButton = root.querySelector('.assistant-mic');
     var chips = Array.prototype.slice.call(root.querySelectorAll('[data-assistant-question]'));
     var index = global.MAZA_ASSISTANT_INDEX || [];
     var indexPromise = null;
@@ -794,6 +920,76 @@
         launcher.focus();
       }
     }
+
+
+    // Voice input (Web Speech API). Arabic dialects first (ar-EG covers
+    // Egyptian; recognition also handles other Arabic dialects well),
+    // English words mixed in are transcribed by the same engine. If the
+    // browser has no SpeechRecognition (Firefox/Safari older), explain
+    // gracefully instead of failing silently.
+    var recognition = null;
+    var listening = false;
+    function stopListening() {
+      listening = false;
+      if (micButton) {
+        micButton.classList.remove('is-listening');
+        micButton.setAttribute('aria-pressed', 'false');
+        micButton.title = 'اتكلم بدل ما تكتب';
+      }
+    }
+    function startListening() {
+      var SpeechRecognition = global.SpeechRecognition || global.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        addMessage('معلش، المتصفح ده مش بيدعم الكلام بالمايك. جرّب تفتح الموقع من متصفح كروم على الموبايل أو الكمبيوتر، أو اكتب سؤالك هنا على طول.', 'bot');
+        input.focus();
+        return;
+      }
+      if (listening && recognition) { recognition.stop(); return; }
+      recognition = new SpeechRecognition();
+      recognition.lang = 'ar-EG';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      recognition.maxAlternatives = 1;
+      var finalText = '';
+      recognition.onstart = function () {
+        listening = true;
+        if (micButton) {
+          micButton.classList.add('is-listening');
+          micButton.setAttribute('aria-pressed', 'true');
+          micButton.title = 'بسمعك… دوس تاني عشان توقف';
+        }
+        input.placeholder = 'بسمعك… اتكلم دلوقتي 🎤';
+      };
+      recognition.onresult = function (event) {
+        var interim = '';
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+          var transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) finalText += transcript;
+          else interim += transcript;
+        }
+        input.value = (finalText || interim).trim();
+      };
+      recognition.onerror = function (event) {
+        stopListening();
+        input.placeholder = 'اكتب سؤالك أو مهنتك هنا…';
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          addMessage('المايك مقفول للموقع ده. فعّل إذن المايك من إعدادات المتصفح (علامة القفل جنب عنوان الموقع) وجرّب تاني، أو اكتب سؤالك.', 'bot');
+        } else if (event.error === 'no-speech') {
+          addMessage('ما سمعتش حاجة، قرّب من المايك وجرّب تاني أو اكتب سؤالك.', 'bot');
+        } else if (event.error !== 'aborted') {
+          addMessage('حصلت مشكلة في المايك، جرّب تاني أو اكتب سؤالك هنا.', 'bot');
+        }
+      };
+      recognition.onend = function () {
+        stopListening();
+        input.placeholder = 'اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل';
+        var spoken = (finalText || input.value || '').trim();
+        if (spoken) ask(spoken);
+        else input.focus();
+      };
+      try { recognition.start(); } catch (e) { stopListening(); }
+    }
+    if (micButton) micButton.addEventListener('click', startListening);
 
     launcher.addEventListener('click', function () {
       setOpen(panel.hidden);
