@@ -3563,6 +3563,9 @@ OPPORTUNITIES = [
 
 from opportunities_data import SEED_OPPORTUNITIES
 OPPORTUNITIES.extend(SEED_OPPORTUNITIES)
+import glob as _opp_glob, importlib as _opp_il
+for _m in sorted(_opp_glob.glob('opportunities_extra_*.py')):
+    OPPORTUNITIES.extend(_opp_il.import_module(_m[:-3]).OPPORTUNITIES)
 
 def build_opportunities():
     for section, hub_title, icon, intro in [
