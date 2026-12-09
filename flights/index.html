@@ -17,7 +17,7 @@
 <script>(function(){var t=null;try{t=localStorage.getItem('maza-theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=20261208-qa">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261208-fix2">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7778184970497201" crossorigin="anonymous"></script>
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -186,12 +186,11 @@
       <button type="button" class="assistant-close" aria-label="اقفل المساعد">×</button>
     </div>
     <div class="assistant-messages" aria-live="polite"></div>
-    <div class="assistant-chips" aria-label="أسئلة سريعة"><button type="button" data-assistant-question="فيزا سياحة أمريكا">فيزا سياحة أمريكا</button><button type="button" data-assistant-question="أنا نجار وعاوز شغل في كندا">أنا نجار وعاوز شغل في كندا</button><button type="button" data-assistant-question="أنا مهندس، إيه أنسب شغل ليا؟">أنا مهندس، إيه أنسب شغل ليا؟</button><button type="button" data-assistant-question="منحة ماجستير هندسة">منحة ماجستير هندسة</button><button type="button" data-assistant-question="قرعة الهجرة فتحت؟">قرعة الهجرة فتحت؟</button><button type="button" data-assistant-question="لم شمل في كندا">لم شمل في كندا</button></div>
     <form class="assistant-form">
       <label class="assistant-sr-only" for="maza-assistant-input">اكتب سؤالك</label>
-      <input class="assistant-input" id="maza-assistant-input" type="text" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل">
+      <input class="assistant-input" id="maza-assistant-input" type="text" dir="auto" maxlength="300" autocomplete="off" placeholder="اكتب سؤالك أو مهنتك هنا… مثال: أنا ممرضة وعاوزة شغل">
       <button class="assistant-mic" type="button" aria-label="اتكلم بالمايك بدل الكتابة" aria-pressed="false" title="اتكلم بدل ما تكتب">🎤</button>
-      <button class="assistant-send" type="submit">ابعت</button>
+      <button class="assistant-send" type="submit">إرسال</button>
     </form>
   </section>
   <button type="button" class="assistant-launcher" aria-label="افتح مساعد ماظا حول العالم" aria-expanded="false" aria-controls="maza-assistant-panel">
@@ -201,7 +200,7 @@
 </div>
 
 <script src="/assets/js/main.js?v=20261208-compact"></script>
-<script src="/assets/js/assistant.js?v=20261208-mic" defer></script>
+<script src="/assets/js/assistant.js?v=20261208-fix2" defer></script>
 <script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
 </html>
