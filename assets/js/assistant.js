@@ -303,7 +303,7 @@
 
   var OUTSIDE_COUNTRIES = {
     'البحرين':'البحرين','bahrain':'البحرين','oman':'عُمان',
-    'مصر':'مصر','egypt':'مصر','masr':'مصر','المغرب':'المغرب','morocco':'المغرب','maghreb':'المغرب','elmaghreb':'المغرب',
+    'مصر':'مصر','egypt':'مصر','masr':'مصر','القاهره':'مصر','cairo':'مصر','الاسكندريه':'مصر','alexandria':'مصر','المغرب':'المغرب','morocco':'المغرب','maghreb':'المغرب','elmaghreb':'المغرب',
     'تونس':'تونس','tunisia':'تونس','الجزائر':'الجزائر','algeria':'الجزائر','ليبيا':'ليبيا','libya':'ليبيا',
     'الاردن':'الأردن','jordan':'الأردن','لبنان':'لبنان','lebanon':'لبنان','سوريا':'سوريا','syria':'سوريا',
     'العراق':'العراق','iraq':'العراق','اليمن':'اليمن','yemen':'اليمن','السودان':'السودان','sudan':'السودان',
@@ -360,7 +360,7 @@
     var found = [];
     Object.keys(map).forEach(function (key) {
       var matched = map[key].some(function (term) {
-        return hasPhrase(normalizedQuery, term);
+        return hasPhrase(normalizedQuery, term) || hasPhrase(normalizedQuery, 'ال' + term);
       });
       if (matched) found.push(key);
     });
@@ -508,9 +508,12 @@
         if (countries.length && item.entry.c &&
             countries.indexOf(item.entry.c) === -1) return false;
         if (!concepts.length) return true;
-        var matchesTopic = item.entry._concepts.some(function (concept) {
-          return concepts.indexOf(concept) !== -1;
+        var specificConcepts = concepts.filter(function (concept) {
+          return ['lottery','express','schengen','bluecard','nomad','asylum'].indexOf(concept) !== -1;
         });
+        var matchesTopic = specificConcepts.length
+          ? item.entry._concepts.some(function (concept) { return specificConcepts.indexOf(concept) !== -1; })
+          : item.entry._concepts.some(function (concept) { return concepts.indexOf(concept) !== -1; });
         return matchesTopic ||
           ((item.entry.kind === 'hub' || item.entry.kind === 'category') &&
            item.score >= topScore * 0.85);
@@ -553,7 +556,7 @@
   var PROFESSIONS = {
     carpenter: ['نجار', 'نجاره', 'نجارين', 'carpenter', 'carpentry', 'joiner'],
     nurse: ['ممرض', 'ممرضه', 'تمريض', 'nurse', 'nursing'],
-    doctor: ['طبيب', 'دكتور', 'طب', 'اطباء', 'doctor', 'physician', 'medical doctor'],
+    doctor: ['طبيب', 'دكتور', 'طب', 'اطباء', 'doctor', 'physician', 'medical doctor', 'medicine', 'medical'],
     engineer: ['مهندس', 'مهندسه', 'هندسه', 'engineer', 'engineering'],
     civil: ['مدني', 'انشاءات', 'civil engineer'],
     electrical: ['كهرباء', 'كهربائي', 'electrical', 'electrician'],
@@ -635,8 +638,13 @@
       var titleField = normalize([entry.t, entry.field || ''].join(' '));
       terms.forEach(function (term) {
         // STRICT: profession must appear in title/field, not just body text.
-        if (hasPhrase(titleField, term) ||
-            (term.length >= 4 && titleField.indexOf(term) !== -1)) { score += 60; exact = true; }
+        var termTokens = titleField.split(' ');
+        var tokenMatch = term.indexOf(' ') === -1 && termTokens.some(function (tok) {
+          return tok === term || tok === term + 'ين' || tok === term + 'ات' ||
+            tok === term + 'ه' || tok === term + 'ي' || tok === term + 'يه' ||
+            tok === 'ال' + term;
+        });
+        if (hasPhrase(titleField, term) || tokenMatch) { score += 60; exact = true; }
       });
       score += overlapScore(queryTokens, entry._titleTokens, 10, 40);
       if (!professions.length) score += 50;
@@ -934,10 +942,10 @@
     var normalizedQuery = normalize(query);
     var professions = detectProfessions(normalizedQuery);
     var wantsScholarship = SCHOLARSHIP_INTENT.some(function (t) {
-      return hasPhrase(normalizedQuery, t);
+      return hasPhrase(normalizedQuery, t) || hasPhrase(normalizedQuery, 'ال' + t);
     });
     var wantsJob = JOB_INTENT.some(function (t) {
-      return hasPhrase(normalizedQuery, t);
+      return hasPhrase(normalizedQuery, t) || hasPhrase(normalizedQuery, 'ال' + t);
     });
     var mentionsVisa = hasPhrase(normalizedQuery, 'فيزا') ||
       hasPhrase(normalizedQuery, 'visa');
@@ -948,6 +956,14 @@
       }) || hasPhrase(normalizedQuery, 'تذكره') || hasPhrase(normalizedQuery, 'تذاكر') || (detectMonth(normalizedQuery) &&
         ['سفر', 'السفر', 'اسافر', 'طيران', 'تذكره', 'تذاكر', 'رحله', 'غالي', 'رخيص', 'اسعار', 'travel', 'flight', 'fly', 'expensive', 'cheap']
           .some(function (t) { return hasPhrase(normalizedQuery, t); }));
+    var bare = normalizedQuery.replace(/^(اهلا|هلا|مرحبا|hello|hi|hey|السلام عليكم|وعليكم السلام|صباح الخير|مساء الخير|شكرا|thanks|thank you)\s*/, '').trim();
+    if (!bare) return {text:'أهلًا بيك في ماظا حول العالم 🌍 اسألني عن فيزا أو شغل أو منحة أو سياحة في أي دولة، وقولي مهنتك أو مجالك وأنا أرشح لك المناسب من مصادر رسمية.',results:[],fallback:false,found:{intents:['greeting'],countries:[],concepts:[]}};
+    if (/(سعر الدولار|سعر الذهب|سعر الدهب|اسعار العملات|سعر العمله|gold price|dollar price|currency)/.test(normalizedQuery))
+      return {text:'أسعار العملات والذهب والفضة الحية موجودة في الشريط اللي تحت في الموقع وبيتحدث على مدار اليوم، وهي أسعار استرشادية وسعر البنك أو الصرافة أو محل الذهب ممكن يختلف شوية. أنا ما عنديش سعر لحظي هنا عشان ما أقولكش رقم غلط، بص على الشريط تحت.',results:[],fallback:false,found:{intents:['currency'],countries:[],concepts:[]}};
+    if (/(طقس|weather|درجه الحراره)/.test(normalizedQuery))
+      return {text:'بصراحة أنا ما أعرفش الطقس، أنا متخصص في الهجرة والشغل والمنح والسياحة وتذاكر الطيران. اسألني عن دولة أو مهنة وأنا أجاوبك من مصدر رسمي.',results:[],fallback:true,found:{intents:['unknown'],countries:[],concepts:[]}};
+    if (/(احسن دوله|افضل دوله|best country)/.test(normalizedQuery) && /(هجره|immigrat|عيش|live|شغل|work)/.test(normalizedQuery))
+      return {text:'مفيش دولة واحدة هي الأحسن لكل الناس، الاختيار بيختلف حسب مهنتك وفلوسك وسنك ولغتك وهدفك. قولي مهنتك وميزانيتك تقريبًا والدولة اللي في بالك، وأنا أقارن لك الطرق المناسبة من صفحاتنا الرسمية من غير ما أرشح لك حاجة عشوائية.',results:[],fallback:false,found:{intents:['best-country'],countries:[],concepts:[]}};
     if (wantsTravelTime && !mentionsVisa) return travelAdvice(query, index);
     var outsideCountry = detectOutsideCountry(normalizedQuery, query);
     if (outsideCountry && !detectCountries(normalizedQuery).length &&
@@ -955,8 +971,8 @@
       var oConcepts = detectFromMap(normalizedQuery, CONCEPTS);
       var oExplicit = wantsScholarship || wantsJob || mentionsVisa ||
         oConcepts.indexOf('study') !== -1 || oConcepts.indexOf('work') !== -1 ||
-        oConcepts.indexOf('immigration') !== -1;
-      var oTopic = externalTopicFor(oConcepts, wantsScholarship ? 'scholarships' : (wantsJob ? 'jobs' : ''));
+        oConcepts.indexOf('immigration') !== -1 || oConcepts.indexOf('tourist') !== -1;
+      var oTopic = oConcepts.indexOf('tourist') !== -1 && !wantsScholarship && !wantsJob ? 'imm' : externalTopicFor(oConcepts, wantsScholarship ? 'scholarships' : (wantsJob ? 'jobs' : ''));
       var oCards = outsideExternalFor(outsideCountry, oTopic, oExplicit);
       var oTopicAr = oTopic === 'study' ? 'المنح والدراسة' : (oTopic === 'jobs' ? 'الشغل' : 'الهجرة والفيز');
       return {
@@ -999,9 +1015,13 @@
         : '';
       if (rec.results.length) {
         return {
-          text: (section === 'jobs'
+          text: (!professions.length
+            ? (section === 'jobs'
+              ? 'تمام، دي عينة من فرص الشغل اللي عندنا على الموقع في الدولة اللي اخترتها، بالمرتب وآخر معاد وخطوات التقديم. قولي مهنتك بالظبط وأنا أرشح لك المطابق ليها بس، مش أي شغل وخلاص:'
+              : 'تمام، دي عينة من المنح اللي عندنا على الموقع في الدولة اللي اخترتها، بالتمويل وآخر معاد وخطوات التقديم. قولي مجالك بالظبط وأنا أرشح لك المطابق ليه بس:')
+            : (section === 'jobs'
             ? 'تمام، بناءً على مهنتك دي أنسب فرص الشغل اللي عندنا على الموقع دلوقتي، بالمرتب وآخر معاد وخطوات التقديم:'
-            : 'تمام، دي أنسب المنح اللي عندنا على الموقع لمجالك دلوقتي، بالتمويل وآخر معاد وخطوات التقديم:') +
+            : 'تمام، دي أنسب المنح اللي عندنا على الموقع لمجالك دلوقتي، بالتمويل وآخر معاد وخطوات التقديم:')) +
             ' ولو المنحة أو الفرصة اللي بتدور عليها مش في اللي تحت، حطيت لك تحت بوابة رسمية خارجية تدور فيها بنفسك.' + disclaimer,
           results: rec.results, fallback: false,
           external: externalSourcesFor(rec.countries, externalTopicFor(null, section)).slice(0, 1),
@@ -1037,7 +1057,7 @@
 
     if (!results.length) {
       return {
-        text: 'معلش، ما لقيتش صفحة مطابقة لسؤالك بالظبط على موقعنا. جرّب تكتب اسم الدولة ونوع الفيزا، زي: «فيزا سياحة أمريكا» أو «لم شمل في كندا». وعشان ما أسيبكش من غير إجابة، دي بوابات رسمية خارجية فيها المعلومة من مصدرها:',
+        text: 'معلش، أنا ما أعرفش إجابة سؤالك ده ومش هخترع لك إجابة. أنا متخصص في الهجرة والشغل والمنح والسياحة وتذاكر الطيران في 50 دولة، ولو الدولة بره الـ50 بوصلك لمصدرها الرسمي. جرّب تكتب اسم الدولة ونوع الفيزا أو مهنتك، زي: «فيزا سياحة أمريكا» أو «أنا نجار عايز شغل في كندا».',
         results: [],
         fallback: true,
         external: externalSourcesFor(found.countries, externalTopicFor(found.concepts, '')),
