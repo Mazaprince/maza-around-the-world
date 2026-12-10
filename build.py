@@ -162,12 +162,14 @@ def page(path, title, desc, body, active=""):
 </main>
 {currency_strip()}{footer()}
 {assistant_widget()}
-<script src="/assets/js/main.js?v=20261208-compact"></script>
+<script src="/assets/js/countries-nav.js?v=20261209-50"></script>
+<script src="/assets/js/main.js?v=20261209-50"></script>
 <script src="/assets/js/assistant.js?v=20261209-micEN" defer></script>
 <script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
 </html>
 '''
+    doc = doc.replace("20 دولة", f"{len(ORDER)} دولة")  # country count stays current as batches land
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
@@ -3002,6 +3004,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1476097544498713/"},
     "/scholarships/canada-york-pise-2027/": {"youtube": "https://www.youtube.com/watch?v=cuXQUToH_Fw",
                               "facebook": "https://facebook.com/reel/1914917089649565/"},
+    "/canada/visa-study-permit/": {"youtube": "https://www.youtube.com/watch?v=vaxB2iUslkM",
+                              "facebook": "https://facebook.com/reel/1181815527715142/"},
 }
 
 def _yt_id(value):
@@ -3078,29 +3082,7 @@ def header(active=""):
     # hovering a country opens a small menu with نظرة عامة + the 3 sections
     # (هجرة/عمل/دراسة); the country gateway page with its 3 cards stays.
     # Dropdown behaviour lives in assets/js/main.js.
-    chips = ""
-    for s in ORDER:
-        c = next(x for x in COUNTRIES if x["slug"] == s)
-        is_active = " active" if active == f"/{s}/" else ""
-        n = c["name"]
-        menu = (
-            f'<div class="cat-menu" role="menu" aria-label="أقسام {n}">'
-            f'<a class="cat-item cat-overview" role="menuitem" href="/{s}/">'
-            f'<span class="cat-item-icon">{c["flag"]}</span>نظرة عامة على {n}</a>'
-            f'<a class="cat-item" role="menuitem" href="/{s}/immigration/">'
-            f'<span class="cat-item-icon">🌍</span>هجرة {n}</a>'
-            f'<a class="cat-item" role="menuitem" href="/{s}/jobs/">'
-            f'<span class="cat-item-icon">💼</span>عمل في {n}</a>'
-            f'<a class="cat-item" role="menuitem" href="/{s}/scholarships/">'
-            f'<span class="cat-item-icon">🎓</span>دراسة في {n}</a>'
-            f'<a class="cat-item" role="menuitem" href="/{s}/tourism/">'
-            f'<span class="cat-item-icon">🧳</span>سياحة في {n}</a>'
-            f'<a class="cat-item cat-flights" role="menuitem" href="/flights/">'
-            f'<span class="cat-item-icon">✈️</span>احجز تذكرة طيران</a></div>')
-        chips += (f'<div class="cat" data-country="{s}">'
-                  f'<a class="cat-chip{is_active}" href="/{s}/" aria-haspopup="true" aria-expanded="false">'
-                  f'<span class="cat-flag">{c["flag"]}</span> {n}'
-                  f'<span class="cat-arrow" aria-hidden="true">▾</span></a>{menu}</div>')
+    chips = ''  # built by main.js from assets/js/countries-nav.js (50-country header was 52KB/page)
     return ticker() + f'''<header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="/">🌍 {SITE}</a>
@@ -3114,14 +3096,14 @@ def header(active=""):
   <nav class="cat-bar" aria-label="الدول">
     <div class="container cat-bar-wrap at-start">
       <button type="button" class="cat-scroll-btn cat-scroll-start" aria-label="الرجوع لأول الدول" title="أول الدول" disabled><span aria-hidden="true">▶</span></button>
-      <div class="cat-bar-inner">{chips}</div>
+      <div class="cat-bar-inner" data-active="{active}">{chips}</div>
       <button type="button" class="cat-scroll-btn cat-scroll-end" aria-label="عرض دول أكتر" title="دول أكتر"><span aria-hidden="true">◀</span></button>
     </div>
   </nav>
 </header>'''
 
 def footer():
-    links = "".join(f'<a href="/{s}/">{next(c["flag"]+" "+c["name"] for c in COUNTRIES if c["slug"]==s)}</a>' for s in ORDER)
+    links = ''  # built by main.js from countries-nav.js
     return f'''<footer class="site-footer">
   <div class="container footer-grid">
     <div>
@@ -4187,6 +4169,10 @@ def build_assistant_index():
     # and the index grows with every country (50-country target).
     jsdir = os.path.join(ROOT, "assets", "js")
     os.makedirs(jsdir, exist_ok=True)
+    for _e in entries:
+        for _k in ("t", "s", "k", "st"):
+            if _e.get(_k):
+                _e[_k] = _e[_k].replace("20 دولة", f"{len(ORDER)} دولة")
     parts, cur, cur_size = [], [], 0
     for e in entries:
         blob = json.dumps(e, ensure_ascii=False, separators=(",", ":"))
@@ -4237,6 +4223,12 @@ def page(path, title, desc, body, active=""):
 if __name__ == "__main__":
     load_content_parts()
     COUNTRIES[:] = [c for c in COUNTRIES if c["slug"] in ORDER]
+    _nav = [{"slug": s, "name": next(c["name"] for c in COUNTRIES if c["slug"] == s),
+             "flag": next(c["flag"] for c in COUNTRIES if c["slug"] == s)} for s in ORDER]
+    with open(os.path.join(ROOT, "assets", "js", "countries-nav.js"), "w", encoding="utf-8") as _f:
+        _f.write("// Generated by build.py — do not edit by hand.\nwindow.MAZA_COUNTRIES=")
+        json.dump(_nav, _f, ensure_ascii=False, separators=(",", ":"))
+        _f.write(";\n")
     assistant_entries = build_assistant_index()
     build_home()
     build_immigration_hub()
