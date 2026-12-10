@@ -410,3 +410,47 @@
 
 // Compact header on scroll (Mohamed 2026-12-08)
 (function(){var ticking=false;function upd(){document.body.classList.toggle('header-compact',window.scrollY>120);ticking=false;}window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});upd();})();
+
+// Direct official apply box (Mohamed 2026-12-09): every immigration/job/
+// scholarship page gets official apply link + fill-data steps + where to
+// go. New builds render it in HTML (build.py apply_box); this injector
+// covers already-published pages until their next rebuild, and skips
+// pages that already have the box.
+(function(){
+  if(document.querySelector('.apply-box'))return;
+  var p=location.pathname;
+  var kind=/^\/jobs\/.+/.test(p)?'jobs':/^\/scholarships\/.+/.test(p)?'scholarships':null;
+  if(!kind){
+    var parts=p.split('/').filter(Boolean);
+    if(parts.length!==2)return;
+    if(['tourism','immigration','jobs','scholarships','flights','about','contact','privacy','disclaimer'].indexOf(parts[1])>=0)return;
+    kind='visa';
+  }
+  var src=document.querySelector('.source-line a[href^="http"]');
+  if(!src)return;
+  var fill={
+    jobs:["دوس على زرار التقديم الرسمي واتأكد إنك على موقع الجهة الرسمية أو صاحب الشغل نفسه، مش موقع وسيط شبيه","اعمل حساب ببريدك الإلكتروني الشخصي وكلمة سر قوية، واحفظ بيانات الدخول عندك انت بس","املأ الاسم وتاريخ الميلاد والجنسية زي جواز سفرك بالحرف، ورقم تليفون وبريد شغالين عشان الرد يوصلك","ارفع سيرتك الذاتية محدثة بصيغة PDF، واكتب خبرتك ومؤهلك بصدق من غير مبالغة","جاوب أسئلة الأهلية وتصريح الشغل بصراحة — الكذب فيها بيضيع الفرصة وبيعرضك للمنع","راجع كل خانة قبل الإرسال، وبعدين ابعت واحفظ رقم أو إيميل تأكيد التقديم","تابع حالة طلبك من حسابك على نفس الموقع الرسمي، وماتدفعش أي فلوس توظيف لحد — طلب الفلوس علامة نصب"],
+    scholarships:["دوس على زرار التقديم الرسمي واتأكد إنك على موقع الجامعة أو الجهة المانحة الرسمي نفسه","اعمل حساب ببريدك الإلكتروني الشخصي، وابدأ بدري عشان خطابات التوصية والترجمة بتاخد وقت","املأ الاسم وتاريخ الميلاد والجنسية زي جواز سفرك بالحرف، وبيانات مؤهلك ودرجاتك زي شهاداتك بالظبط","ارفع الشهادات وكشف الدرجات والسيرة الذاتية وخطاب الدافع بصيغة PDF واضحة، ومترجمة ومصدقة لو مطلوب","اكتب خطاب الدافع بنفسك واربطه بهدفك الحقيقي، وماتنسخش كلام جاهز من الإنترنت","راجع كل خانة وكل ملف قبل الإرسال، واتأكد إنك بعت قبل آخر معاد بتوقيت بلد المنحة","احفظ رقم وإيميل تأكيد التقديم وتابع النتيجة من حسابك على نفس الموقع — وماتدفعش لحد يعدك بالقبول"],
+    visa:["دوس على زرار التقديم الرسمي واتأكد إن عنوان الموقع هو الدومين الحكومي الرسمي، مش موقع شبيه بياخد رسوم زيادة","اعمل حساب ببريدك الإلكتروني الشخصي وكلمة سر قوية، وكل بياناتك تبقى عندك انت بس","املأ الاسم الأول واسم العيلة وتاريخ الميلاد والجنسية ورقم الجواز زي جواز سفرك بالحرف، من غير اختصارات","اكتب عنوانك الحالي ورقم تليفونك وبريدك صح، وسبب السفر أو الإقامة وتواريخه زي خطتك الحقيقية","ارفع الورق المطلوب بصيغة PDF أو صور واضحة، ومترجم ومصدق لو الصفحة الرسمية طالبة كده","راجع كل خانة قبل الإرسال — غلطة في رقم الجواز أو تاريخ الميلاد ممكن ترفض الطلب كله","ادفع الرسوم الرسمية بس من نفس الموقع واحتفظ بالإيصال ورقم الملف، واحجز معاد البصمات أو المقابلة لو اتطلب","تابع حالة طلبك من حسابك على الموقع الرسمي، وماتحجزش سفر نهائي قبل صدور الفيزا أو التصريح، وماتدفعش لوسيط يعدك بنتيجة مضمونة"]
+  }[kind];
+  var head={jobs:"🚀 قدم دلوقتي من اللينك الرسمي — واملأ بياناتك كده",scholarships:"🚀 قدم دلوقتي من اللينك الرسمي — واملأ بياناتك كده",visa:"🚀 قدم دلوقتي من اللينك الرسمي — واملأ بياناتك كده"}[kind];
+  var btn={jobs:"💼 دوس هنا وقدم على الشغلانة من المصدر الرسمي ←",scholarships:"🎓 دوس هنا وقدم على المنحة من المصدر الرسمي ←",visa:"🌍 دوس هنا وابدأ التقديم من الموقع الرسمي ←"}[kind];
+  var where={jobs:"التقديم أونلاين من اللينك الرسمي ده بس. لو الإعلان طالب تقديم بالحضور أو بالبريد، العنوان بيبقى مكتوب في صفحة الإعلان الرسمية نفسها — ماتروحش أي عنوان يبعتهولك وسيط.",scholarships:"التقديم أونلاين من اللينك الرسمي ده بس. لو المنحة طالبة ورق أصلي بالبريد أو بالحضور، العنوان والمواعيد بيبقوا مكتوبين في صفحة المنحة الرسمية نفسها.",visa:"التقديم من اللينك الرسمي ده. لو الإجراء محتاج حضور شخصي (سفارة أو قنصلية أو مكتب حكومي أو مركز تقديم معتمد)، احجز معادك من نفس الموقع الرسمي وخد الورق الأصلي معاك، وماتروحش أي عنوان من وسيط."}[kind];
+  var box=document.createElement('section');box.className='section apply-box';
+  var h=document.createElement('h2');h.textContent=head;box.appendChild(h);
+  var pp=document.createElement('p');var a=document.createElement('a');
+  a.className='apply-btn';a.href=src.href;a.target='_blank';a.rel='noopener';a.textContent=btn;
+  pp.appendChild(a);box.appendChild(pp);
+  var note=document.createElement('p');note.className='note';
+  note.textContent='اللينك ده هو '+src.textContent.trim()+' — قدم منه هو بس، وماتدفعش فلوس لأي وسيط.';
+  box.appendChild(note);
+  var wp=document.createElement('p');var wb=document.createElement('strong');
+  wb.textContent='📍 تروح فين / تقدم منين: ';wp.appendChild(wb);
+  wp.appendChild(document.createTextNode(where));box.appendChild(wp);
+  var h3=document.createElement('h3');h3.textContent='✍️ تملأ بياناتك إزاي واحدة واحدة';box.appendChild(h3);
+  var ol=document.createElement('ol');ol.className='steps-list';
+  fill.forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li);});
+  box.appendChild(ol);
+  var anchor=document.querySelector('.walkthrough-box')||src.closest('.source-line');
+  anchor.parentNode.insertBefore(box,anchor);
+})();

@@ -641,3 +641,7 @@ html,body{overflow-x:clip}
   .assistant-messages{padding:20px 18px}
   .assistant-bubble{max-width:84%}
 }
+.apply-box{background:linear-gradient(180deg,var(--walk-bg-a,#eefaf3),var(--card,#fff));border:2px solid #0e7a6d;border-radius:var(--radius,14px);box-shadow:var(--shadow,0 4px 18px rgba(0,0,0,.08));padding:20px 24px;margin:22px 0}
+.apply-box h2{margin-top:0}
+.apply-btn{display:inline-block;background:#0e7a6d;color:#fff!important;font-weight:800;font-size:1.08rem;padding:14px 22px;border-radius:12px;text-decoration:none}
+.apply-btn:hover{background:#0a5f55}
