@@ -315,7 +315,21 @@
     'نيجيريا':'نيجيريا','nigeria':'نيجيريا',
     'كينيا':'كينيا','kenya':'كينيا','اثيوبيا':'إثيوبيا','ethiopia':'إثيوبيا','زامبيا':'زامبيا','zambia':'زامبيا',
     'مدغشقر':'مدغشقر','madagascar':'مدغشقر','اندونيسيا':'إندونيسيا','indonesia':'إندونيسيا','الفلبين':'الفلبين','philippines':'الفلبين','فيتنام':'فيتنام','vietnam':'فيتنام',
-    'ايران':'إيران','iran':'إيران','افغانستان':'أفغانستان','afghanistan':'أفغانستان'
+    'ايران':'إيران','iran':'إيران','افغانستان':'أفغانستان','afghanistan':'أفغانستان',
+    'غانا':'غانا','ghana':'غانا','تنزانيا':'تنزانيا','tanzania':'تنزانيا','اوغندا':'أوغندا','uganda':'أوغندا',
+    'زيمبابوي':'زيمبابوي','zimbabwe':'زيمبابوي','انجولا':'أنغولا','angola':'أنغولا','موزمبيق':'موزمبيق','mozambique':'موزمبيق',
+    'السنغال':'السنغال','senegal':'السنغال','الكاميرون':'الكاميرون','cameroon':'الكاميرون','ساحل العاج':'ساحل العاج','ivory coast':'ساحل العاج',
+    'البوسنه':'البوسنة','bosnia':'البوسنة','الجبل الاسود':'الجبل الأسود','montenegro':'الجبل الأسود','مقدونيا':'مقدونيا الشمالية','macedonia':'مقدونيا الشمالية','north macedonia':'مقدونيا الشمالية',
+    'البانيا':'ألبانيا','albania':'ألبانيا','مولدوفا':'مولدوفا','moldova':'مولدوفا','بيلاروس':'بيلاروس','belarus':'بيلاروس',
+    'جورجيا':'جورجيا','georgia':'جورجيا','ارمينيا':'أرمينيا','armenia':'أرمينيا','اذربيجان':'أذربيجان','azerbaijan':'أذربيجان',
+    'كازاخستان':'كازاخستان','kazakhstan':'كازاخستان','اوزبكستان':'أوزبكستان','uzbekistan':'أوزبكستان',
+    'بنغلاديش':'بنغلاديش','bangladesh':'بنغلاديش','سريلانكا':'سريلانكا','sri lanka':'سريلانكا','نيبال':'نيبال','nepal':'نيبال',
+    'كمبوديا':'كمبوديا','cambodia':'كمبوديا','لاوس':'لاوس','laos':'لاوس','ميانمار':'ميانمار','myanmar':'ميانمار',
+    'بيرو':'بيرو','peru':'بيرو','اوروغواي':'أوروغواي','uruguay':'أوروغواي','باراغواي':'باراغواي','paraguay':'باراغواي',
+    'بوليفيا':'بوليفيا','bolivia':'بوليفيا','الاكوادور':'الإكوادور','ecuador':'الإكوادور','فنزويلا':'فنزويلا','venezuela':'فنزويلا',
+    'بنما':'بنما','panama':'بنما','كوستاريكا':'كوستاريكا','costa rica':'كوستاريكا','غواتيمالا':'غواتيمالا','guatemala':'غواتيمالا',
+    'الدومينيكان':'الدومينيكان','dominican republic':'الدومينيكان','كوبا':'كوبا','cuba':'كوبا','جامايكا':'جامايكا','jamaica':'جامايكا',
+    'فلسطين':'فلسطين','palestine':'فلسطين','romanya':'رومانيا','elromania':'رومانيا','romaniaa':'رومانيا',
   };
   function detectOutsideCountry(normalizedQuery, rawQuery) {
     var keys = Object.keys(OUTSIDE_COUNTRIES).sort(function(a,b){return b.length-a.length;});
@@ -793,22 +807,86 @@
     if (concepts.indexOf('work') !== -1) return 'jobs';
     return 'imm';
   }
+  // Outside-50 countries: curated OFFICIAL portals per topic.
+  // Mohamed 2026-12-09 (Romania test): never answer "not covered / no
+  // answer" — always give the official external link + steps + warnings.
   var OUTSIDE_EXTERNAL = {
-    'المغرب': ['ANAPEC — وكالة التوظيف المغربية الرسمية','https://www.anapec.ma/'],
-    'مصر': ['وزارة العمل المصرية الرسمية','https://www.manpower.gov.eg/'],
-    'الأردن': ['وزارة العمل الأردنية الرسمية','https://www.mol.gov.jo/'],
-    'تونس': ['ANETI — وكالة التوظيف التونسية الرسمية','https://www.emploi.nat.tn/'],
-    'الجزائر': ['ANEM — وكالة التوظيف الجزائرية الرسمية','https://www.anem.dz/'],
-    'البحرين': ['وزارة العمل البحرينية الرسمية','https://www.mlsw.gov.bh/'],
-    'عُمان': ['وزارة العمل العُمانية الرسمية','https://www.mol.gov.om/'],
-    'لبنان': ['وزارة العمل اللبنانية الرسمية','https://www.labor.gov.lb/'],
-    'العراق': ['وزارة العمل والشؤون الاجتماعية العراقية','https://www.molsa.gov.iq/']
+    'رومانيا': {imm:['IGI — مفتشية الهجرة الرومانية الرسمية','https://igi.mai.gov.ro/en/'], jobs:['ANOFM — وكالة التوظيف الرومانية الرسمية','https://www.anofm.ro/'], study:['Study in Romania + منح وزارة الخارجية الرومانية الرسمية','https://scholarships.mae.ro/']},
+    'صربيا': {imm:['وزارة الداخلية الصربية الرسمية','https://www.mup.gov.rs/'], jobs:['NSZ — خدمة التوظيف الصربية الرسمية','https://www.nsz.gov.rs/'], study:['وزارة التعليم الصربية الرسمية','https://www.mpn.gov.rs/']},
+    'البوسنة': {imm:['وزارة الأمن البوسنية الرسمية','http://www.msb.gov.ba/'], jobs:['وكالة العمل والتوظيف البوسنية الرسمية','http://www.arz.gov.ba/'], study:['وزارة الشؤون المدنية البوسنية الرسمية','http://www.mcp.gov.ba/']},
+    'الجبل الأسود': {imm:['وزارة الداخلية في الجبل الأسود الرسمية','https://www.gov.me/en/mup'], jobs:['وكالة التوظيف في الجبل الأسود الرسمية','https://www.zzzcg.me/'], study:['وزارة التعليم في الجبل الأسود الرسمية','https://www.gov.me/en/mps']},
+    'مقدونيا الشمالية': {imm:['وزارة الداخلية المقدونية الرسمية','https://mvr.gov.mk/en'], jobs:['وكالة التوظيف المقدونية الرسمية','https://av.gov.mk/en'], study:['وزارة التعليم المقدونية الرسمية','https://mon.gov.mk/en']},
+    'ألبانيا': {imm:['شرطة الدولة الألبانية الرسمية','https://www.asp.gov.al/'], jobs:['AKPA — وكالة التوظيف الألبانية الرسمية','https://akpa.gov.al/'], study:['وزارة التعليم الألبانية الرسمية','https://arsimi.gov.al/']},
+    'مولدوفا': {imm:['مفتشية الهجرة المولدوفية الرسمية','https://igm.gov.md/en'], jobs:['ANOFM مولدوفا — التوظيف الرسمي','https://www.anofm.md/en'], study:['وزارة التعليم المولدوفية الرسمية','https://mec.gov.md/en']},
+    'أوكرانيا': {imm:['خدمة الهجرة الأوكرانية الرسمية','https://dmsu.gov.ua/en-home.html'], jobs:['خدمة التوظيف الأوكرانية الرسمية','https://www.dcz.gov.ua/en'], study:['Study in Ukraine الرسمية','https://studyinukraine.gov.ua/en/']},
+    'روسيا': {imm:['وزارة الداخلية الروسية الرسمية','https://en.mvd.ru/'], jobs:['Работа России — التوظيف الرسمي الروسي','https://trudvsem.ru/'], study:['منح الحكومة الروسية الرسمية','https://education-in-russia.com/']},
+    'بيلاروس': {imm:['وزارة الداخلية البيلاروسية الرسمية','https://mvd.gov.by/en'], jobs:['وزارة العمل البيلاروسية الرسمية','https://mintrud.gov.by/en'], study:['وزارة التعليم البيلاروسية الرسمية','https://edu.gov.by/en/']},
+    'جورجيا': {imm:['وكالة تطوير الخدمات العامة الجورجية','https://sda.gov.ge/'], jobs:['وكالة التوظيف الجورجية الرسمية','https://worknet.moh.gov.ge/'], study:['وزارة التعليم الجورجية الرسمية','https://mes.gov.ge/']},
+    'أرمينيا': {imm:['خدمة الهجرة الأرمينية الرسمية','https://migration.am/en/'], jobs:['وزارة العمل الأرمينية الرسمية','https://www.mlsa.am/en'], study:['وزارة التعليم الأرمينية الرسمية','https://escs.am/en']},
+    'أذربيجان': {imm:['خدمة الهجرة الأذربيجانية الرسمية','https://migration.gov.az/en'], jobs:['وزارة العمل الأذربيجانية الرسمية','https://www.sosial.gov.az/en'], study:['وزارة التعليم الأذربيجانية الرسمية','https://edu.gov.az/en']},
+    'كازاخستان': {imm:['وزارة الداخلية الكازاخية الرسمية','https://www.gov.kz/memleket/entities/qriim?lang=en'], jobs:['Enbek — التوظيف الرسمي الكازاخي','https://enbek.kz/en'], study:['Bolashak — منح كازاخستان الرسمية','https://bolashak.gov.kz/en/']},
+    'أوزبكستان': {imm:['وزارة الداخلية الأوزبكية الرسمية','https://iiv.uz/en'], jobs:['وزارة العمل الأوزبكية الرسمية','https://mehnat.uz/en'], study:['وزارة التعليم العالي الأوزبكية الرسمية','https://edu.uz/en']},
+    'الصين': {imm:['إدارة الهجرة الوطنية الصينية الرسمية','https://en.nia.gov.cn/'], jobs:['وزارة الموارد البشرية الصينية الرسمية','https://www.mohrss.gov.cn/'], study:['منح الحكومة الصينية CSC الرسمية','https://www.campuschina.org/']},
+    'الهند': {imm:['مكتب الهجرة الهندي الرسمي','https://boi.gov.in/'], jobs:['NCS — بوابة التوظيف الهندية الرسمية','https://www.ncs.gov.in/'], study:['Study in India الرسمية','https://www.studyinindia.gov.in/']},
+    'باكستان': {imm:['إدارة الجوازات والهجرة الباكستانية','https://dgip.gov.pk/'], jobs:['وزارة الباكستانيين بالخارج الرسمية','https://www.ophrd.gov.pk/'], study:['HEC — منح باكستان الرسمية','https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx']},
+    'بنغلاديش': {imm:['إدارة الجوازات البنغلاديشية الرسمية','https://www.dip.gov.bd/'], jobs:['BMET — التوظيف الخارجي البنغلاديشي الرسمي','https://bmet.gov.bd/'], study:['وزارة التعليم البنغلاديشية الرسمية','https://moedu.gov.bd/']},
+    'سريلانكا': {imm:['إدارة الهجرة السريلانكية الرسمية','https://www.immigration.gov.lk/'], jobs:['SLBFE — التوظيف الخارجي السريلانكي الرسمي','https://www.slbfe.lk/'], study:['وزارة التعليم السريلانكية الرسمية','https://moe.gov.lk/en/']},
+    'نيبال': {imm:['إدارة الهجرة النيبالية الرسمية','https://www.immigration.gov.np/'], jobs:['إدارة التوظيف الخارجي النيبالية الرسمية','https://dofe.gov.np/'], study:['وزارة التعليم النيبالية الرسمية','https://moest.gov.np/']},
+    'إندونيسيا': {imm:['الهجرة الإندونيسية الرسمية','https://www.imigrasi.go.id/en/'], jobs:['وزارة العمل الإندونيسية الرسمية','https://kemnaker.go.id/'], study:['منح إندونيسيا الرسمية KNB','https://knb.kemdikbud.go.id/']},
+    'الفلبين': {imm:['مكتب الهجرة الفلبيني الرسمي','https://immigration.gov.ph/'], jobs:['DMW — العمال المهاجرون الفلبينيون الرسمي','https://dmw.gov.ph/'], study:['CHED — التعليم العالي الفلبيني الرسمي','https://ched.gov.ph/']},
+    'فيتنام': {imm:['إدارة الهجرة الفيتنامية الرسمية','https://xuatnhapcanh.gov.vn/'], jobs:['وزارة العمل الفيتنامية الرسمية','https://www.molisa.gov.vn/en/'], study:['وزارة التعليم الفيتنامية الرسمية','https://en.moet.gov.vn/']},
+    'كمبوديا': {imm:['إدارة الهجرة الكمبودية الرسمية','https://www.immigration.gov.kh/'], jobs:['وزارة العمل الكمبودية الرسمية','https://www.mlvt.gov.kh/'], study:['وزارة التعليم الكمبودية الرسمية','https://www.moeys.gov.kh/']},
+    'إيران': {imm:['وزارة الخارجية الإيرانية الرسمية','https://en.mfa.ir/'], jobs:['وزارة العمل الإيرانية الرسمية','https://www.mcls.gov.ir/en'], study:['منح إيران الرسمية','https://saorg.ir/en/']},
+    'أفغانستان': {imm:['وزارة الخارجية الأفغانية الرسمية','https://mfa.gov.af/en'], jobs:['وزارة العمل الأفغانية الرسمية','https://molsa.gov.af/en'], study:['وزارة التعليم العالي الأفغانية الرسمية','https://mohe.gov.af/en']},
+    'نيجيريا': {imm:['خدمة الهجرة النيجيرية الرسمية','https://immigration.gov.ng/'], jobs:['وزارة العمل النيجيرية الرسمية','https://labour.gov.ng/'], study:['وزارة التعليم النيجيرية الرسمية','https://education.gov.ng/']},
+    'كينيا': {imm:['إدارة الهجرة الكينية الرسمية','https://immigration.go.ke/'], jobs:['وزارة العمل الكينية الرسمية','https://www.labour.go.ke/'], study:['وزارة التعليم الكينية الرسمية','https://www.education.go.ke/']},
+    'إثيوبيا': {imm:['خدمة الهجرة الإثيوبية الرسمية','https://www.evisa.gov.et/'], jobs:['وزارة العمل الإثيوبية الرسمية','https://www.mols.gov.et/'], study:['وزارة التعليم الإثيوبية الرسمية','https://moe.gov.et/']},
+    'غانا': {imm:['خدمة الهجرة الغانية الرسمية','https://www.gis.gov.gh/'], jobs:['وزارة التوظيف الغانية الرسمية','https://melr.gov.gh/'], study:['أمانة المنح الغانية الرسمية','https://scholarships.gov.gh/']},
+    'تنزانيا': {imm:['إدارة الهجرة التنزانية الرسمية','https://www.immigration.go.tz/'], jobs:['وزارة العمل التنزانية الرسمية','https://www.kazi.go.tz/'], study:['وزارة التعليم التنزانية الرسمية','https://www.moe.go.tz/']},
+    'أوغندا': {imm:['إدارة الهجرة الأوغندية الرسمية','https://www.immigration.go.ug/'], jobs:['وزارة العمل الأوغندية الرسمية','https://mglsd.go.ug/'], study:['وزارة التعليم الأوغندية الرسمية','https://www.education.go.ug/']},
+    'زامبيا': {imm:['إدارة الهجرة الزامبية الرسمية','https://www.zambiaimmigration.gov.zm/'], jobs:['وزارة العمل الزامبية الرسمية','https://www.mlss.gov.zm/'], study:['وزارة التعليم الزامبية الرسمية','https://www.edu.gov.zm/']},
+    'زيمبابوي': {imm:['إدارة الهجرة الزيمبابوية الرسمية','https://www.evisa.gov.zw/'], jobs:['وزارة العمل الزيمبابوية الرسمية','https://www.mpslsw.gov.zw/'], study:['وزارة التعليم العالي الزيمبابوية الرسمية','https://www.mhtestd.gov.zw/']},
+    'مدغشقر': {imm:['وزارة الداخلية المدغشقرية الرسمية','https://www.mid.gov.mg/'], jobs:['وزارة العمل المدغشقرية الرسمية','https://www.mtefop.gov.mg/'], study:['وزارة التعليم العالي المدغشقرية الرسمية','https://www.mesupres.gov.mg/']},
+    'أنغولا': {imm:['خدمة الهجرة الأنغولية الرسمية','https://www.sme.gov.ao/'], jobs:['وزارة العمل الأنغولية الرسمية','https://www.maptss.gov.ao/'], study:['وزارة التعليم العالي الأنغولية الرسمية','https://www.mescti.gov.ao/']},
+    'موزمبيق': {imm:['خدمة الهجرة الموزمبيقية الرسمية','https://www.senami.gov.mz/'], jobs:['وزارة العمل الموزمبيقية الرسمية','https://www.mitess.gov.mz/'], study:['وزارة التعليم الموزمبيقية الرسمية','https://www.mined.gov.mz/']},
+    'السنغال': {imm:['وزارة الداخلية السنغالية الرسمية','https://www.interieur.gouv.sn/'], jobs:['وزارة العمل السنغالية الرسمية','https://www.travail.gouv.sn/'], study:['وزارة التعليم العالي السنغالية الرسمية','https://www.mesri.gouv.sn/']},
+    'الكاميرون': {imm:['الخارجية الكاميرونية — الفيز الرسمية','https://www.evisacam.cm/'], jobs:['وزارة التوظيف الكاميرونية الرسمية','https://www.minefop.gov.cm/'], study:['وزارة التعليم العالي الكاميرونية الرسمية','https://www.minesup.gov.cm/']},
+    'ساحل العاج': {imm:['مكتب الهجرة الإيفواري الرسمي','https://www.oni.ci/'], jobs:['وزارة العمل الإيفوارية الرسمية','https://www.emploi.gouv.ci/'], study:['وزارة التعليم العالي الإيفوارية الرسمية','https://www.enseignement.gouv.ci/']},
+    'بيرو': {imm:['الهجرة البيروفية الرسمية','https://www.gob.pe/migraciones'], jobs:['Empleos Perú — التوظيف الرسمي','https://www.empleosperu.gob.pe/'], study:['PRONABEC — منح بيرو الرسمية','https://www.pronabec.gob.pe/']},
+    'أوروغواي': {imm:['الهجرة الأوروغوايانية الرسمية','https://www.gub.uy/ministerio-interior/'], jobs:['وزارة العمل الأوروغوايانية الرسمية','https://www.gub.uy/ministerio-trabajo-seguridad-social/'], study:['وزارة التعليم الأوروغوايانية الرسمية','https://www.gub.uy/ministerio-educacion-cultura/']},
+    'باراغواي': {imm:['الهجرة الباراغوايانية الرسمية','https://www.migraciones.gov.py/'], jobs:['وزارة العمل الباراغوايانية الرسمية','https://www.mtess.gov.py/'], study:['BECAL — منح باراغواي الرسمية','https://www.becal.gov.py/']},
+    'بوليفيا': {imm:['الهجرة البوليفية الرسمية','https://www.migracion.gob.bo/'], jobs:['وزارة العمل البوليفية الرسمية','https://www.mintrabajo.gob.bo/'], study:['وزارة التعليم البوليفية الرسمية','https://www.minedu.gob.bo/']},
+    'الإكوادور': {imm:['وزارة الداخلية الإكوادورية الرسمية','https://www.ministeriodegobierno.gob.ec/'], jobs:['Encuentra Empleo — التوظيف الرسمي الإكوادوري','https://encuentraempleo.trabajo.gob.ec/'], study:['SENESCYT — منح الإكوادور الرسمية','https://www.educacionsuperior.gob.ec/']},
+    'فنزويلا': {imm:['SAIME — الهجرة الفنزويلية الرسمية','https://www.saime.gob.ve/'], jobs:['وزارة العمل الفنزويلية الرسمية','https://www.mpppst.gob.ve/'], study:['وزارة التعليم الجامعي الفنزويلية الرسمية','https://www.mppeu.gob.ve/']},
+    'بنما': {imm:['الهجرة البنمية الرسمية','https://www.migracion.gob.pa/'], jobs:['وزارة العمل البنمية الرسمية','https://www.mitradel.gob.pa/'], study:['IFARHU — منح بنما الرسمية','https://www.ifarhu.gob.pa/']},
+    'كوستاريكا': {imm:['الهجرة الكوستاريكية الرسمية','https://www.migracion.go.cr/'], jobs:['وزارة العمل الكوستاريكية الرسمية','https://www.mtss.go.cr/'], study:['وزارة التعليم الكوستاريكية الرسمية','https://www.mep.go.cr/']},
+    'غواتيمالا': {imm:['معهد الهجرة الغواتيمالي الرسمي','https://igm.gob.gt/'], jobs:['وزارة العمل الغواتيمالية الرسمية','https://www.mintrabajo.gob.gt/'], study:['وزارة التعليم الغواتيمالية الرسمية','https://www.mineduc.gob.gt/']},
+    'الدومينيكان': {imm:['الهجرة الدومينيكانية الرسمية','https://migracion.gob.do/'], jobs:['وزارة العمل الدومينيكانية الرسمية','https://mt.gob.do/'], study:['MESCYT — منح الدومينيكان الرسمية','https://mescyt.gob.do/']},
+    'كوبا': {imm:['وزارة الخارجية الكوبية الرسمية','https://cubaminrex.cu/en'], jobs:['وزارة العمل الكوبية الرسمية','https://www.mtss.gob.cu/'], study:['وزارة التعليم العالي الكوبية الرسمية','https://www.mes.gob.cu/en']},
+    'جامايكا': {imm:['PICA — الهجرة الجامايكية الرسمية','https://www.pica.gov.jm/'], jobs:['وزارة العمل الجامايكية الرسمية','https://www.mlss.gov.jm/'], study:['وزارة التعليم الجامايكية الرسمية','https://moey.gov.jm/']},
+    'المغرب': {imm:['وزارة الداخلية المغربية الرسمية','https://www.interieur.gov.ma/'], jobs:['ANAPEC — وكالة التوظيف المغربية الرسمية','https://www.anapec.ma/'], study:['وزارة التعليم العالي المغربية الرسمية','https://www.enssup.gov.ma/']},
+    'مصر': {imm:['وزارة الداخلية المصرية الرسمية','https://moi.gov.eg/'], jobs:['وزارة العمل المصرية الرسمية','https://www.manpower.gov.eg/'], study:['ادرس في مصر الرسمية','https://study-in-egypt.gov.eg/']},
+    'الأردن': {imm:['وزارة الداخلية الأردنية الرسمية','https://moi.gov.jo/'], jobs:['وزارة العمل الأردنية الرسمية','https://www.mol.gov.jo/'], study:['وزارة التعليم العالي الأردنية الرسمية','https://www.mohe.gov.jo/']},
+    'تونس': {imm:['وزارة الداخلية التونسية الرسمية','https://www.interieur.gov.tn/'], jobs:['ANETI — وكالة التوظيف التونسية الرسمية','https://www.emploi.nat.tn/'], study:['وزارة التعليم العالي التونسية الرسمية','http://www.mes.tn/']},
+    'الجزائر': {imm:['وزارة الداخلية الجزائرية الرسمية','https://www.interieur.gov.dz/'], jobs:['ANEM — وكالة التوظيف الجزائرية الرسمية','https://www.anem.dz/'], study:['وزارة التعليم العالي الجزائرية الرسمية','https://www.mesrs.dz/']},
+    'ليبيا': {imm:['وزارة الداخلية الليبية الرسمية','https://moi.gov.ly/'], jobs:['وزارة العمل الليبية الرسمية','https://labour.gov.ly/'], study:['وزارة التعليم العالي الليبية الرسمية','https://mhesr.gov.ly/']},
+    'سوريا': {imm:['وزارة الداخلية السورية الرسمية','https://moi.gov.sy/'], jobs:['وزارة الشؤون الاجتماعية والعمل السورية','https://www.mosal.gov.sy/'], study:['وزارة التعليم العالي السورية الرسمية','https://www.mohe.gov.sy/']},
+    'اليمن': {imm:['وزارة الداخلية اليمنية الرسمية','https://moi.gov.ye/'], jobs:['وزارة الخدمة المدنية اليمنية الرسمية','https://www.mocsi.gov.ye/'], study:['وزارة التعليم العالي اليمنية الرسمية','https://mohe.gov.ye/']},
+    'السودان': {imm:['وزارة الداخلية السودانية الرسمية','https://moi.gov.sd/'], jobs:['وزارة العمل السودانية الرسمية','https://www.molsd.gov.sd/'], study:['وزارة التعليم العالي السودانية الرسمية','https://www.mohe.gov.sd/']},
+    'فلسطين': {imm:['وزارة الداخلية الفلسطينية الرسمية','https://www.moi.gov.ps/'], jobs:['وزارة العمل الفلسطينية الرسمية','https://www.mol.gov.ps/'], study:['وزارة التعليم العالي الفلسطينية الرسمية','https://www.mohe.pna.ps/']},
+    'البحرين': {imm:['NPRA — الجنسية والجوازات البحرينية','https://www.npra.gov.bh/en/'], jobs:['وزارة العمل البحرينية الرسمية','https://www.mlsw.gov.bh/'], study:['وزارة التربية والتعليم البحرينية الرسمية','https://www.moe.gov.bh/']},
+    'عُمان': {imm:['شرطة عُمان السلطانية — التأشيرات','https://evisa.rop.gov.om/'], jobs:['وزارة العمل العُمانية الرسمية','https://www.mol.gov.om/'], study:['وزارة التعليم العالي العُمانية الرسمية','https://www.moheri.gov.om/']},
+    'لبنان': {imm:['الأمن العام اللبناني الرسمي','https://www.general-security.gov.lb/'], jobs:['وزارة العمل اللبنانية الرسمية','https://www.labor.gov.lb/'], study:['وزارة التربية والتعليم العالي اللبنانية','https://www.mehe.gov.lb/']},
+    'العراق': {imm:['وزارة الداخلية العراقية الرسمية','https://moi.gov.iq/'], jobs:['وزارة العمل والشؤون الاجتماعية العراقية','https://www.molsa.gov.iq/'], study:['ادرس في العراق الرسمية','https://studyiniraq.scrd-gate.gov.iq/']}
   };
-  function outsideExternalFor(countryName, topic) {
-    var src = OUTSIDE_EXTERNAL[countryName];
-    if (!src) return []; // never invent a link for a country we have not curated
-    return [{external: true, countryName: countryName, topic: topic,
-      title: src[0], url: src[1], steps: EXTERNAL_STEPS[topic], warn: EXTERNAL_WARN}];
+  function outsideExternalFor(countryName, topic, explicitTopic) {
+    var entry = OUTSIDE_EXTERNAL[countryName];
+    if (!entry) return [];
+    var topics = explicitTopic ? [topic] : ['imm','jobs','study'];
+    return topics.filter(function(t){return entry[t];}).map(function(t){
+      return {external: true, countryName: countryName, topic: t,
+        title: entry[t][0], url: entry[t][1], steps: EXTERNAL_STEPS[t], warn: EXTERNAL_WARN};
+    });
   }
   // Returns labelled external cards; never a specific invented offer.
   function externalSourcesFor(countries, topic) {
@@ -874,11 +952,24 @@
     var outsideCountry = detectOutsideCountry(normalizedQuery, query);
     if (outsideCountry && !detectCountries(normalizedQuery).length &&
         !hasPhrase(normalizedQuery, 'تذكره') && !hasPhrase(normalizedQuery, 'طيران')) {
+      var oConcepts = detectFromMap(normalizedQuery, CONCEPTS);
+      var oExplicit = wantsScholarship || wantsJob || mentionsVisa ||
+        oConcepts.indexOf('study') !== -1 || oConcepts.indexOf('work') !== -1 ||
+        oConcepts.indexOf('immigration') !== -1;
+      var oTopic = externalTopicFor(oConcepts, wantsScholarship ? 'scholarships' : (wantsJob ? 'jobs' : ''));
+      var oCards = outsideExternalFor(outsideCountry, oTopic, oExplicit);
+      var oTopicAr = oTopic === 'study' ? 'المنح والدراسة' : (oTopic === 'jobs' ? 'الشغل' : 'الهجرة والفيز');
       return {
-        text: 'بصراحة، ' + outsideCountry + ' مش من الـ50 دولة اللي الموقع بيغطيها دلوقتي، فما عندناش صفحات هجرة أو شغل أو منح ليها. دور دايمًا على موقع حكومة ' + outsideCountry + ' الرسمي نفسه قبل ما تقدم أو تدفع أي حاجة، ولو حطيت لك بوابة رسمية خارجية تحت ابدأ منها. الدول اللي بنغطيها: أمريكا، كندا، أستراليا، نيوزيلندا، إنجلترا، ألمانيا، إيطاليا، إسبانيا، هولندا، البرتغال، سلوفينيا، سلوفاكيا، فرنسا، سويسرا، أيرلندا، السويد، النرويج، الدنمارك، فنلندا، بلجيكا، النمسا، اليابان، كوريا الجنوبية، سنغافورة، ماليزيا، تركيا، الإمارات، السعودية، قطر، الكويت، البرازيل، المكسيك، جنوب أفريقيا، بولندا، التشيك، المجر، اليونان، كرواتيا، بلغاريا، ليتوانيا، لاتفيا، إستونيا، أيسلندا، لوكسمبورج، مالطا، قبرص، الأرجنتين، تشيلي، كولومبيا، وتايلاند. اسألني عن أي دولة فيهم وأنا أرشح لك المناسب. ولو عاوز تذاكر طيران لأي بلد في العالم، دي موجودة في صفحة حجز الطيران.',
-        results: [], fallback: true,
-        external: outsideExternalFor(outsideCountry, externalTopicFor(detectFromMap(normalizedQuery, CONCEPTS), wantsScholarship ? 'scholarships' : (wantsJob ? 'jobs' : ''))),
-        found: { intents: [], countries: [], concepts: [], outsideCountry: outsideCountry }
+        text: oCards.length
+          ? 'تمام، جبت لك طلبك من مصدره الرسمي. ' + outsideCountry + ' مش من الـ50 دولة اللي عندنا صفحات مفصلة ليها على الموقع، بس ده مش معناه إن مفيش إجابة: ' +
+            (oExplicit
+              ? 'حطيت لك تحت اللينك الرسمي الحكومي بتاع ' + oTopicAr + ' في ' + outsideCountry + '، افتحه ودور جواه واقرأ الشروط وآخر معاد من المصدر نفسه، وخطوات التقديم والتنبيهات مكتوبة مع اللينك.'
+              : 'حطيت لك تحت 3 لينكات رسمية حكومية لـ' + outsideCountry + ': الهجرة والفيز، والشغل، والمنح والدراسة. افتح اللي يناسبك ودور جواه واقرأ الشروط وآخر معاد من المصدر نفسه، وخطوات التقديم والتنبيهات مكتوبة مع كل لينك.') +
+            ' ولو عاوز دولة من الـ50 اللي بنغطيهم بصفحات مفصلة، اسألني عنها وأنا أرشح لك المناسب. وتذاكر الطيران لأي بلد في العالم موجودة في صفحة حجز الطيران.'
+          : 'تمام، ' + outsideCountry + ' مش من الـ50 دولة اللي عندنا صفحات مفصلة ليها، ولسه ما عندناش بوابة رسمية متحقق منها ليها فمش هنخترع لك لينك. دور على موقع حكومة ' + outsideCountry + ' الرسمي نفسه قبل ما تقدم أو تدفع أي حاجة، واسألني عن أي دولة من الـ50 وأنا أرشح لك المناسب.',
+        results: [], fallback: !oCards.length,
+        external: oCards,
+        found: { intents: [], countries: [], concepts: oConcepts, outsideCountry: outsideCountry }
       };
     }
     // Scotland/Wales/Northern Ireland are part of the UK: immigration
