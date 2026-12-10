@@ -3239,11 +3239,12 @@ CONTINENTS = [
      "belgium", "luxembourg", "switzerland", "austria", "spain", "portugal",
      "italy", "greece", "malta", "cyprus", "croatia", "slovenia", "sweden",
      "norway", "denmark", "finland", "iceland", "estonia", "latvia",
-     "lithuania", "poland", "czechia", "slovakia", "hungary", "bulgaria"]),
-    ("الخليج العربي", "🌍", ["uae", "saudi-arabia", "qatar", "kuwait"]),
+     "lithuania", "poland", "czechia", "slovakia", "hungary", "bulgaria",
+     "scotland", "romania"]),
+    ("الخليج العربي", "🌍", ["uae", "saudi-arabia", "qatar", "kuwait", "oman"]),
     ("آسيا", "🌏", ["turkey", "japan", "south-korea", "singapore",
      "malaysia", "thailand"]),
-    ("أفريقيا", "🌍", ["south-africa"]),
+    ("أفريقيا", "🌍", ["egypt", "morocco", "south-africa"]),
     ("أوقيانوسيا", "🌏", ["australia", "new-zealand"]),
 ]
 
