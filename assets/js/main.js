@@ -16,12 +16,12 @@
     ['أوروبا', '🌍', [
       ['غرب أوروبا', ['uk', 'ireland', 'france', 'germany', 'netherlands', 'belgium', 'luxembourg', 'switzerland', 'austria']],
       ['جنوب أوروبا', ['spain', 'portugal', 'italy', 'greece', 'malta', 'cyprus', 'croatia', 'slovenia']],
-      ['شمال أوروبا', ['sweden', 'norway', 'denmark', 'finland', 'iceland', 'estonia', 'latvia', 'lithuania']],
-      ['شرق أوروبا', ['poland', 'czechia', 'slovakia', 'hungary', 'bulgaria']]
+      ['شمال أوروبا', ['scotland', 'sweden', 'norway', 'denmark', 'finland', 'iceland', 'estonia', 'latvia', 'lithuania']],
+      ['شرق أوروبا', ['poland', 'czechia', 'slovakia', 'hungary', 'bulgaria', 'romania']]
     ]],
-    ['الخليج العربي', '🌍', [['', ['uae', 'saudi-arabia', 'qatar', 'kuwait']]]],
+    ['الخليج العربي', '🌍', [['', ['uae', 'saudi-arabia', 'qatar', 'kuwait', 'oman']]]],
     ['آسيا', '🌏', [['', ['turkey', 'japan', 'south-korea', 'singapore', 'malaysia', 'thailand']]]],
-    ['أفريقيا', '🌍', [['', ['south-africa']]]],
+    ['أفريقيا', '🌍', [['', ['egypt', 'morocco', 'south-africa']]]],
     ['أوقيانوسيا', '🌏', [['', ['australia', 'new-zealand']]]]
   ];
   function countryBlock(c) {

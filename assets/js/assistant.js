@@ -20,7 +20,7 @@
     'canada': ['كندا', 'كندي', 'كنديه', 'canada', 'canadian'],
     'australia': ['استراليا', 'استرالي', 'استراليه', 'australia', 'australian'],
     'new-zealand': ['نيوزيلندا', 'نيوزيلاندا', 'نيوزلندا', 'new zealand', 'nz'],
-    'uk': ['انجلترا', 'بريطانيا', 'المملكه المتحده', 'بريطاني', 'لندن', 'اسكتلندا', 'اسكوتلندا', 'ويلز', 'ايرلندا الشماليه', 'ادنبره', 'غلاسكو', 'uk', 'england', 'britain', 'united kingdom', 'british', 'scotland', 'scottish', 'wales', 'welsh', 'northern ireland', 'edinburgh', 'glasgow'],
+    'uk': ['انجلترا', 'بريطانيا', 'المملكه المتحده', 'بريطاني', 'لندن', 'ويلز', 'ايرلندا الشماليه', 'ادنبره', 'غلاسكو', 'uk', 'england', 'britain', 'united kingdom', 'british', 'wales', 'welsh', 'northern ireland', 'cardiff', 'belfast'],
     'germany': ['المانيا', 'الماني', 'المانيه', 'germany', 'german', 'deutschland'],
     'italy': ['ايطاليا', 'ايطالي', 'ايطاليه', 'italy', 'italian'],
     'spain': ['اسبانيا', 'اسباني', 'اسبانيه', 'spain', 'spanish'],
@@ -65,7 +65,12 @@
     'argentina': ['الارجنتين', 'الأرجنتين', 'ارجنتيني', 'بوينس ايرس', 'argentina', 'buenos aires'],
     'chile': ['تشيلي', 'تشيلي', 'سانتياغو', 'chile', 'chilean', 'santiago'],
     'colombia': ['كولومبيا', 'كولومبي', 'بوغوتا', 'colombia', 'colombian', 'bogota'],
-    'thailand': ['تايلاند', 'تايلاندي', 'بانكوك', 'thailand', 'thai', 'bangkok']
+    'thailand': ['تايلاند', 'تايلاندي', 'بانكوك', 'thailand', 'thai', 'bangkok'],
+    'egypt': ['مصر', 'مصري', 'القاهره', 'الاسكندريه', 'egypt', 'egyptian', 'cairo', 'alexandria', 'masr', 'تجنيد', 'اعفاء', 'تصريح سفر', 'جواز سفر مصري'],
+    'oman': ['عمان', 'عماني', 'مسقط', 'صلاله', 'oman', 'omani', 'muscat', 'salalah', '3oman'],
+    'scotland': ['اسكتلندا', 'اسكوتلندا', 'اسكتلندي', 'ادنبره', 'غلاسكو', 'scotland', 'scottish', 'edinburgh', 'glasgow'],
+    'morocco': ['المغرب', 'مغرب', 'مغربي', 'الدار البيضاء', 'مراكش', 'morocco', 'moroccan', 'casablanca', 'marrakech', 'elmaghreb', 'maghreb'],
+    'romania': ['رومانيا', 'روماني', 'بوخارست', 'romania', 'romanian', 'bucharest', 'romanya', 'elromania']
   };
 
   var CONCEPTS = {
@@ -302,14 +307,12 @@
 
 
   var OUTSIDE_COUNTRIES = {
-    'البحرين':'البحرين','bahrain':'البحرين','oman':'عُمان',
-    'مصر':'مصر','egypt':'مصر','masr':'مصر','القاهره':'مصر','cairo':'مصر','الاسكندريه':'مصر','alexandria':'مصر','المغرب':'المغرب','morocco':'المغرب','maghreb':'المغرب','elmaghreb':'المغرب',
+    'البحرين':'البحرين','bahrain':'البحرين',
     'تونس':'تونس','tunisia':'تونس','الجزائر':'الجزائر','algeria':'الجزائر','ليبيا':'ليبيا','libya':'ليبيا',
     'الاردن':'الأردن','jordan':'الأردن','لبنان':'لبنان','lebanon':'لبنان','سوريا':'سوريا','syria':'سوريا',
     'العراق':'العراق','iraq':'العراق','اليمن':'اليمن','yemen':'اليمن','السودان':'السودان','sudan':'السودان',
     'الصين':'الصين','china':'الصين','الهند':'الهند','india':'الهند','باكستان':'باكستان','pakistan':'باكستان',
     'روسيا':'روسيا','russia':'روسيا','اوكرانيا':'أوكرانيا','ukraine':'أوكرانيا',
-    'رومانيا':'رومانيا','romania':'رومانيا',
     'صربيا':'صربيا','serbia':'صربيا',
     
     'نيجيريا':'نيجيريا','nigeria':'نيجيريا',
@@ -329,7 +332,7 @@
     'بوليفيا':'بوليفيا','bolivia':'بوليفيا','الاكوادور':'الإكوادور','ecuador':'الإكوادور','فنزويلا':'فنزويلا','venezuela':'فنزويلا',
     'بنما':'بنما','panama':'بنما','كوستاريكا':'كوستاريكا','costa rica':'كوستاريكا','غواتيمالا':'غواتيمالا','guatemala':'غواتيمالا',
     'الدومينيكان':'الدومينيكان','dominican republic':'الدومينيكان','كوبا':'كوبا','cuba':'كوبا','جامايكا':'جامايكا','jamaica':'جامايكا',
-    'فلسطين':'فلسطين','palestine':'فلسطين','romanya':'رومانيا','elromania':'رومانيا','romaniaa':'رومانيا',
+    'فلسطين':'فلسطين','palestine':'فلسطين',
   };
   function detectOutsideCountry(normalizedQuery, rawQuery) {
     var keys = Object.keys(OUTSIDE_COUNTRIES).sort(function(a,b){return b.length-a.length;});
@@ -776,6 +779,10 @@
     'saudi-arabia': {name:'السعودية', imm:['وزارة الداخلية السعودية الرسمية','https://www.moi.gov.sa/'], jobs:['جدارات — التوظيف الرسمي السعودي','https://jadarat.sa/'], study:['ادرس في السعودية الرسمية','https://studyinsaudi.gov.sa/']},
     'qatar': {name:'قطر', imm:['وزارة الداخلية القطرية الرسمية','https://www.moi.gov.qa/'], jobs:['وزارة الداخلية القطرية — خدمات العمل','https://www.moi.gov.qa/'], study:['جامعة قطر — المنح الرسمية','https://www.qu.edu.qa/']},
     'kuwait': {name:'الكويت', imm:['وزارة الداخلية الكويتية الرسمية','https://www.moi.gov.kw/'], jobs:['الهيئة العامة للقوى العاملة الكويتية','https://www.manpower.gov.kw/'], study:['وزارة التعليم العالي الكويتية','https://www.mohe.edu.kw/']},
+    'oman': {name:'عُمان', imm:['شرطة عُمان السلطانية — التأشيرات الرسمية','https://evisa.rop.gov.om/'], jobs:['وزارة العمل العُمانية الرسمية','https://www.mol.gov.om/'], study:['جامعة السلطان قابوس — المنح الرسمية','https://www.squ.edu.om/']},
+    'scotland': {name:'اسكتلندا', imm:['GOV.UK — فيز المملكة المتحدة الرسمية','https://www.gov.uk/browse/visas-immigration'], jobs:['TalentScotland — الشغل والانتقال لاسكتلندا','https://www.talentscotland.com/'], study:['Study in Scotland الرسمية','https://www.studyinscotland.org/']},
+    'morocco': {name:'المغرب', imm:['Accès Maroc — التأشيرة الإلكترونية الرسمية','https://www.acces-maroc.ma/'], jobs:['ANAPEC — التوظيف الرسمي المغربي','https://www.anapec.org/'], study:['AMCI — منح المغرب الرسمية','https://www.amci.ma/']},
+    'romania': {name:'رومانيا', imm:['IGI — مفتشية الهجرة الرومانية الرسمية','https://igi.mai.gov.ro/en/'], jobs:['ANOFM — وكالة التوظيف الرومانية الرسمية','https://www.anofm.ro/'], study:['Study in Romania — منح وزارة الخارجية الرومانية','https://scholarships.studyinromania.gov.ro/']},
     'brazil': {name:'البرازيل', imm:['الخارجية البرازيلية — الفيز الرسمية','https://www.gov.br/mre/en'], jobs:['Emprega Brasil — التوظيف الرسمي','https://empregabrasil.mte.gov.br/'], study:['وزارة التعليم البرازيلية الرسمية','https://www.gov.br/mec/en']},
     'mexico': {name:'المكسيك', imm:['المعهد الوطني للهجرة المكسيكي','https://www.gob.mx/inm'], jobs:['Portal del Empleo — التوظيف الرسمي المكسيكي','https://www.empleo.gob.mx/'], study:['AMEXCID — منح المكسيك الرسمية','https://www.gob.mx/amexcid']},
     'south-africa': {name:'جنوب أفريقيا', imm:['DHA — الشؤون الداخلية لجنوب أفريقيا','https://www.dha.gov.za/'], jobs:['ESSA — خدمة التوظيف الرسمية لجنوب أفريقيا','https://essa.labour.gov.za/'], study:['وزارة التعليم العالي لجنوب أفريقيا','https://www.dhet.gov.za/']},
@@ -797,7 +804,7 @@
     'colombia': {name:'كولومبيا', imm:['الخارجية الكولومبية — الفيز الرسمية','https://www.cancilleria.gov.co/en'], jobs:['خدمة التوظيف العامة الكولومبية','https://www.buscadordeempleo.gov.co/'], study:['ICETEX — منح كولومبيا الرسمية','https://web.icetex.gov.co/']},
     'thailand': {name:'تايلاند', imm:['الهجرة التايلاندية الرسمية','https://www.immigration.go.th/en/'], jobs:['إدارة التوظيف التايلاندية الرسمية','https://www.doe.go.th/en'], study:['وزارة التعليم العالي التايلاندية','https://www.mhesi.go.th/']}
   };
-  var EU_SLUGS = {'germany':1,'italy':1,'spain':1,'netherlands':1,'portugal':1,'slovenia':1,'slovakia':1,'france':1,'ireland':1,'sweden':1,'denmark':1,'finland':1,'belgium':1,'austria':1,'poland':1,'czechia':1,'hungary':1,'greece':1,'croatia':1,'bulgaria':1,'lithuania':1,'latvia':1,'estonia':1,'luxembourg':1,'malta':1,'cyprus':1};
+  var EU_SLUGS = {'germany':1,'italy':1,'spain':1,'netherlands':1,'portugal':1,'slovenia':1,'slovakia':1,'france':1,'ireland':1,'sweden':1,'denmark':1,'finland':1,'belgium':1,'austria':1,'poland':1,'czechia':1,'hungary':1,'greece':1,'croatia':1,'bulgaria':1,'lithuania':1,'latvia':1,'estonia':1,'luxembourg':1,'malta':1,'cyprus':1,'romania':1};
   var EXTERNAL_STEPS = {
     jobs: ['افتح اللينك الرسمي ودور جواه باسم مهنتك بالإنجليزي أو لغة البلد، واقرأ الإعلان كامل: المرتب، آخر معاد، وهل صاحب الشغل بيدعم تصريح الشغل ولا لأ.',
            'قدم من نفس الموقع الرسمي أو رابط صاحب الشغل اللي فيه، واسأل كتابة عن المرتب ودعم الفيزا قبل ما توافق على أي حاجة.'],
@@ -977,12 +984,12 @@
       var oTopicAr = oTopic === 'study' ? 'المنح والدراسة' : (oTopic === 'jobs' ? 'الشغل' : 'الهجرة والفيز');
       return {
         text: oCards.length
-          ? 'تمام، جبت لك طلبك من مصدره الرسمي. ' + outsideCountry + ' مش من الـ50 دولة اللي عندنا صفحات مفصلة ليها على الموقع، بس ده مش معناه إن مفيش إجابة: ' +
+          ? 'تمام، جبت لك طلبك من مصدره الرسمي. ' + outsideCountry + ' مش من الـ55 دولة اللي عندنا صفحات مفصلة ليها على الموقع، بس ده مش معناه إن مفيش إجابة: ' +
             (oExplicit
               ? 'حطيت لك تحت اللينك الرسمي الحكومي بتاع ' + oTopicAr + ' في ' + outsideCountry + '، افتحه ودور جواه واقرأ الشروط وآخر معاد من المصدر نفسه، وخطوات التقديم والتنبيهات مكتوبة مع اللينك.'
               : 'حطيت لك تحت 3 لينكات رسمية حكومية لـ' + outsideCountry + ': الهجرة والفيز، والشغل، والمنح والدراسة. افتح اللي يناسبك ودور جواه واقرأ الشروط وآخر معاد من المصدر نفسه، وخطوات التقديم والتنبيهات مكتوبة مع كل لينك.') +
-            ' ولو عاوز دولة من الـ50 اللي بنغطيهم بصفحات مفصلة، اسألني عنها وأنا أرشح لك المناسب. وتذاكر الطيران لأي بلد في العالم موجودة في صفحة حجز الطيران.'
-          : 'تمام، ' + outsideCountry + ' مش من الـ50 دولة اللي عندنا صفحات مفصلة ليها، ولسه ما عندناش بوابة رسمية متحقق منها ليها فمش هنخترع لك لينك. دور على موقع حكومة ' + outsideCountry + ' الرسمي نفسه قبل ما تقدم أو تدفع أي حاجة، واسألني عن أي دولة من الـ50 وأنا أرشح لك المناسب.',
+            ' ولو عاوز دولة من الـ55 اللي بنغطيهم بصفحات مفصلة، اسألني عنها وأنا أرشح لك المناسب. وتذاكر الطيران لأي بلد في العالم موجودة في صفحة حجز الطيران.'
+          : 'تمام، ' + outsideCountry + ' مش من الـ55 دولة اللي عندنا صفحات مفصلة ليها، ولسه ما عندناش بوابة رسمية متحقق منها ليها فمش هنخترع لك لينك. دور على موقع حكومة ' + outsideCountry + ' الرسمي نفسه قبل ما تقدم أو تدفع أي حاجة، واسألني عن أي دولة من الـ55 وأنا أرشح لك المناسب.',
         results: [], fallback: !oCards.length,
         external: oCards,
         found: { intents: [], countries: [], concepts: oConcepts, outsideCountry: outsideCountry }
@@ -990,12 +997,12 @@
     }
     // Scotland/Wales/Northern Ireland are part of the UK: immigration
     // routes are UK-wide, so point to the UK pages and say so plainly.
-    var ukPart = ['scotland','اسكتلندا','اسكوتلندا','wales','ويلز','northern ireland','ايرلندا الشماليه']
+    var ukPart = ['wales','ويلز','northern ireland','ايرلندا الشماليه']
       .some(function (t) { return hasPhrase(normalizedQuery, t); });
     if (ukPart) {
       var ukFound = search(query, index, 3);
       return {
-        text: 'اسكتلندا وويلز وأيرلندا الشمالية جزء من المملكة المتحدة، فطرق الهجرة والشغل ليهم هي نفس طرق إنجلترا والمملكة المتحدة كلها. دي صفحات المملكة المتحدة عندنا، فيها كل الطرق بالمتطلبات والخطوات:',
+        text: 'ويلز وأيرلندا الشمالية جزء من المملكة المتحدة، فطرق الهجرة والشغل ليهم هي نفس طرق إنجلترا والمملكة المتحدة كلها. دي صفحات المملكة المتحدة عندنا، فيها كل الطرق بالمتطلبات والخطوات:',
         results: ukFound.results.map(function (i) { return i.entry; }),
         fallback: !ukFound.results.length, found: ukFound
       };
@@ -1057,7 +1064,7 @@
 
     if (!results.length) {
       return {
-        text: 'معلش، أنا ما أعرفش إجابة سؤالك ده ومش هخترع لك إجابة. أنا متخصص في الهجرة والشغل والمنح والسياحة وتذاكر الطيران في 50 دولة، ولو الدولة بره الـ50 بوصلك لمصدرها الرسمي. جرّب تكتب اسم الدولة ونوع الفيزا أو مهنتك، زي: «فيزا سياحة أمريكا» أو «أنا نجار عايز شغل في كندا».',
+        text: 'معلش، أنا ما أعرفش إجابة سؤالك ده ومش هخترع لك إجابة. أنا متخصص في الهجرة والشغل والمنح والسياحة وتذاكر الطيران في 51 دولة، ولو الدولة بره الـ51 بوصلك لمصدرها الرسمي. جرّب تكتب اسم الدولة ونوع الفيزا أو مهنتك، زي: «فيزا سياحة أمريكا» أو «أنا نجار عايز شغل في كندا».',
         results: [],
         fallback: true,
         external: externalSourcesFor(found.countries, externalTopicFor(found.concepts, '')),
