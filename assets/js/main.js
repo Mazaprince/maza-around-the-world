@@ -1,3 +1,33 @@
+// Country chips + dropdowns + footer country links, built from
+// countries-nav.js so 50 countries don't add ~52KB to every page.
+(function () {
+  var countries = window.MAZA_COUNTRIES || [];
+  var bar = document.querySelector('.cat-bar-inner');
+  if (bar && countries.length && !bar.children.length) {
+    var active = bar.getAttribute('data-active') || '';
+    bar.innerHTML = countries.map(function (c) {
+      var s = c.slug, n = c.name;
+      var menu = '<div class="cat-menu" role="menu" aria-label="أقسام ' + n + '">' +
+        '<a class="cat-item cat-overview" role="menuitem" href="/' + s + '/"><span class="cat-item-icon">' + c.flag + '</span>نظرة عامة على ' + n + '</a>' +
+        '<a class="cat-item" role="menuitem" href="/' + s + '/immigration/"><span class="cat-item-icon">🌍</span>هجرة ' + n + '</a>' +
+        '<a class="cat-item" role="menuitem" href="/' + s + '/jobs/"><span class="cat-item-icon">💼</span>عمل في ' + n + '</a>' +
+        '<a class="cat-item" role="menuitem" href="/' + s + '/scholarships/"><span class="cat-item-icon">🎓</span>دراسة في ' + n + '</a>' +
+        '<a class="cat-item" role="menuitem" href="/' + s + '/tourism/"><span class="cat-item-icon">🧳</span>سياحة في ' + n + '</a>' +
+        '<a class="cat-item cat-flights" role="menuitem" href="/flights/"><span class="cat-item-icon">✈️</span>احجز تذكرة طيران</a></div>';
+      return '<div class="cat" data-country="' + s + '">' +
+        '<a class="cat-chip' + (active === '/' + s + '/' ? ' active' : '') + '" href="/' + s + '/" aria-haspopup="true" aria-expanded="false">' +
+        '<span class="cat-flag">' + c.flag + '</span> ' + n +
+        '<span class="cat-arrow" aria-hidden="true">▾</span></a>' + menu + '</div>';
+    }).join('');
+  }
+  var foot = document.querySelector('.footer-countries');
+  if (foot && countries.length && !foot.children.length) {
+    foot.innerHTML = countries.map(function (c) {
+      return '<a href="/' + c.slug + '/">' + c.flag + ' ' + c.name + '</a>';
+    }).join('');
+  }
+})();
+
 // ماظا حول العالم — dark / light mode.
 // The tiny inline script in <head> sets data-theme before first paint
 // (saved choice first, otherwise the visitor's system preference).
