@@ -5,7 +5,11 @@
 // approved chip/menu style. Built from countries-nav.js so the header
 // doesn't add ~52KB to every page.
 (function () {
-  var countries = window.MAZA_COUNTRIES || [];
+  // Fallback list (Mohamed 2026-12-10): pages published before the
+  // continent nav don't load countries-nav.js and still carry the old
+  // 16-country chips baked into their HTML. Embedding the list here
+  // lets this file replace that old strip on EVERY page, old or new.
+  var countries = window.MAZA_COUNTRIES || [{"slug": "usa", "name": "أمريكا", "flag": "🇺🇸"}, {"slug": "canada", "name": "كندا", "flag": "🇨🇦"}, {"slug": "australia", "name": "أستراليا", "flag": "🇦🇺"}, {"slug": "new-zealand", "name": "نيوزيلندا", "flag": "🇳🇿"}, {"slug": "uk", "name": "إنجلترا", "flag": "🇬🇧"}, {"slug": "germany", "name": "ألمانيا", "flag": "🇩🇪"}, {"slug": "italy", "name": "إيطاليا", "flag": "🇮🇹"}, {"slug": "spain", "name": "إسبانيا", "flag": "🇪🇸"}, {"slug": "netherlands", "name": "هولندا", "flag": "🇳🇱"}, {"slug": "portugal", "name": "البرتغال", "flag": "🇵🇹"}, {"slug": "slovenia", "name": "سلوفينيا", "flag": "🇸🇮"}, {"slug": "slovakia", "name": "سلوفاكيا", "flag": "🇸🇰"}, {"slug": "france", "name": "فرنسا", "flag": "🇫🇷"}, {"slug": "switzerland", "name": "سويسرا", "flag": "🇨🇭"}, {"slug": "ireland", "name": "أيرلندا", "flag": "🇮🇪"}, {"slug": "sweden", "name": "السويد", "flag": "🇸🇪"}, {"slug": "argentina", "name": "الأرجنتين", "flag": "🇦🇷"}, {"slug": "austria", "name": "النمسا", "flag": "🇦🇹"}, {"slug": "belgium", "name": "بلجيكا", "flag": "🇧🇪"}, {"slug": "brazil", "name": "البرازيل", "flag": "🇧🇷"}, {"slug": "bulgaria", "name": "بلغاريا", "flag": "🇧🇬"}, {"slug": "chile", "name": "تشيلي", "flag": "🇨🇱"}, {"slug": "colombia", "name": "كولومبيا", "flag": "🇨🇴"}, {"slug": "croatia", "name": "كرواتيا", "flag": "🇭🇷"}, {"slug": "cyprus", "name": "قبرص", "flag": "🇨🇾"}, {"slug": "czechia", "name": "تشيكيا", "flag": "🇨🇿"}, {"slug": "denmark", "name": "الدنمارك", "flag": "🇩🇰"}, {"slug": "egypt", "name": "مصر", "flag": "🇪🇬"}, {"slug": "estonia", "name": "إستونيا", "flag": "🇪🇪"}, {"slug": "finland", "name": "فنلندا", "flag": "🇫🇮"}, {"slug": "greece", "name": "اليونان", "flag": "🇬🇷"}, {"slug": "hungary", "name": "المجر", "flag": "🇭🇺"}, {"slug": "iceland", "name": "أيسلندا", "flag": "🇮🇸"}, {"slug": "japan", "name": "اليابان", "flag": "🇯🇵"}, {"slug": "kuwait", "name": "الكويت", "flag": "🇰🇼"}, {"slug": "latvia", "name": "لاتفيا", "flag": "🇱🇻"}, {"slug": "lithuania", "name": "ليتوانيا", "flag": "🇱🇹"}, {"slug": "luxembourg", "name": "لوكسمبورج", "flag": "🇱🇺"}, {"slug": "malaysia", "name": "ماليزيا", "flag": "🇲🇾"}, {"slug": "malta", "name": "مالطا", "flag": "🇲🇹"}, {"slug": "mexico", "name": "المكسيك", "flag": "🇲🇽"}, {"slug": "morocco", "name": "المغرب", "flag": "🇲🇦"}, {"slug": "norway", "name": "النرويج", "flag": "🇳🇴"}, {"slug": "oman", "name": "عُمان", "flag": "🇴🇲"}, {"slug": "poland", "name": "بولندا", "flag": "🇵🇱"}, {"slug": "qatar", "name": "قطر", "flag": "🇶🇦"}, {"slug": "romania", "name": "رومانيا", "flag": "🇷🇴"}, {"slug": "saudi-arabia", "name": "السعودية", "flag": "🇸🇦"}, {"slug": "scotland", "name": "اسكتلندا", "flag": "🇬🇧"}, {"slug": "singapore", "name": "سنغافورة", "flag": "🇸🇬"}, {"slug": "south-africa", "name": "جنوب أفريقيا", "flag": "🇿🇦"}, {"slug": "south-korea", "name": "كوريا الجنوبية", "flag": "🇰🇷"}, {"slug": "thailand", "name": "تايلاند", "flag": "🇹🇭"}, {"slug": "turkey", "name": "تركيا", "flag": "🇹🇷"}, {"slug": "uae", "name": "الإمارات", "flag": "🇦🇪"}];
   if (!countries.length) return;
   var bySlug = {};
   countries.forEach(function (c) { bySlug[c.slug] = c; });
@@ -40,8 +44,10 @@
       '</div></div>';
   }
   var bar = document.querySelector('.cat-bar-inner');
-  if (bar && !bar.children.length) {
-    var active = bar.getAttribute('data-active') || '';
+  // Always (re)build unless the continent chips are already there:
+  // old pages have the previous country chips baked in as children.
+  if (bar && !bar.querySelector('.cat[data-continent]')) {
+    var active = bar.getAttribute('data-active') || location.pathname;
     bar.innerHTML = CONTINENTS.map(function (cont) {
       var name = cont[0], icon = cont[1], groups = cont[2];
       var slugs = [];
@@ -60,6 +66,12 @@
         '<span class="cat-flag">' + icon + '</span> ' + name +
         '<span class="cat-arrow" aria-hidden="true">▾</span></button>' + menu + '</div>';
     }).join('');
+    // Bring the active continent chip into view (e.g. أوروبا on Sweden).
+    var activeChip = bar.querySelector('.cat-chip.active');
+    if (activeChip) {
+      var wrap = activeChip.parentElement;
+      bar.scrollLeft = wrap.offsetLeft - (bar.clientWidth - wrap.clientWidth) / 2;
+    }
     // Country row inside a continent menu expands its sections inline.
     bar.querySelectorAll('.cat-country-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -77,8 +89,13 @@
       });
     });
   }
+  document.querySelectorAll('.cat-scroll-btn').forEach(function (b) {
+    var end = b.classList.contains('cat-scroll-end');
+    b.setAttribute('aria-label', end ? 'عرض قارات أكتر' : 'الرجوع لأول القارات');
+    b.title = end ? 'قارات أكتر' : 'أول القارات';
+  });
   var foot = document.querySelector('.footer-countries');
-  if (foot && !foot.children.length) {
+  if (foot && !foot.querySelector('.footer-continent')) {
     foot.innerHTML = CONTINENTS.map(function (cont) {
       var links = [];
       cont[2].forEach(function (g) {
