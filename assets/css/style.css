@@ -631,3 +631,13 @@ html,body{overflow-x:clip}
   .cat-bar-wrap::before{right:0}
   .cat-bar-wrap::after{left:0}
 }
+
+/* Ask-me beside launcher on desktop (Mohamed 2026-12-09): اسألني button
+   stays bottom-right, chat opens larger/wider to its left. Mobile/tablet
+   (<=820px) keep the existing fitted non-fullscreen panel unchanged. */
+@media(min-width:821px){
+  .maza-assistant{left:auto;right:18px;bottom:calc(var(--strip-h) + 12px)}
+  .assistant-panel{left:auto;right:186px;bottom:calc(var(--strip-h) + 12px);width:min(540px,calc(100vw - 222px));height:min(780px,calc(100dvh - var(--ticker-h) - var(--strip-h) - 28px));max-height:calc(100dvh - var(--ticker-h) - var(--strip-h) - 28px);font-size:1.05rem}
+  .assistant-messages{padding:20px 18px}
+  .assistant-bubble{max-width:84%}
+}
