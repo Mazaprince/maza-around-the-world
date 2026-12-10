@@ -164,7 +164,7 @@ def page(path, title, desc, body, active=""):
 {assistant_widget()}
 <script src="/assets/js/countries-nav.js?v=20261209-50"></script>
 <script src="/assets/js/main.js?v=20261209-50"></script>
-<script src="/assets/js/assistant.js?v=20261209-micEN" defer></script>
+<script src="/assets/js/assistant.js?v=20261209-external" defer></script>
 <script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
 </html>

@@ -4,7 +4,9 @@
  * This is deliberately NOT an external AI chatbot. It searches the
  * build-time index generated from this site's own verified pages and
  * guides the visitor to the right article, so it cannot invent visa
- * facts. build.py regenerates assets/js/assistant-data.js on every
+ * facts. If nothing on the site matches, it points to a curated
+ * OFFICIAL external portal (labelled external) with apply steps and
+ * warnings — still no invented offers, deadlines or funding. build.py regenerates assets/js/assistant-data.js on every
  * build; daily content/status updates therefore flow in automatically.
  */
 (function (global) {
@@ -264,6 +266,7 @@
     'a2rab':'اقرب','madina':'مدينه','balad':'بلد','dawla':'دوله','dawlah':'دوله','bilaad':'بلاد',
     '3a2ela':'عائله','3ela':'عيله','ahl':'اهل','walday':'والدي','waldty':'والدتي','aboya':'ابويا','ommy':'امي',
     'ezayak':'ازيك','salam':'سلام','shokran':'شكرا','law':'لو','sama7t':'سمحت','please':'لو سمحت',
+    'ganob':'جنوب','janoub':'جنوب','afriqya':'افريقيا','afriqia':'افريقيا','southafrica':'جنوب افريقيا',
     'masr':'مصر','kwait':'الكويت','elkwait':'الكويت','yaban':'اليابان','elyaban':'اليابان',
     'emarat':'الامارات','elemarat':'الامارات','torkya':'تركيا','maghreb':'المغرب','elmaghreb':'المغرب',
     'saudia':'السعوديه','qatar':'قطر','ordan':'الاردن','lebnan':'لبنان','sorya':'سوريا','3eraq':'العراق',
@@ -708,6 +711,140 @@
     };
   }
 
+
+  // ------------------------------------------------ external official sources
+  // Mohamed 2026-12-09: if the answer is NOT on our site, do not stop at
+  // "not found" — point the visitor to the OFFICIAL external portal for
+  // that country/topic, clearly labelled external, with how-to-apply
+  // steps and warnings. Client-side curated list only: no live search,
+  // no invented scholarship/job/deadline. Links are official government
+  // (or official national agency) portals, mostly at domain level so a
+  // moved inner page cannot turn into a dead deep link. The visitor
+  // searches inside the portal for their profession/programme and reads
+  // eligibility/deadline/fees on the official page itself.
+  // [portal name in Arabic, official URL] per topic: imm / jobs / study.
+  var EXTERNAL_SOURCES = {
+    'usa': {name:'أمريكا', imm:['USCIS — الهجرة الأمريكية الرسمية','https://www.uscis.gov/'], jobs:['USAJOBS — وظائف الحكومة الأمريكية الرسمية','https://www.usajobs.gov/'], study:['EducationUSA — الدراسة في أمريكا رسميًا','https://educationusa.state.gov/']},
+    'canada': {name:'كندا', imm:['IRCC — الهجرة الكندية الرسمية','https://www.canada.ca/en/immigration-refugees-citizenship.html'], jobs:['Job Bank — بنك الوظائف الكندي الرسمي','https://www.jobbank.gc.ca/'], study:['EduCanada — الدراسة في كندا رسميًا','https://www.educanada.ca/']},
+    'australia': {name:'أستراليا', imm:['Home Affairs — الهجرة الأسترالية الرسمية','https://immi.homeaffairs.gov.au/'], jobs:['Workforce Australia — التوظيف الرسمي','https://www.workforceaustralia.gov.au/'], study:['Study Australia — الدراسة في أستراليا رسميًا','https://www.studyaustralia.gov.au/']},
+    'new-zealand': {name:'نيوزيلندا', imm:['Immigration NZ الرسمية','https://www.immigration.govt.nz/'], jobs:['Careers NZ الرسمية','https://www.careers.govt.nz/'], study:['Education NZ الرسمية','https://www.enz.govt.nz/']},
+    'uk': {name:'إنجلترا والمملكة المتحدة', imm:['GOV.UK — الفيز والهجرة الرسمية','https://www.gov.uk/browse/visas-immigration'], jobs:['Find a Job — وظائف الحكومة البريطانية','https://findajob.dwp.gov.uk/'], study:['Study UK — المجلس الثقافي البريطاني','https://study-uk.britishcouncil.org/']},
+    'germany': {name:'ألمانيا', imm:['Make it in Germany — البوابة الحكومية','https://www.make-it-in-germany.com/en/'], jobs:['وكالة التوظيف الاتحادية الألمانية','https://www.arbeitsagentur.de/en'], study:['DAAD — منح ودراسة ألمانيا رسميًا','https://www.daad.de/en/']},
+    'italy': {name:'إيطاليا', imm:['Visto per Italia — الخارجية الإيطالية','https://vistoperitalia.esteri.it/'], jobs:['وزارة العمل الإيطالية الرسمية','https://www.lavoro.gov.it/'], study:['Study in Italy — الخارجية الإيطالية','https://studyinitaly.esteri.it/']},
+    'spain': {name:'إسبانيا', imm:['الخارجية الإسبانية — الفيز الرسمية','https://www.exteriores.gob.es/'], jobs:['SEPE — خدمة التوظيف الإسبانية الرسمية','https://www.sepe.es/'], study:['وزارة الجامعات الإسبانية الرسمية','https://www.universidad.gob.es/']},
+    'netherlands': {name:'هولندا', imm:['IND — الهجرة الهولندية الرسمية','https://ind.nl/en'], jobs:['Werk.nl — التوظيف الرسمي الهولندي','https://www.werk.nl/'], study:['Study in NL الرسمية','https://www.studyinnl.org/']},
+    'portugal': {name:'البرتغال', imm:['AIMA — الهجرة البرتغالية الرسمية','https://aima.gov.pt/'], jobs:['IEFP — التوظيف الرسمي البرتغالي','https://www.iefp.pt/'], study:['DGES — التعليم العالي البرتغالي الرسمي','https://www.dges.gov.pt/']},
+    'slovenia': {name:'سلوفينيا', imm:['GOV.SI — بوابة الحكومة السلوفينية','https://www.gov.si/en/'], jobs:['خدمة التوظيف السلوفينية الرسمية','https://www.ess.gov.si/'], study:['Study in Slovenia الرسمية','https://studyinslovenia.si/']},
+    'slovakia': {name:'سلوفاكيا', imm:['وزارة الداخلية السلوفاكية — الهجرة','https://www.minv.sk/'], jobs:['مكتب العمل السلوفاكي الرسمي','https://www.upsvr.gov.sk/'], study:['Study in Slovakia الرسمية','https://www.studyinslovakia.sk/']},
+    'france': {name:'فرنسا', imm:['France-Visas — الفيز الفرنسية الرسمية','https://france-visas.gouv.fr/en/'], jobs:['France Travail — التوظيف الرسمي الفرنسي','https://www.francetravail.fr/'], study:['Campus France — الدراسة والمنح رسميًا','https://www.campusfrance.org/en']},
+    'switzerland': {name:'سويسرا', imm:['SEM — الهجرة السويسرية الرسمية','https://www.sem.admin.ch/'], jobs:['Job-Room — التوظيف الرسمي السويسري','https://www.job-room.ch/'], study:['swissuniversities الرسمية','https://www.swissuniversities.ch/en/']},
+    'ireland': {name:'أيرلندا', imm:['Irish Immigration الرسمية','https://www.irishimmigration.ie/'], jobs:['JobsIreland الرسمية','https://jobsireland.ie/'], study:['Education in Ireland الرسمية','https://www.educationinireland.com/']},
+    'sweden': {name:'السويد', imm:['Migrationsverket — الهجرة السويدية','https://www.migrationsverket.se/English.html'], jobs:['Arbetsförmedlingen — التوظيف الرسمي السويدي','https://arbetsformedlingen.se/'], study:['Study in Sweden الرسمية','https://studyinsweden.se/']},
+    'norway': {name:'النرويج', imm:['UDI — الهجرة النرويجية الرسمية','https://www.udi.no/en/'], jobs:['NAV Arbeidsplassen — التوظيف الرسمي النرويجي','https://arbeidsplassen.nav.no/'], study:['HKDIR — التعليم العالي النرويجي الرسمي','https://hkdir.no/']},
+    'denmark': {name:'الدنمارك', imm:['New to Denmark — الهجرة الرسمية','https://www.nyidanmark.dk/en-GB'], jobs:['Work in Denmark الرسمية','https://www.workindenmark.dk/'], study:['Study in Denmark الرسمية','https://studyindenmark.dk/']},
+    'finland': {name:'فنلندا', imm:['Migri — الهجرة الفنلندية الرسمية','https://migri.fi/en/home'], jobs:['Job Market Finland الرسمية','https://tyomarkkinatori.fi/en'], study:['Study in Finland الرسمية','https://www.studyinfinland.fi/']},
+    'belgium': {name:'بلجيكا', imm:['مكتب الأجانب البلجيكي الرسمي','https://dofi.ibz.be/en'], jobs:['EURES — وظائف أوروبا الرسمية','https://eures.europa.eu/index_en'], study:['Study in Belgium الرسمية','https://www.studyinbelgium.be/']},
+    'austria': {name:'النمسا', imm:['Migration.gv.at — الهجرة النمساوية الرسمية','https://www.migration.gv.at/en/'], jobs:['AMS — خدمة التوظيف النمساوية الرسمية','https://www.ams.at/'], study:['Study in Austria الرسمية','https://studyinaustria.at/en/']},
+    'japan': {name:'اليابان', imm:['وكالة خدمات الهجرة اليابانية ISA','https://www.moj.go.jp/isa/index.html'], jobs:['Hello Work — التوظيف الرسمي الياباني','https://www.hellowork.mhlw.go.jp/'], study:['Study in Japan — منحة MEXT والحكومة','https://www.studyinjapan.go.jp/en/']},
+    'south-korea': {name:'كوريا الجنوبية', imm:['Hi Korea — الهجرة الكورية الرسمية','https://www.hikorea.go.kr/'], jobs:['Work24 — التوظيف الرسمي الكوري','https://www.work24.go.kr/'], study:['Study in Korea — منحة GKS والحكومة','https://www.studyinkorea.go.kr/']},
+    'singapore': {name:'سنغافورة', imm:['ICA — الهجرة السنغافورية الرسمية','https://www.ica.gov.sg/'], jobs:['MyCareersFuture — التوظيف الرسمي','https://www.mycareersfuture.gov.sg/'], study:['وزارة التعليم السنغافورية الرسمية','https://www.moe.gov.sg/']},
+    'malaysia': {name:'ماليزيا', imm:['الهجرة الماليزية الرسمية','https://www.imi.gov.my/'], jobs:['MYFutureJobs — التوظيف الرسمي الماليزي','https://www.myfuturejobs.gov.my/'], study:['Education Malaysia الرسمية','https://educationmalaysia.gov.my/']},
+    'turkey': {name:'تركيا', imm:['إدارة الهجرة التركية الرسمية','https://www.goc.gov.tr/'], jobs:['İŞKUR — التوظيف الرسمي التركي','https://www.iskur.gov.tr/'], study:['Türkiye Bursları — المنح التركية الرسمية','https://www.turkiyeburslari.gov.tr/']},
+    'uae': {name:'الإمارات', imm:['ICP — الهوية والجنسية الإماراتية','https://icp.gov.ae/'], jobs:['وزارة الموارد البشرية الإماراتية','https://www.mohre.gov.ae/'], study:['وزارة التربية والتعليم الإماراتية','https://www.moe.gov.ae/']},
+    'saudi-arabia': {name:'السعودية', imm:['وزارة الداخلية السعودية الرسمية','https://www.moi.gov.sa/'], jobs:['جدارات — التوظيف الرسمي السعودي','https://jadarat.sa/'], study:['ادرس في السعودية الرسمية','https://studyinsaudi.gov.sa/']},
+    'qatar': {name:'قطر', imm:['وزارة الداخلية القطرية الرسمية','https://www.moi.gov.qa/'], jobs:['وزارة الداخلية القطرية — خدمات العمل','https://www.moi.gov.qa/'], study:['جامعة قطر — المنح الرسمية','https://www.qu.edu.qa/']},
+    'kuwait': {name:'الكويت', imm:['وزارة الداخلية الكويتية الرسمية','https://www.moi.gov.kw/'], jobs:['الهيئة العامة للقوى العاملة الكويتية','https://www.manpower.gov.kw/'], study:['وزارة التعليم العالي الكويتية','https://www.mohe.edu.kw/']},
+    'brazil': {name:'البرازيل', imm:['الخارجية البرازيلية — الفيز الرسمية','https://www.gov.br/mre/en'], jobs:['Emprega Brasil — التوظيف الرسمي','https://empregabrasil.mte.gov.br/'], study:['وزارة التعليم البرازيلية الرسمية','https://www.gov.br/mec/en']},
+    'mexico': {name:'المكسيك', imm:['المعهد الوطني للهجرة المكسيكي','https://www.gob.mx/inm'], jobs:['Portal del Empleo — التوظيف الرسمي المكسيكي','https://www.empleo.gob.mx/'], study:['AMEXCID — منح المكسيك الرسمية','https://www.gob.mx/amexcid']},
+    'south-africa': {name:'جنوب أفريقيا', imm:['DHA — الشؤون الداخلية لجنوب أفريقيا','https://www.dha.gov.za/'], jobs:['ESSA — خدمة التوظيف الرسمية لجنوب أفريقيا','https://essa.labour.gov.za/'], study:['وزارة التعليم العالي لجنوب أفريقيا','https://www.dhet.gov.za/']},
+    'poland': {name:'بولندا', imm:['مكتب الأجانب البولندي الرسمي','https://www.gov.pl/web/udsc'], jobs:['Praca.gov.pl — التوظيف الرسمي البولندي','https://praca.gov.pl/'], study:['NAWA — منح بولندا الرسمية','https://nawa.gov.pl/en/']},
+    'czechia': {name:'التشيك', imm:['بوابة الهجرة التشيكية الرسمية','https://ipc.gov.cz/en/'], jobs:['مكتب العمل التشيكي الرسمي','https://www.uradprace.cz/'], study:['Study in Czechia الرسمية','https://www.studyin.cz/']},
+    'hungary': {name:'المجر', imm:['المديرية الوطنية للشرطة الأجانب المجرية','https://oif.gov.hu/index.php?lang=en'], jobs:['EURES — وظائف أوروبا الرسمية','https://eures.europa.eu/index_en'], study:['Stipendium Hungaricum — منح المجر الرسمية','https://stipendiumhungaricum.hu/']},
+    'greece': {name:'اليونان', imm:['وزارة الهجرة اليونانية الرسمية','https://migration.gov.gr/en/'], jobs:['DYPA — التوظيف الرسمي اليوناني','https://www.dypa.gov.gr/'], study:['Study in Greece الرسمية','https://studyingreece.edu.gr/']},
+    'croatia': {name:'كرواتيا', imm:['وزارة الداخلية الكرواتية الرسمية','https://mup.gov.hr/en'], jobs:['HZZ — خدمة التوظيف الكرواتية الرسمية','https://www.hzz.hr/'], study:['Study in Croatia الرسمية','https://www.studyincroatia.hr/']},
+    'bulgaria': {name:'بلغاريا', imm:['وزارة الداخلية البلغارية — الهجرة','https://www.mvr.bg/en/'], jobs:['وكالة التوظيف البلغارية الرسمية','https://www.az.government.bg/en/'], study:['وزارة التعليم البلغارية الرسمية','https://mon.bg/en/']},
+    'lithuania': {name:'ليتوانيا', imm:['إدارة الهجرة الليتوانية الرسمية','https://migracija.lrv.lt/en/'], jobs:['خدمة التوظيف الليتوانية الرسمية','https://uzt.lt/en/'], study:['Study in Lithuania الرسمية','https://studyin.lt/']},
+    'latvia': {name:'لاتفيا', imm:['مكتب الجنسية والهجرة اللاتفي','https://www.pmlp.gov.lv/en'], jobs:['وكالة التوظيف اللاتفية الرسمية','https://www.nva.gov.lv/en'], study:['Study in Latvia الرسمية','https://www.studyinlatvia.lv/']},
+    'estonia': {name:'إستونيا', imm:['الشرطة وحرس الحدود الإستونية','https://www.politsei.ee/en'], jobs:['صندوق التأمين ضد البطالة الإستوني','https://www.tootukassa.ee/en'], study:['Study in Estonia الرسمية','https://studyinestonia.ee/']},
+    'iceland': {name:'أيسلندا', imm:['مديرية الهجرة الأيسلندية الرسمية','https://utl.is/index.php/en'], jobs:['مديرية العمل الأيسلندية الرسمية','https://vinnumalastofnun.is/en'], study:['Rannís — البحث والمنح الأيسلندية','https://www.rannis.is/']},
+    'luxembourg': {name:'لوكسمبورج', imm:['Guichet.lu — بوابة لوكسمبورج الرسمية','https://guichet.public.lu/en.html'], jobs:['ADEM — التوظيف الرسمي في لوكسمبورج','https://adem.public.lu/en.html'], study:['جامعة لوكسمبورج الرسمية','https://www.uni.lu/en/']},
+    'malta': {name:'مالطا', imm:['Identità Malta الرسمية','https://identita.gov.mt/'], jobs:['Jobsplus — التوظيف الرسمي المالطي','https://jobsplus.gov.mt/'], study:['جامعة مالطا الرسمية','https://www.um.edu.mt/']},
+    'cyprus': {name:'قبرص', imm:['بوابة حكومة قبرص الرسمية','https://www.gov.cy/en/'], jobs:['خدمة التوظيف العامة القبرصية','https://www.pescps.dl.mlsi.gov.cy/'], study:['وزارة التعليم القبرصية الرسمية','https://www.moec.gov.cy/en/']},
+    'argentina': {name:'الأرجنتين', imm:['الهجرة الأرجنتينية الرسمية','https://www.argentina.gob.ar/migraciones'], jobs:['Portal Empleo — التوظيف الرسمي الأرجنتيني','https://www.portalempleo.gob.ar/'], study:['وزارة التعليم الأرجنتينية الرسمية','https://www.argentina.gob.ar/educacion']},
+    'chile': {name:'تشيلي', imm:['خدمة الهجرة التشيلية الرسمية','https://serviciomigraciones.cl/en/'], jobs:['BNE — بورصة التوظيف التشيلية الرسمية','https://www.bne.cl/'], study:['وكالة التعاون التشيلية AGCID','https://www.agci.cl/']},
+    'colombia': {name:'كولومبيا', imm:['الخارجية الكولومبية — الفيز الرسمية','https://www.cancilleria.gov.co/en'], jobs:['خدمة التوظيف العامة الكولومبية','https://www.buscadordeempleo.gov.co/'], study:['ICETEX — منح كولومبيا الرسمية','https://web.icetex.gov.co/']},
+    'thailand': {name:'تايلاند', imm:['الهجرة التايلاندية الرسمية','https://www.immigration.go.th/en/'], jobs:['إدارة التوظيف التايلاندية الرسمية','https://www.doe.go.th/en'], study:['وزارة التعليم العالي التايلاندية','https://www.mhesi.go.th/']}
+  };
+  var EU_SLUGS = {'germany':1,'italy':1,'spain':1,'netherlands':1,'portugal':1,'slovenia':1,'slovakia':1,'france':1,'ireland':1,'sweden':1,'denmark':1,'finland':1,'belgium':1,'austria':1,'poland':1,'czechia':1,'hungary':1,'greece':1,'croatia':1,'bulgaria':1,'lithuania':1,'latvia':1,'estonia':1,'luxembourg':1,'malta':1,'cyprus':1};
+  var EXTERNAL_STEPS = {
+    jobs: ['افتح اللينك الرسمي ودور جواه باسم مهنتك بالإنجليزي أو لغة البلد، واقرأ الإعلان كامل: المرتب، آخر معاد، وهل صاحب الشغل بيدعم تصريح الشغل ولا لأ.',
+           'قدم من نفس الموقع الرسمي أو رابط صاحب الشغل اللي فيه، واسأل كتابة عن المرتب ودعم الفيزا قبل ما توافق على أي حاجة.'],
+    study: ['افتح اللينك الرسمي ودور جواه على المنح والبرامج في مجالك، واقرأ بنفسك: نسبة التمويل بتغطي إيه بالظبط، الشروط، السن لو موجود، وآخر معاد.',
+            'قدم من نفس الموقع الرسمي قبل آخر معاد، وجهز شهاداتك وترجمتها وخطاب الدافع بدري.'],
+    imm: ['افتح اللينك الرسمي واختار نوع الفيزا اللي يناسب حالتك، واقرأ الشروط والورق والرسوم من الصفحة الرسمية نفسها لأنها بتتغير.',
+          'قدم من القناة الرسمية اللي الموقع بيقول عليها بس، واحتفظ برقم طلبك وإيصالاتك.']
+  };
+  var EXTERNAL_WARN = 'خد بالك: ده مصدر خارجي رسمي مش صفحة من موقعنا، وإحنا ما نقدرش نضمن قبولك أو إن الفرصة لسه مفتوحة — اتأكد من الشروط وآخر معاد على الموقع الرسمي نفسه قبل التقديم. ماتدفعش فلوس توظيف أو تقديم لأي وسيط يعدك بقبول مضمون، واتأكد إن عنوان الموقع هو نفس الدومين الرسمي اللي في اللينك. إحنا مش محامين ولا مستشارين هجرة، بنوصلك للمصدر الرسمي بس.';
+  function externalTopicFor(concepts, section) {
+    if (section === 'scholarships') return 'study';
+    if (section === 'jobs') return 'jobs';
+    if (!concepts) return 'imm';
+    if (concepts.indexOf('study') !== -1) return 'study';
+    if (concepts.indexOf('work') !== -1) return 'jobs';
+    return 'imm';
+  }
+  var OUTSIDE_EXTERNAL = {
+    'المغرب': ['ANAPEC — وكالة التوظيف المغربية الرسمية','https://www.anapec.ma/'],
+    'مصر': ['وزارة العمل المصرية الرسمية','https://www.manpower.gov.eg/'],
+    'الأردن': ['وزارة العمل الأردنية الرسمية','https://www.mol.gov.jo/'],
+    'تونس': ['ANETI — وكالة التوظيف التونسية الرسمية','https://www.emploi.nat.tn/'],
+    'الجزائر': ['ANEM — وكالة التوظيف الجزائرية الرسمية','https://www.anem.dz/'],
+    'البحرين': ['وزارة العمل البحرينية الرسمية','https://www.mlsw.gov.bh/'],
+    'عُمان': ['وزارة العمل العُمانية الرسمية','https://www.mol.gov.om/'],
+    'لبنان': ['وزارة العمل اللبنانية الرسمية','https://www.labor.gov.lb/'],
+    'العراق': ['وزارة العمل والشؤون الاجتماعية العراقية','https://www.molsa.gov.iq/']
+  };
+  function outsideExternalFor(countryName, topic) {
+    var src = OUTSIDE_EXTERNAL[countryName];
+    if (!src) return []; // never invent a link for a country we have not curated
+    return [{external: true, countryName: countryName, topic: topic,
+      title: src[0], url: src[1], steps: EXTERNAL_STEPS[topic], warn: EXTERNAL_WARN}];
+  }
+  // Returns labelled external cards; never a specific invented offer.
+  function externalSourcesFor(countries, topic) {
+    var cards = [];
+    (countries || []).slice(0, 2).forEach(function (slug) {
+      var c = EXTERNAL_SOURCES[slug];
+      if (!c || !c[topic]) return;
+      cards.push({external: true, countryName: c.name, topic: topic,
+        title: c[topic][0], url: c[topic][1],
+        steps: EXTERNAL_STEPS[topic], warn: EXTERNAL_WARN});
+      if (EU_SLUGS[slug] && cards.length < 3) {
+        if (topic === 'jobs') cards.push({external: true, countryName: 'أوروبا', topic: topic,
+          title: 'EURES — وظائف أوروبا الرسمية (المفوضية الأوروبية)',
+          url: 'https://eures.europa.eu/index_en',
+          steps: EXTERNAL_STEPS.jobs, warn: EXTERNAL_WARN});
+        if (topic === 'study') cards.push({external: true, countryName: 'أوروبا', topic: topic,
+          title: 'Erasmus+ — فرص ومنح أوروبا الرسمية',
+          url: 'https://erasmus-plus.ec.europa.eu/opportunities',
+          steps: EXTERNAL_STEPS.study, warn: EXTERNAL_WARN});
+      }
+    });
+    if (!cards.length) {
+      // No covered country named: official multi-country starting points.
+      if (topic === 'jobs') {
+        cards.push({external: true, countryName: 'أوروبا', topic: topic, title: 'EURES — وظائف أوروبا الرسمية (المفوضية الأوروبية)', url: 'https://eures.europa.eu/index_en', steps: EXTERNAL_STEPS.jobs, warn: EXTERNAL_WARN});
+        cards.push({external: true, countryName: 'كندا', topic: topic, title: 'Job Bank — بنك الوظائف الكندي الرسمي', url: 'https://www.jobbank.gc.ca/', steps: EXTERNAL_STEPS.jobs, warn: EXTERNAL_WARN});
+      } else if (topic === 'study') {
+        cards.push({external: true, countryName: 'أوروبا', topic: topic, title: 'Erasmus+ — فرص ومنح أوروبا الرسمية', url: 'https://erasmus-plus.ec.europa.eu/opportunities', steps: EXTERNAL_STEPS.study, warn: EXTERNAL_WARN});
+        cards.push({external: true, countryName: 'ألمانيا', topic: topic, title: 'DAAD — منح ودراسة ألمانيا رسميًا', url: 'https://www.daad.de/en/', steps: EXTERNAL_STEPS.study, warn: EXTERNAL_WARN});
+      }
+      // topic 'imm' with no country named: no card — a random country's
+      // immigration portal would mislead; the reply asks for the country.
+    }
+    return cards.slice(0, 3);
+  }
+
   function shortText(text, maxLength) {
     var clean = String(text || '').replace(/\s+/g, ' ').trim();
     if (clean.length <= maxLength) return clean;
@@ -738,8 +875,9 @@
     if (outsideCountry && !detectCountries(normalizedQuery).length &&
         !hasPhrase(normalizedQuery, 'تذكره') && !hasPhrase(normalizedQuery, 'طيران')) {
       return {
-        text: 'بصراحة، ' + outsideCountry + ' مش من الـ50 دولة اللي الموقع بيغطيها دلوقتي، فما عندناش صفحات هجرة أو شغل أو منح ليها ومش هقدر أجاوبك عنها من مصادرنا. الدول اللي بنغطيها: أمريكا، كندا، أستراليا، نيوزيلندا، إنجلترا، ألمانيا، إيطاليا، إسبانيا، هولندا، البرتغال، سلوفينيا، سلوفاكيا، فرنسا، سويسرا، أيرلندا، السويد، النرويج، الدنمارك، فنلندا، بلجيكا، النمسا، اليابان، كوريا الجنوبية، سنغافورة، ماليزيا، تركيا، الإمارات، السعودية، قطر، الكويت، البرازيل، المكسيك، جنوب أفريقيا، بولندا، التشيك، المجر، اليونان، كرواتيا، بلغاريا، ليتوانيا، لاتفيا، إستونيا، أيسلندا، لوكسمبورج، مالطا، قبرص، الأرجنتين، تشيلي، كولومبيا، وتايلاند. اسألني عن أي دولة فيهم وأنا أرشح لك المناسب. ولو عاوز تذاكر طيران لأي بلد في العالم، دي موجودة في صفحة حجز الطيران.',
+        text: 'بصراحة، ' + outsideCountry + ' مش من الـ50 دولة اللي الموقع بيغطيها دلوقتي، فما عندناش صفحات هجرة أو شغل أو منح ليها. دور دايمًا على موقع حكومة ' + outsideCountry + ' الرسمي نفسه قبل ما تقدم أو تدفع أي حاجة، ولو حطيت لك بوابة رسمية خارجية تحت ابدأ منها. الدول اللي بنغطيها: أمريكا، كندا، أستراليا، نيوزيلندا، إنجلترا، ألمانيا، إيطاليا، إسبانيا، هولندا، البرتغال، سلوفينيا، سلوفاكيا، فرنسا، سويسرا، أيرلندا، السويد، النرويج، الدنمارك، فنلندا، بلجيكا، النمسا، اليابان، كوريا الجنوبية، سنغافورة، ماليزيا، تركيا، الإمارات، السعودية، قطر، الكويت، البرازيل، المكسيك، جنوب أفريقيا، بولندا، التشيك، المجر، اليونان، كرواتيا، بلغاريا، ليتوانيا، لاتفيا، إستونيا، أيسلندا، لوكسمبورج، مالطا، قبرص، الأرجنتين، تشيلي، كولومبيا، وتايلاند. اسألني عن أي دولة فيهم وأنا أرشح لك المناسب. ولو عاوز تذاكر طيران لأي بلد في العالم، دي موجودة في صفحة حجز الطيران.',
         results: [], fallback: true,
+        external: outsideExternalFor(outsideCountry, externalTopicFor(detectFromMap(normalizedQuery, CONCEPTS), wantsScholarship ? 'scholarships' : (wantsJob ? 'jobs' : ''))),
         found: { intents: [], countries: [], concepts: [], outsideCountry: outsideCountry }
       };
     }
@@ -772,8 +910,10 @@
         return {
           text: (section === 'jobs'
             ? 'تمام، بناءً على مهنتك دي أنسب فرص الشغل اللي عندنا على الموقع دلوقتي، بالمرتب وآخر معاد وخطوات التقديم:'
-            : 'تمام، دي أنسب المنح اللي عندنا على الموقع لمجالك دلوقتي، بالتمويل وآخر معاد وخطوات التقديم:') + disclaimer,
+            : 'تمام، دي أنسب المنح اللي عندنا على الموقع لمجالك دلوقتي، بالتمويل وآخر معاد وخطوات التقديم:') +
+            ' ولو المنحة أو الفرصة اللي بتدور عليها مش في اللي تحت، حطيت لك تحت بوابة رسمية خارجية تدور فيها بنفسك.' + disclaimer,
           results: rec.results, fallback: false,
+          external: externalSourcesFor(rec.countries, externalTopicFor(null, section)).slice(0, 1),
           found: { intents: [], countries: rec.countries, concepts: [], recommend: section }
         };
       }
@@ -785,6 +925,7 @@
               ? ' في الدولة اللي اخترتها على الموقع. دي أقرب فرص مطابقة في دول تانية:'
               : ' مطابقة تمامًا على الموقع. دي أقرب فرص لمجالك:') + ageNote + disclaimer,
           results: rec.elsewhere, fallback: false,
+          external: externalSourcesFor(rec.countries, externalTopicFor(null, section)),
           found: { intents: [], countries: rec.countries, concepts: [], recommend: section }
         };
       }
@@ -793,8 +934,9 @@
           (section === 'jobs' ? 'فرصة شغل مطابقة لمهنتك' : 'منحة مطابقة لمجالك') +
           ' على الموقع. الفرص بتتحدث كل يوم، فتابع قسم ' +
           (section === 'jobs' ? 'فرص الشغل' : 'المنح') +
-          ' وجرّب دولة تانية. لو تحب أوريك أقرب مجالات (مش مطابقة لمهنتك بالظبط) اكتب: وريني الأقرب.' + disclaimer,
+          ' وجرّب دولة تانية. لو تحب أوريك أقرب مجالات (مش مطابقة لمهنتك بالظبط) اكتب: وريني الأقرب. وعشان ما أسيبكش، دي بوابات رسمية خارجية تدور فيها بنفسك على مهنتك/مجالك:' + disclaimer,
         results: [], fallback: true,
+        external: externalSourcesFor(rec.countries, externalTopicFor(null, section)),
         found: { intents: [], countries: rec.countries, concepts: [], recommend: section }
       };
     }
@@ -804,9 +946,10 @@
 
     if (!results.length) {
       return {
-        text: 'معلش، ما لقيتش صفحة مطابقة لسؤالك بالظبط. جرّب تكتب اسم الدولة ونوع الفيزا، زي: «فيزا سياحة أمريكا» أو «لم شمل في كندا». وتقدر تتابعنا على فيسبوك ويوتيوب وتسأل هناك.',
+        text: 'معلش، ما لقيتش صفحة مطابقة لسؤالك بالظبط على موقعنا. جرّب تكتب اسم الدولة ونوع الفيزا، زي: «فيزا سياحة أمريكا» أو «لم شمل في كندا». وعشان ما أسيبكش من غير إجابة، دي بوابات رسمية خارجية فيها المعلومة من مصدرها:',
         results: [],
         fallback: true,
+        external: externalSourcesFor(found.countries, externalTopicFor(found.concepts, '')),
         found: found
       };
     }
@@ -841,7 +984,9 @@
     recommend: recommend,
     PROFESSIONS: PROFESSIONS,
     COUNTRY_ALIASES: COUNTRY_ALIASES,
-    CONCEPTS: CONCEPTS
+    CONCEPTS: CONCEPTS,
+    EXTERNAL_SOURCES: EXTERNAL_SOURCES,
+    externalSourcesFor: externalSourcesFor
   };
 
   if (typeof module !== 'undefined' && module.exports) {
@@ -1061,6 +1206,49 @@
       scrollMessages();
     }
 
+    function addExternalCards(cards) {
+      if (!cards || !cards.length) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'assistant-results assistant-external-results';
+      cards.forEach(function (cardData) {
+        var card = document.createElement('article');
+        card.className = 'assistant-result-card';
+        card.style.border = '2px dashed #f7c948';
+        card.style.maxWidth = '100%';
+        card.style.boxSizing = 'border-box';
+        card.style.overflowWrap = 'anywhere';
+        var badge = document.createElement('div');
+        badge.className = 'assistant-result-meta';
+        badge.style.cssText = 'display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;background:#10233f;color:#f7c948;border-radius:999px;padding:2px 10px;font-weight:800';
+        badge.textContent = '🌐 مصدر رسمي خارجي — مش من صفحات موقعنا';
+        card.appendChild(badge);
+        var title = document.createElement('h3');
+        title.textContent = cardData.title + (cardData.countryName ? ' — ' + cardData.countryName : '');
+        card.appendChild(title);
+        var facts = document.createElement('div');
+        facts.className = 'assistant-result-facts';
+        (cardData.steps || []).forEach(function (step, i) {
+          var line = document.createElement('div');
+          line.textContent = '📝 خطوة ' + (i + 1) + ': ' + step;
+          facts.appendChild(line);
+        });
+        var warn = document.createElement('div');
+        warn.textContent = '⚠️ ' + cardData.warn;
+        facts.appendChild(warn);
+        card.appendChild(facts);
+        var link = document.createElement('a');
+        link.className = 'assistant-result-link';
+        link.href = cardData.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'افتح المصدر الرسمي الخارجي ↗';
+        card.appendChild(link);
+        wrap.appendChild(card);
+      });
+      messages.appendChild(wrap);
+      scrollMessages();
+    }
+
     function addFallbackLinks() {
       var wrap = document.createElement('div');
       wrap.className = 'assistant-fallback-links';
@@ -1094,7 +1282,7 @@
       addMessage(clean, 'user');
       input.value = '';
 
-      var typing = addMessage('ثانية واحدة، بدوّر لك في صفحات الموقع…', 'bot');
+      var typing = addMessage('ثانية واحدة، بدوّر لك في صفحات الموقع والمصادر الرسمية…', 'bot');
       typing.classList.add('is-typing');
 
       Promise.all([
@@ -1105,6 +1293,7 @@
         var reply = answer(clean, index);
         addMessage(reply.text, 'bot');
         addResultCards(reply.results, reply.found && reply.found.intents && reply.found.intents.indexOf('status') !== -1);
+        addExternalCards(reply.external);
         if (reply.fallback) addFallbackLinks();
       }).catch(function () {
         typing.remove();
@@ -1131,7 +1320,7 @@
         loadIndex();
         if (!openedOnce) {
           openedOnce = true;
-          addMessage('أهلاً بيك في ماظا حول العالم 🌍 اسألني عن أي دولة أو فيزا، أو قولّي مهنتك وخبرتك والدولة اللي عاوزها — زي «أنا نجار وعاوز شغل في كندا» — وأرشح لك أنسب فرص الشغل والمنح اللي عندنا على الموقع. 🎤 تقدر تتكلم بالمايك عربي أو English — بدّل اللغة من زرار عربي/EN جنب المايك.', 'bot');
+          addMessage('أهلاً بيك في ماظا حول العالم 🌍 اسألني عن أي دولة أو فيزا، أو قولّي مهنتك وخبرتك والدولة اللي عاوزها — زي «أنا نجار وعاوز شغل في كندا» — وأرشح لك أنسب فرص الشغل والمنح اللي عندنا على الموقع، ولو الحاجة مش عندنا هوصلك لبوابة رسمية خارجية تدور فيها بنفسك. 🎤 تقدر تتكلم بالمايك عربي أو English — بدّل اللغة من زرار عربي/EN جنب المايك.', 'bot');
         }
         window.setTimeout(function () { input.focus(); }, 60);
       } else {
