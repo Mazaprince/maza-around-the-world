@@ -1,2 +1,6 @@
 /assets/js/assistant.js
   Cache-Control: no-cache
+/assets/js/main.js
+  Cache-Control: no-cache
+/assets/css/style.css
+  Cache-Control: no-cache

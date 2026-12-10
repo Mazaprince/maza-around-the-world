@@ -1,29 +1,92 @@
-// Country chips + dropdowns + footer country links, built from
-// countries-nav.js so 50 countries don't add ~52KB to every page.
+// Continent chips + dropdowns + footer links (Mohamed 2026-12-09):
+// 50 country chips meant scrolling forever to reach the last country,
+// so the bar is now continents -> countries in the continent -> the
+// country's sections (نظرة عامة/هجرة/عمل/دراسة/سياحة/طيران), same
+// approved chip/menu style. Built from countries-nav.js so the header
+// doesn't add ~52KB to every page.
 (function () {
   var countries = window.MAZA_COUNTRIES || [];
+  if (!countries.length) return;
+  var bySlug = {};
+  countries.forEach(function (c) { bySlug[c.slug] = c; });
+  // [continent name, icon, [[group heading or '', [slugs...]], ...]]
+  var CONTINENTS = [
+    ['أمريكا الشمالية', '🌎', [['', ['usa', 'canada', 'mexico']]]],
+    ['أمريكا الجنوبية', '🌎', [['', ['brazil', 'argentina', 'chile', 'colombia']]]],
+    ['أوروبا', '🌍', [
+      ['غرب أوروبا', ['uk', 'ireland', 'france', 'germany', 'netherlands', 'belgium', 'luxembourg', 'switzerland', 'austria']],
+      ['جنوب أوروبا', ['spain', 'portugal', 'italy', 'greece', 'malta', 'cyprus', 'croatia', 'slovenia']],
+      ['شمال أوروبا', ['sweden', 'norway', 'denmark', 'finland', 'iceland', 'estonia', 'latvia', 'lithuania']],
+      ['شرق أوروبا', ['poland', 'czechia', 'slovakia', 'hungary', 'bulgaria']]
+    ]],
+    ['الخليج العربي', '🌍', [['', ['uae', 'saudi-arabia', 'qatar', 'kuwait']]]],
+    ['آسيا', '🌏', [['', ['turkey', 'japan', 'south-korea', 'singapore', 'malaysia', 'thailand']]]],
+    ['أفريقيا', '🌍', [['', ['south-africa']]]],
+    ['أوقيانوسيا', '🌏', [['', ['australia', 'new-zealand']]]]
+  ];
+  function countryBlock(c) {
+    var s = c.slug, n = c.name;
+    return '<div class="cat-country" data-country="' + s + '">' +
+      '<button type="button" class="cat-item cat-country-btn" aria-haspopup="true" aria-expanded="false">' +
+      '<span class="cat-item-icon">' + c.flag + '</span>' + n +
+      '<span class="cat-arrow cat-country-arrow" aria-hidden="true">▾</span></button>' +
+      '<div class="cat-sub">' +
+      '<a class="cat-item cat-overview" href="/' + s + '/"><span class="cat-item-icon">' + c.flag + '</span>نظرة عامة على ' + n + '</a>' +
+      '<a class="cat-item" href="/' + s + '/immigration/"><span class="cat-item-icon">🌍</span>هجرة ' + n + '</a>' +
+      '<a class="cat-item" href="/' + s + '/jobs/"><span class="cat-item-icon">💼</span>عمل في ' + n + '</a>' +
+      '<a class="cat-item" href="/' + s + '/scholarships/"><span class="cat-item-icon">🎓</span>دراسة في ' + n + '</a>' +
+      '<a class="cat-item" href="/' + s + '/tourism/"><span class="cat-item-icon">🧳</span>سياحة في ' + n + '</a>' +
+      '<a class="cat-item cat-flights" href="/flights/"><span class="cat-item-icon">✈️</span>احجز تذكرة طيران</a>' +
+      '</div></div>';
+  }
   var bar = document.querySelector('.cat-bar-inner');
-  if (bar && countries.length && !bar.children.length) {
+  if (bar && !bar.children.length) {
     var active = bar.getAttribute('data-active') || '';
-    bar.innerHTML = countries.map(function (c) {
-      var s = c.slug, n = c.name;
-      var menu = '<div class="cat-menu" role="menu" aria-label="أقسام ' + n + '">' +
-        '<a class="cat-item cat-overview" role="menuitem" href="/' + s + '/"><span class="cat-item-icon">' + c.flag + '</span>نظرة عامة على ' + n + '</a>' +
-        '<a class="cat-item" role="menuitem" href="/' + s + '/immigration/"><span class="cat-item-icon">🌍</span>هجرة ' + n + '</a>' +
-        '<a class="cat-item" role="menuitem" href="/' + s + '/jobs/"><span class="cat-item-icon">💼</span>عمل في ' + n + '</a>' +
-        '<a class="cat-item" role="menuitem" href="/' + s + '/scholarships/"><span class="cat-item-icon">🎓</span>دراسة في ' + n + '</a>' +
-        '<a class="cat-item" role="menuitem" href="/' + s + '/tourism/"><span class="cat-item-icon">🧳</span>سياحة في ' + n + '</a>' +
-        '<a class="cat-item cat-flights" role="menuitem" href="/flights/"><span class="cat-item-icon">✈️</span>احجز تذكرة طيران</a></div>';
-      return '<div class="cat" data-country="' + s + '">' +
-        '<a class="cat-chip' + (active === '/' + s + '/' ? ' active' : '') + '" href="/' + s + '/" aria-haspopup="true" aria-expanded="false">' +
-        '<span class="cat-flag">' + c.flag + '</span> ' + n +
-        '<span class="cat-arrow" aria-hidden="true">▾</span></a>' + menu + '</div>';
+    bar.innerHTML = CONTINENTS.map(function (cont) {
+      var name = cont[0], icon = cont[1], groups = cont[2];
+      var slugs = [];
+      groups.forEach(function (g) { slugs = slugs.concat(g[1]); });
+      var isActive = slugs.some(function (s) { return active.indexOf('/' + s + '/') === 0; });
+      var menu = '<div class="cat-menu' + (slugs.length > 8 ? ' cat-menu-wide' : '') +
+        '" role="menu" aria-label="دول ' + name + '">' +
+        groups.map(function (g) {
+          return (g[0] ? '<div class="cat-group">' + g[0] + '</div>' : '') +
+            g[1].filter(function (s) { return bySlug[s]; })
+              .map(function (s) { return countryBlock(bySlug[s]); }).join('');
+        }).join('') + '</div>';
+      return '<div class="cat" data-continent="' + name + '">' +
+        '<button type="button" class="cat-chip' + (isActive ? ' active' : '') +
+        '" aria-haspopup="true" aria-expanded="false">' +
+        '<span class="cat-flag">' + icon + '</span> ' + name +
+        '<span class="cat-arrow" aria-hidden="true">▾</span></button>' + menu + '</div>';
     }).join('');
+    // Country row inside a continent menu expands its sections inline.
+    bar.querySelectorAll('.cat-country-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var wrap = btn.parentElement;
+        var menu = wrap.parentElement;
+        var wasOpen = wrap.classList.contains('open-country');
+        menu.querySelectorAll('.cat-country.open-country').forEach(function (w) {
+          w.classList.remove('open-country');
+          w.querySelector('.cat-country-btn').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          wrap.classList.add('open-country');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
   }
   var foot = document.querySelector('.footer-countries');
-  if (foot && countries.length && !foot.children.length) {
-    foot.innerHTML = countries.map(function (c) {
-      return '<a href="/' + c.slug + '/">' + c.flag + ' ' + c.name + '</a>';
+  if (foot && !foot.children.length) {
+    foot.innerHTML = CONTINENTS.map(function (cont) {
+      var links = [];
+      cont[2].forEach(function (g) {
+        g[1].forEach(function (s) {
+          if (bySlug[s]) links.push('<a href="/' + s + '/">' + bySlug[s].flag + ' ' + bySlug[s].name + '</a>');
+        });
+      });
+      return '<span class="footer-continent">' + cont[1] + ' ' + cont[0] + '</span>' + links.join('');
     }).join('');
   }
 })();
@@ -235,15 +298,15 @@
   });
 })();
 
-// ماظا حول العالم — country chip dropdown (Mohamed 2026-12-07 hybrid):
-// tap/hover a country → small menu (نظرة عامة / هجرة / عمل / دراسة).
-// First tap opens the menu (no navigation); second tap on the chip, or
-// نظرة عامة, goes to the country gateway page. Outside tap / Esc closes.
+// ماظا حول العالم — continent chip dropdown (Mohamed 2026-12-07 hybrid,
+// continents 2026-12-09): tap/hover a continent → its countries; tap a
+// country → its sections expand inline. Chip tap toggles the menu.
+// Outside tap / Esc closes.
 // Menu is position:fixed (the chips strip scrolls horizontally and would
 // clip an absolute menu), positioned under the chip and clamped to the
 // viewport so it never overlaps the ticker or runs off-screen.
 (function () {
-  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat[data-country]'));
+  var cats = Array.prototype.slice.call(document.querySelectorAll('.cat[data-continent]'));
   if (!cats.length) return;
   var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
   var openCat = null;
@@ -255,7 +318,7 @@
     var chip = chipOf(cat), menu = menuOf(cat);
     if (!chip || !menu) return;
     var r = chip.getBoundingClientRect();
-    var w = Math.min(272, window.innerWidth - 20);
+    var w = Math.min(menu.classList.contains('cat-menu-wide') ? 330 : 272, window.innerWidth - 20);
     // RTL: align menu's right edge with chip's right edge, clamped.
     var left = Math.max(10, Math.min(r.right - w, window.innerWidth - w - 10));
     menu.style.width = w + 'px';
@@ -298,11 +361,9 @@
     var chip = chipOf(cat);
     if (!chip) return;
     chip.addEventListener('click', function (e) {
-      if (!cat.classList.contains('open')) {
-        e.preventDefault();
-        open(cat);
-      }
-      // already open: let the link navigate to the gateway page
+      e.preventDefault();
+      if (cat.classList.contains('open')) close(cat);
+      else open(cat);
     });
     cat.addEventListener('mouseenter', function () {
       if (hoverable.matches) open(cat);

@@ -3229,9 +3229,32 @@ def hero_style(c):
                 f"url('{photo}');background-size:cover;background-position:center")
     return f"background:{c['grad']}"
 
+# Continents (Mohamed 2026-12-09): nav + homepage group the 50 countries
+# by continent so nobody scrolls 50 chips to reach the last country.
+# Keep in sync with CONTINENTS in assets/js/main.js.
+CONTINENTS = [
+    ("أمريكا الشمالية", "🌎", ["usa", "canada", "mexico"]),
+    ("أمريكا الجنوبية", "🌎", ["brazil", "argentina", "chile", "colombia"]),
+    ("أوروبا", "🌍", ["uk", "ireland", "france", "germany", "netherlands",
+     "belgium", "luxembourg", "switzerland", "austria", "spain", "portugal",
+     "italy", "greece", "malta", "cyprus", "croatia", "slovenia", "sweden",
+     "norway", "denmark", "finland", "iceland", "estonia", "latvia",
+     "lithuania", "poland", "czechia", "slovakia", "hungary", "bulgaria"]),
+    ("الخليج العربي", "🌍", ["uae", "saudi-arabia", "qatar", "kuwait"]),
+    ("آسيا", "🌏", ["turkey", "japan", "south-korea", "singapore",
+     "malaysia", "thailand"]),
+    ("أفريقيا", "🌍", ["south-africa"]),
+    ("أوقيانوسيا", "🌏", ["australia", "new-zealand"]),
+]
+
 def build_home():
-    ordered = [next(c for c in COUNTRIES if c["slug"] == s) for s in ORDER]
-    cards = "".join(country_card(c) for c in ordered)
+    by_slug = {c["slug"]: c for c in COUNTRIES}
+    cards = "".join(
+        f'<h3 class="continent-heading">{icon} {name}</h3>'
+        f'<div class="countries-grid">'
+        + "".join(country_card(by_slug[s]) for s in slugs if s in by_slug)
+        + "</div>"
+        for name, icon, slugs in CONTINENTS)
     latest_videos = [("r-kj1Q-RNIQ", "مرتب 7000 دولار في تكساس بيكفي ولا لأ؟"),
                      ("TobYne_JgC8", "مرتب 7000 دولار في فلوريدا بيكفي ولا لأ؟"),
                      ("OmTaDecbjsc", "مرتب 7000 دولار في كاليفورنيا بيكفي ولا لأ؟"),
@@ -3267,8 +3290,8 @@ def build_home():
 </section>
 <section class="section container" id="countries">
   <h2>🗺️ اختار الدولة</h2>
-  <p>دوس على أي دولة، وجواها هتلاقي: هجرة الدولة دي بكل فيزها، فرص العمل المتاحة فيها، المنح الدراسية اللي فيها، وسياحتها منطقة منطقة بأحلى الأماكن والأكل.</p>
-  <div class="countries-grid">{cards}</div>
+  <p>الدول متقسمة بالقارات عشان توصل بسرعة: اختار القارة، وبعدين الدولة، وجواها هتلاقي هجرتها بكل فيزها، فرص العمل المتاحة فيها، المنح الدراسية اللي فيها، وسياحتها منطقة منطقة بأحلى الأماكن والأكل.</p>
+  {cards}
 </section>
 <div class="container">
 {videos_block(latest_videos, "أحدث الفيديوهات")}
