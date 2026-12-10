@@ -454,3 +454,28 @@
   var anchor=document.querySelector('.walkthrough-box')||src.closest('.source-line');
   anchor.parentNode.insertBefore(box,anchor);
 })();
+
+// Tourism photo dedup (Mohamed 2026-12-09): swap tourism card/hero images
+// to the unique photo for each detail page (tourism-dedup.js), so no
+// tourism photo repeats anywhere. No-op once HTML carries them natively.
+(function(){
+  if(location.pathname.indexOf('/tourism/')<0)return;
+  var s=document.createElement('script');s.src='/assets/js/tourism-dedup.js';s.defer=true;
+  s.onload=function(){
+    var map=window.TOURISM_DEDUP||{};
+    var here=map[location.pathname];
+    if(here){
+      var hero=document.querySelector('.detail-hero img');
+      if(hero&&hero.src!==here[0])hero.src=here[0];
+      var credit=document.querySelector('.img-credit a');
+      if(credit&&here[1])credit.href=here[1];
+    }
+    document.querySelectorAll('.photo-card').forEach(function(card){
+      var entry=map[new URL(card.href).pathname];
+      if(!entry)return;
+      var img=card.querySelector('img');
+      if(img&&img.src!==entry[0])img.src=entry[0];
+    });
+  };
+  document.body.appendChild(s);
+})();

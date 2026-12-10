@@ -3987,7 +3987,7 @@ def _activities(det, r):
     out=[]
     for i, txt in enumerate(r["do"]):
         place = det["places"][i % len(det["places"])]
-        out.append({"slug": f"activity-{i+1}", "img_slug": place["slug"],
+        out.append({"slug": f"activity-{i+1}", "img_slug": f"{r['slug']}-activity-{i+1}",
             "name": txt.split(" (")[0][:80], "tagline": txt, "desc": txt + f" دي من أحلى الحاجات اللي تتعمل في {r['name']}، وبتديك صورة حقيقية عن روح المكان وناسه. خد وقتك فيها وما تستعجلش، لأن تفاصيلها الصغيرة هي اللي بتخلي الرحلة تتحكي بعد ما ترجع.",
             "location": f"{r['name']}، وخصوصًا حوالين {place['name']}",
             "price": "التكلفة بتختلف حسب النشاط والموسم، غالبًا من مجانًا لحد تذكرة أو جولة مدفوعة تقريبًا، اتأكد من الأسعار قبل ما تروح",

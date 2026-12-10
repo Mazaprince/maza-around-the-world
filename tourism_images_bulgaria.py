@@ -209,12 +209,10 @@ IMAGES={'alexander-nevsky-sofia': {'img': 'https://commons.wikimedia.org/wiki/Sp
                       'src': 'https://commons.wikimedia.org/wiki/File:Seven_Rila_Lakes.jpg',
                       'lic': 'CC BY-SA — راجع صفحة الملف على Wikimedia Commons للترخيص الدقيق',
                       'artist': 'Wikimedia Commons contributors — راجع صفحة الملف لاسم المصور'},
- 'rila-monastery-mountains': {'img': 'https://commons.wikimedia.org/wiki/Special:FilePath/Rila_Monastery.jpg?width=960',
-                              'src': 'https://commons.wikimedia.org/wiki/File:Rila_Monastery.jpg',
-                              'lic': 'CC BY-SA — راجع صفحة الملف على Wikimedia Commons للترخيص '
-                                     'الدقيق',
-                              'artist': 'Wikimedia Commons contributors — راجع صفحة الملف لاسم '
-                                        'المصور'},
+ 'rila-monastery-mountains': {'img': 'https://commons.wikimedia.org/wiki/Special:FilePath/Bulgaria_Bulgaria-0580_-_Entrance_to_Rila_Monastery_(7409290550).jpg?width=960',
+                              'src': 'https://commons.wikimedia.org/wiki/File:Bulgaria_Bulgaria-0580_-_Entrance_to_Rila_Monastery_(7409290550).jpg',
+                              'lic': 'CC BY-SA 2.0',
+                              'artist': 'Dennis G. Jarvis'},
  'bansko-old-town': {'img': 'https://commons.wikimedia.org/wiki/Special:FilePath/Bansko_old_town.jpg?width=960',
                      'src': 'https://commons.wikimedia.org/wiki/File:Bansko_old_town.jpg',
                      'lic': 'CC BY-SA — راجع صفحة الملف على Wikimedia Commons للترخيص الدقيق',

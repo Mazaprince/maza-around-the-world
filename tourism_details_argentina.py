@@ -342,7 +342,7 @@ DETAILS={('argentina', 'buenos-aires'): {'places': [{'slug': 'obelisco-buenos-ai
                                                              'بيبلل'],
                                                     'best': 'من أبريل ليونيو ومن أغسطس لأكتوبر، '
                                                             'والصيف حر ورطوبة عالية.'},
-                                                   {'slug': 'iguazu-boat-ride',
+                                                   {'slug': 'iguazu-boat-ride', 'img_slug': 'iguazu-boat-ride-argentina',
                                                     'name': 'قارب تحت الشلالات',
                                                     'tagline': 'قارب بيقرب من الشلال ويبللك',
                                                     'desc': 'قارب سريع بيقرب من قواعد الشلالات، '
