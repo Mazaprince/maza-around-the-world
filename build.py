@@ -163,7 +163,7 @@ def page(path, title, desc, body, active=""):
 {currency_strip()}{footer()}
 {assistant_widget()}
 <script src="/assets/js/countries-nav.js?v=20261209-50"></script>
-<script src="/assets/js/main.js?v=20261209-50"></script>
+<script src="/assets/js/main.js?v=20261210-continents"></script>
 <script src="/assets/js/assistant.js?v=20261209-accuracy" defer></script>
 <script src="/assets/js/currency.js?v=20261208-thin" defer></script>
 </body>
@@ -3007,6 +3007,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1914917089649565/"},
     "/canada/visa-study-permit/": {"youtube": "https://www.youtube.com/watch?v=vaxB2iUslkM",
                               "facebook": "https://facebook.com/reel/1181815527715142/"},
+    "/jobs/australia-griffith-bioinformatics-research-fellow-2027/": {"youtube": "https://www.youtube.com/watch?v=HNoUWfiWvUI",
+                              "facebook": "https://facebook.com/reel/934276459676387/"},
 }
 
 def _yt_id(value):
