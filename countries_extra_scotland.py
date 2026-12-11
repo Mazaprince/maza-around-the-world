@@ -2,7 +2,7 @@
 # scotland country package — UK-wide visas (GOV.UK), no separate Scottish visa. Verified Dec 2026.
 COUNTRIES=[{'slug': 'scotland',
   'name': 'اسكتلندا',
-  'flag': '🇬🇧',
+  'flag': '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
   'grad': 'linear-gradient(135deg,#0065bf 0%,#ffffff 60%,#0065bf 130%)',
   'tagline': 'جامعات عريقة وطبيعة أسطورية — بس الفيزا بريطانية موحدة',
   'overview': 'اسكتلندا بلد داخل المملكة المتحدة، عاصمتها إدنبرة وأكبر مدنها غلاسكو، ومشهورة '

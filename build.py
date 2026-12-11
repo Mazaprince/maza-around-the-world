@@ -1410,7 +1410,7 @@ FLAGS = {
  "canada": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Flag_of_Canada.svg/1280px-Flag_of_Canada.svg.png",
  "australia": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_Australia.svg/1280px-Flag_of_Australia.svg.png",
  "new-zealand": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_New_Zealand.svg/1280px-Flag_of_New_Zealand.svg.png",
- "uk": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/1280px-Flag_of_the_United_Kingdom_%283-5%29.svg.png",
+ "uk": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_England.svg?width=1280",
  "germany": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Germany.svg/1280px-Flag_of_Germany.svg.png",
  "italy": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_Italy.svg/1280px-Flag_of_Italy.svg.png",
  "spain": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Spain.svg/1280px-Flag_of_Spain.svg.png",
@@ -1453,7 +1453,7 @@ FB_REELS = {
 }
 
 COUNTRIES.append(dict(
-    slug="uk", name="إنجلترا", flag="🇬🇧",
+    slug="uk", name="إنجلترا", flag="🏴󠁧󠁢󠁥󠁮󠁧󠁿",
     grad="linear-gradient(135deg,#0b1f3a 0%,#123a6d 55%,#8c1d2f 130%)",
     tagline="لندن والجامعات العريقة وفرص الشغل الماهرة",
     overview="بريطانيا عندها نظام هجرة بالنقاط بعد خروجها من الاتحاد الأوروبي. أهم الطرق: فيزا العامل الماهر (Skilled Worker) برعاية صاحب شغل، وفيزا الطالب، وفيزا الزيارة، وفيزا المبتكر المؤسس (Innovator Founder) لأصحاب المشاريع. كل المعلومات الرسمية على موقع GOV.UK.",
@@ -3362,19 +3362,19 @@ def hero_style(c):
 CONTINENTS = [
     ("أمريكا الشمالية", "🌎", ["usa", "canada", "mexico"]),
     ("أمريكا الجنوبية", "🌎", ["brazil", "argentina", "chile", "colombia", "peru", "ecuador", "uruguay", "bolivia", "paraguay"]),
-    ("أوروبا", "🌍", ["uk", "ireland", "france", "germany", "netherlands",
+    ("أوروبا", "🌍", ["uk", "scotland", "wales", "northern-ireland", "ireland", "france", "germany", "netherlands",
      "belgium", "luxembourg", "switzerland", "austria", "spain", "portugal",
      "italy", "greece", "malta", "cyprus", "croatia", "slovenia", "sweden",
      "norway", "denmark", "finland", "iceland", "estonia", "latvia",
      "lithuania", "poland", "czechia", "slovakia", "hungary", "bulgaria",
-     "scotland", "romania", "serbia", "bosnia", "albania",
+     "romania", "serbia", "bosnia", "albania",
      "north-macedonia", "montenegro", "georgia", "armenia", "azerbaijan",
      "ukraine", "russia", "belarus"]),
     ("الخليج العربي", "🌍", ["uae", "saudi-arabia", "qatar", "kuwait", "oman", "bahrain"]),
     ("آسيا", "🌏", ["turkey", "japan", "south-korea", "singapore",
      "malaysia", "thailand", "china", "india", "indonesia",
      "vietnam", "philippines"]),
-    ("أفريقيا", "🌍", ["egypt", "morocco", "south-africa"]),
+    ("أفريقيا", "🌍", ["egypt", "morocco", "south-africa", "kenya"]),
     ("أوقيانوسيا", "🌏", ["australia", "new-zealand"]),
 ]
 
@@ -3414,7 +3414,7 @@ def build_home():
       <a class="btn btn-flights" href="/flights/">✈️ احجز تذكرتك</a>
     </p>
     <div class="hero-stats">
-      <span>🗺️ 77 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span><span>🧳 سياحة بكل المناطق</span>
+      <span>🗺️ 80 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span><span>🧳 سياحة بكل المناطق</span>
     </div>
     <div class="hero-dots" role="group" aria-label="خلفيات الصفحة الرئيسية">{hero_dots}</div>
   </div>
@@ -3699,7 +3699,7 @@ OPPORTUNITIES = [
   steps=["افتح إعلان بنك الوظائف الحكومي الكندي الرسمي قبل 11 ديسمبر 2026","اعمل حساب باحث عن عمل وفعّل حساب Plus عشان تقدر ترفع سيرتك الذاتية وتقدم مباشرة","ابعت سيرة ذاتية واضحة فيها خبرة النجارة والمخططات والترميم والإشراف","لو اتقبلت، صاحب الشغل لازم يجيب موافقة LMIA إيجابية الأول — وهي لسه قيد المراجعة ومش مضمونة","بعد الموافقة، صاحب الشغل يبعتلك نسخة LMIA ورقم الملف وعقد الشغل وخطاب العرض","قدم على تصريح عمل مرتبط بصاحب الشغل من بره كندا بالورق ده وخطابات الخبرة","ممنوع صاحب الشغل أو أي وسيط ياخد منك فلوس توظيف — ده ضد القانون الكندي"],
   source_name="بنك الوظائف الحكومي الكندي (Job Bank)", source_url="https://www.jobbank.gc.ca/jobsearch/jobposting/50441213",
   warn="⚠️ دي مش كفالة فيزا مضمونة: الـLMIA لسه قيد المراجعة، والتقديم لوحده ما يديكش حق السفر أو الشغل في كندا. وبنك الوظائف نفسه بيحذر إنه ما يضمنش صحة الإعلان 100% لأنه منشور من صاحب الشغل مباشرة — ما تدفعش فلوس لأي حد."),
- dict(section="scholarships", slug="gates-cambridge-2027", flag="🇬🇧", country="إنجلترا", country_slug="uk",
+ dict(section="scholarships", slug="gates-cambridge-2027", flag="🏴󠁧󠁢󠁥󠁮󠁧󠁿", country="إنجلترا", country_slug="uk",
   field="كل المجالات — دراسات عليا", title="منحة كاملة 100% في جامعة كامبريدج بإنجلترا",
   summary="منحة Gates Cambridge بتغطي تكلفة الدراسة كاملة في جامعة كامبريدج للدراسات العليا، حوالي 70 منحة كل سنة، ومتاحة لمواطني أي دولة بره إنجلترا بما فيهم الدول العربية. آخر معاد حسب الكورس: 8 ديسمبر 2026 أو 6 يناير 2027.",
   pay="تمويل كامل 100%: رسوم الجامعة كاملة + بدل معيشة 23,152 جنيه إسترليني في السنة + تذاكر طيران + رسوم الفيزا والتأمين الصحي",
@@ -3720,9 +3720,9 @@ for _m in sorted(_opp_glob.glob('opportunities_extra_*.py')):
 def build_opportunities():
     for section, hub_title, icon, intro in [
         ("jobs", "فرص العمل", "💼",
-         "فرص شغل حقيقية بنراجعها من المصدر الرسمي قبل النشر: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. بنلف على الـ77 دولة كلها — وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها."),
+         "فرص شغل حقيقية بنراجعها من المصدر الرسمي قبل النشر: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. بنلف على الـ80 دولة كلها — وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها."),
         ("scholarships", "منح دراسية", "🎓",
-         "منح دراسية كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه بالظبط، آخر معاد، وطريقة التقديم خطوة بخطوة. بنلف على الـ77 دولة كلها وفي كل المجالات: طب وهندسة وزراعة وتقنية وإدارة وغيرها.")]:
+         "منح دراسية كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه بالظبط، آخر معاد، وطريقة التقديم خطوة بخطوة. بنلف على الـ80 دولة كلها وفي كل المجالات: طب وهندسة وزراعة وتقنية وإدارة وغيرها.")]:
         items = [o for o in OPPORTUNITIES if o["section"] == section]
         countries_f = sorted({(o["country_slug"], o["flag"]+" "+o["country"]) for o in items})
         fields_f = sorted({o["field"] for o in items})
@@ -4186,7 +4186,7 @@ def build_assistant_index():
             "u": url,
             "c": country_slug or "",
             "cn": country_name or "",
-            "flag": flag or "🌍",
+            "flag": (flag if flag and not flag.startswith("<") else "🏳️"),
             "cat": _assistant_clean(category),
             "s": _assistant_short(summary, 240),
             "k": _assistant_short(keywords, 1500),

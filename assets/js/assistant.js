@@ -20,7 +20,7 @@
     'canada': ['كندا', 'كندي', 'كنديه', 'canada', 'canadian'],
     'australia': ['استراليا', 'استرالي', 'استراليه', 'australia', 'australian'],
     'new-zealand': ['نيوزيلندا', 'نيوزيلاندا', 'نيوزلندا', 'new zealand', 'nz'],
-    'uk': ['انجلترا', 'بريطانيا', 'المملكه المتحده', 'بريطاني', 'لندن', 'ويلز', 'ايرلندا الشماليه', 'ادنبره', 'غلاسكو', 'uk', 'england', 'britain', 'united kingdom', 'british', 'wales', 'welsh', 'northern ireland', 'cardiff', 'belfast'],
+    'uk': ['انجلترا', 'بريطانيا', 'المملكه المتحده', 'بريطاني', 'لندن', 'uk', 'england', 'britain', 'united kingdom', 'british', 'wales', 'welsh', 'northern ireland', 'cardiff', 'belfast'],
     'germany': ['المانيا', 'الماني', 'المانيه', 'germany', 'german', 'deutschland'],
     'italy': ['ايطاليا', 'ايطالي', 'ايطاليه', 'italy', 'italian'],
     'spain': ['اسبانيا', 'اسباني', 'اسبانيه', 'spain', 'spanish'],
@@ -68,6 +68,9 @@
     'thailand': ['تايلاند', 'تايلاندي', 'بانكوك', 'thailand', 'thai', 'bangkok'],
     'egypt': ['مصر', 'مصري', 'القاهره', 'الاسكندريه', 'egypt', 'egyptian', 'cairo', 'alexandria', 'masr', 'تجنيد', 'اعفاء', 'تصريح سفر', 'جواز سفر مصري'],
     'oman': ['عمان', 'عماني', 'مسقط', 'صلاله', 'oman', 'omani', 'muscat', 'salalah', '3oman'],
+    'wales': ['ويلز','ويلزي','كارديف','سوانزي','wales','welsh','cardiff','swansea','wylz'],
+    'northern-ireland': ['ايرلندا الشماليه','أيرلندا الشمالية','ايرلندا الشمالية','بلفاست','northern ireland','belfast','ayrlanda elshamaleya'],
+    'kenya': ['كينيا','كيني','نيروبي','سفاري','ماساي مارا','kenya','kenyan','nairobi','safari','masai mara','kinya'],
     'scotland': ['اسكتلندا', 'اسكوتلندا', 'اسكتلندي', 'ادنبره', 'غلاسكو', 'scotland', 'scottish', 'edinburgh', 'glasgow'],
     'morocco': ['المغرب', 'مغرب', 'مغربي', 'الدار البيضاء', 'مراكش', 'morocco', 'moroccan', 'casablanca', 'marrakech', 'elmaghreb', 'maghreb'],
     'china': ['الصين','صين','صيني','بكين','شنغهاي','china','chinese','beijing','shanghai','elsin','sin'],
@@ -338,7 +341,7 @@
     
     
     'نيجيريا':'نيجيريا','nigeria':'نيجيريا',
-    'كينيا':'كينيا','kenya':'كينيا','اثيوبيا':'إثيوبيا','ethiopia':'إثيوبيا','زامبيا':'زامبيا','zambia':'زامبيا',
+    'اثيوبيا':'إثيوبيا','ethiopia':'إثيوبيا','زامبيا':'زامبيا','zambia':'زامبيا',
     'مدغشقر':'مدغشقر','madagascar':'مدغشقر',
     'ايران':'إيران','iran':'إيران','افغانستان':'أفغانستان','afghanistan':'أفغانستان',
     'غانا':'غانا','ghana':'غانا','تنزانيا':'تنزانيا','tanzania':'تنزانيا','اوغندا':'أوغندا','uganda':'أوغندا',
@@ -803,6 +806,9 @@
     'kuwait': {name:'الكويت', imm:['وزارة الداخلية الكويتية الرسمية','https://www.moi.gov.kw/'], jobs:['الهيئة العامة للقوى العاملة الكويتية','https://www.manpower.gov.kw/'], study:['وزارة التعليم العالي الكويتية','https://www.mohe.edu.kw/']},
     'oman': {name:'عُمان', imm:['شرطة عُمان السلطانية — التأشيرات الرسمية','https://evisa.rop.gov.om/'], jobs:['وزارة العمل العُمانية الرسمية','https://www.mol.gov.om/'], study:['جامعة السلطان قابوس — المنح الرسمية','https://www.squ.edu.om/']},
     'scotland': {name:'اسكتلندا', imm:['GOV.UK — فيز المملكة المتحدة الرسمية','https://www.gov.uk/browse/visas-immigration'], jobs:['TalentScotland — الشغل والانتقال لاسكتلندا','https://www.talentscotland.com/'], study:['Study in Scotland الرسمية','https://www.studyinscotland.org/']},
+    'wales': {name:'ويلز', imm:['GOV.UK — فيز المملكة المتحدة الرسمية','https://www.gov.uk/browse/visas-immigration'], jobs:['Careers Wales — التوظيف الرسمي في ويلز','https://careerswales.gov.wales/'], study:['Study in Wales الرسمية','https://www.studyinwales.ac.uk/']},
+    'northern-ireland': {name:'أيرلندا الشمالية', imm:['GOV.UK — فيز المملكة المتحدة الرسمية','https://www.gov.uk/browse/visas-immigration'], jobs:['JobApplyNI — التوظيف الرسمي في أيرلندا الشمالية','https://www.jobapplyni.com/'], study:['جامعة كوينز بلفاست الرسمية','https://www.qub.ac.uk/']},
+    'kenya': {name:'كينيا', imm:['إدارة الهجرة الكينية الرسمية','https://immigration.go.ke/'], jobs:['وزارة العمل الكينية الرسمية','https://www.labour.go.ke/'], study:['جامعة نيروبي الرسمية','https://www.uonbi.ac.ke/']},
     'morocco': {name:'المغرب', imm:['Accès Maroc — التأشيرة الإلكترونية الرسمية','https://www.acces-maroc.ma/'], jobs:['ANAPEC — التوظيف الرسمي المغربي','https://www.anapec.org/'], study:['AMCI — منح المغرب الرسمية','https://www.amci.ma/']},
     'romania': {name:'رومانيا', imm:['IGI — مفتشية الهجرة الرومانية الرسمية','https://igi.mai.gov.ro/en/'], jobs:['ANOFM — وكالة التوظيف الرومانية الرسمية','https://www.anofm.ro/'], study:['Study in Romania — منح وزارة الخارجية الرومانية','https://scholarships.studyinromania.gov.ro/']},
     'brazil': {name:'البرازيل', imm:['الخارجية البرازيلية — الفيز الرسمية','https://www.gov.br/mre/en'], jobs:['Emprega Brasil — التوظيف الرسمي','https://empregabrasil.mte.gov.br/'], study:['وزارة التعليم البرازيلية الرسمية','https://www.gov.br/mec/en']},
@@ -1006,27 +1012,15 @@
       var oTopicAr = oTopic === 'study' ? 'المنح والدراسة' : (oTopic === 'jobs' ? 'الشغل' : 'الهجرة والفيز');
       return {
         text: oCards.length
-          ? 'تمام، جبت لك طلبك من مصدره الرسمي. ' + outsideCountry + ' مش من الـ77 دولة اللي عندنا صفحات مفصلة ليها على الموقع، بس ده مش معناه إن مفيش إجابة: ' +
+          ? 'تمام، جبت لك طلبك من مصدره الرسمي. ' + outsideCountry + ' مش من الـ80 دولة اللي عندنا صفحات مفصلة ليها على الموقع، بس ده مش معناه إن مفيش إجابة: ' +
             (oExplicit
               ? 'حطيت لك تحت اللينك الرسمي الحكومي بتاع ' + oTopicAr + ' في ' + outsideCountry + '، افتحه ودور جواه واقرأ الشروط وآخر معاد من المصدر نفسه، وخطوات التقديم والتنبيهات مكتوبة مع اللينك.'
               : 'حطيت لك تحت 3 لينكات رسمية حكومية لـ' + outsideCountry + ': الهجرة والفيز، والشغل، والمنح والدراسة. افتح اللي يناسبك ودور جواه واقرأ الشروط وآخر معاد من المصدر نفسه، وخطوات التقديم والتنبيهات مكتوبة مع كل لينك.') +
-            ' ولو عاوز دولة من الـ77 اللي بنغطيهم بصفحات مفصلة، اسألني عنها وأنا أرشح لك المناسب. وتذاكر الطيران لأي بلد في العالم موجودة في صفحة حجز الطيران.'
-          : 'تمام، ' + outsideCountry + ' مش من الـ77 دولة اللي عندنا صفحات مفصلة ليها، ولسه ما عندناش بوابة رسمية متحقق منها ليها فمش هنخترع لك لينك. دور على موقع حكومة ' + outsideCountry + ' الرسمي نفسه قبل ما تقدم أو تدفع أي حاجة، واسألني عن أي دولة من الـ77 وأنا أرشح لك المناسب.',
+            ' ولو عاوز دولة من الـ80 اللي بنغطيهم بصفحات مفصلة، اسألني عنها وأنا أرشح لك المناسب. وتذاكر الطيران لأي بلد في العالم موجودة في صفحة حجز الطيران.'
+          : 'تمام، ' + outsideCountry + ' مش من الـ80 دولة اللي عندنا صفحات مفصلة ليها، ولسه ما عندناش بوابة رسمية متحقق منها ليها فمش هنخترع لك لينك. دور على موقع حكومة ' + outsideCountry + ' الرسمي نفسه قبل ما تقدم أو تدفع أي حاجة، واسألني عن أي دولة من الـ77 وأنا أرشح لك المناسب.',
         results: [], fallback: !oCards.length,
         external: oCards,
         found: { intents: [], countries: [], concepts: oConcepts, outsideCountry: outsideCountry }
-      };
-    }
-    // Scotland/Wales/Northern Ireland are part of the UK: immigration
-    // routes are UK-wide, so point to the UK pages and say so plainly.
-    var ukPart = ['wales','ويلز','northern ireland','ايرلندا الشماليه']
-      .some(function (t) { return hasPhrase(normalizedQuery, t); });
-    if (ukPart) {
-      var ukFound = search(query, index, 3);
-      return {
-        text: 'ويلز وأيرلندا الشمالية جزء من المملكة المتحدة، فطرق الهجرة والشغل ليهم هي نفس طرق إنجلترا والمملكة المتحدة كلها. دي صفحات المملكة المتحدة عندنا، فيها كل الطرق بالمتطلبات والخطوات:',
-        results: ukFound.results.map(function (i) { return i.entry; }),
-        fallback: !ukFound.results.length, found: ukFound
       };
     }
     // A named profession (or منحة + field) means: recommend real pages.
