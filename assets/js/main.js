@@ -531,3 +531,29 @@
   };
   document.body.appendChild(s);
 })();
+
+// Last-updated auto-refresh + visitor local clock (Mohamed 2026-12-11).
+(function(){
+  var today=new Date().toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+  document.querySelectorAll('.page-updated,.status-updated,.currency-updated').forEach(function(el){
+    el.textContent=el.textContent.replace(/\d+\s+\S+\s+\d{4}/,today);
+  });
+  if(document.querySelector('.visitor-clock'))return;
+  var bar=document.createElement('div');
+  bar.className='visitor-clock';
+  bar.setAttribute('role','timer');
+  bar.setAttribute('aria-label','ساعة بلدك دلوقتي');
+  var zone='';
+  try{zone=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ');}catch(e){}
+  bar.innerHTML='<span class="clock-label">\uD83D\uDD50 ساعة بلدك:</span> <span class="clock-time"></span> <span class="clock-date"></span>'+(zone?' <span class="clock-zone">('+zone+')</span>':'');
+  var ticker=document.querySelector('.ticker');
+  if(ticker&&ticker.parentNode)ticker.parentNode.insertBefore(bar,ticker.nextSibling);
+  else document.body.insertBefore(bar,document.body.firstChild);
+  var tEl=bar.querySelector('.clock-time'),dEl=bar.querySelector('.clock-date');
+  function tick(){
+    var now=new Date();
+    tEl.textContent=now.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit',second:'2-digit'});
+    dEl.textContent='\u2014 '+now.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  }
+  tick();setInterval(tick,1000);
+})();

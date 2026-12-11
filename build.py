@@ -3282,27 +3282,27 @@ CURRENCIES = [
 
 def currency_strip():
     chips = "".join(
-        f'<div class="currency-chip"><span class="cur-name">{flag} {name}</span>'
-        f'<span class="cur-val">1$ = <span data-cur="{code}">{val}</span></span>'
+        f'<div class="currency-chip"><span class="cur-name">{flag}</span>'
+        f'<span class="cur-val">1 دولار = <span data-cur="{code}">{val}</span> {name}</span>'
         f'<span class="cur-code">{code}</span></div>'
         for code, flag, name, val in CURRENCIES)
     metals = (
-        '<div class="currency-chip metal-chip"><span class="cur-name">🥇 ذهب — أونصة</span>'
-        '<span class="cur-val">$<span data-metal="XAU">3,759</span></span>'
+        '<div class="currency-chip metal-chip"><span class="cur-name">🥇</span>'
+        '<span class="cur-val">1 أونصة ذهب = $<span data-metal="XAU">3,759</span></span>'
         '<span class="cur-code">GOLD / OZ</span></div>'
-        '<div class="currency-chip metal-chip"><span class="cur-name">🥇 ذهب — جرام عيار 24</span>'
-        '<span class="cur-val">$<span data-metal="XAU_G">120.86</span></span>'
+        '<div class="currency-chip metal-chip"><span class="cur-name">🥇</span>'
+        '<span class="cur-val">1 جرام ذهب عيار 24 = $<span data-metal="XAU_G">120.86</span></span>'
         '<span class="cur-code">GOLD / GRAM</span></div>'
-        '<div class="currency-chip metal-chip"><span class="cur-name">🥈 فضة — أونصة</span>'
-        '<span class="cur-val">$<span data-metal="XAG">44.96</span></span>'
+        '<div class="currency-chip metal-chip"><span class="cur-name">🥈</span>'
+        '<span class="cur-val">1 أونصة فضة = $<span data-metal="XAG">44.96</span></span>'
         '<span class="cur-code">SILVER / OZ</span></div>'
-        '<div class="currency-chip metal-chip"><span class="cur-name">🥈 فضة — جرام</span>'
-        '<span class="cur-val">$<span data-metal="XAG_G">1.45</span></span>'
+        '<div class="currency-chip metal-chip"><span class="cur-name">🥈</span>'
+        '<span class="cur-val">1 جرام فضة = $<span data-metal="XAG_G">1.45</span></span>'
         '<span class="cur-code">SILVER / GRAM</span></div>')
     return f'''<section class="currency-strip" aria-label="أسعار العملات والذهب والفضة مقابل الدولار">
   <div class="container">
     <h2>💱 أسعار العملات والذهب والفضة مقابل الدولار الأمريكي</h2>
-    <p class="currency-note"><span class="currency-updated">آخر تحديث: 8 ديسمبر 2026</span> — الأسعار استرشادية وبتتغير على مدار اليوم، وسعر البنك أو الصرافة أو محل الذهب ممكن يختلف شوية (المصنعية والضرايب مش محسوبة).</p>
+    <p class="currency-note"><span class="currency-updated">آخر تحديث: {SITE_UPDATED}</span> — الأسعار استرشادية وبتتغير على مدار اليوم، وسعر البنك أو الصرافة أو محل الذهب ممكن يختلف شوية (المصنعية والضرايب مش محسوبة).</p>
     <div class="currency-row">{metals}{chips}{metals}{chips}</div>
   </div>
 </section>
@@ -3541,7 +3541,10 @@ def build_country(c):
 # UPDATES entries automatically — no separate ticker step needed.
 # Individual visa pages can be added anytime as siblings of the 4 category
 # pages, e.g. /usa/visa-b1-b2/, /usa/visa-h1b/ — no restructuring needed.
-SITE_UPDATED = "5 ديسمبر 2026"
+import datetime as _dt
+_AR_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]
+_today = _dt.date.today()
+SITE_UPDATED = f"{_today.day} {_AR_MONTHS[_today.month-1]} {_today.year}"  # auto-refreshes at every build (Mohamed 2026-12-11)
 
 UPDATES = [  # (date, country_slug, title, text, link)
  ("5 ديسمبر 2026", "australia", "إصلاح في فيزا الجسر في أستراليا",
@@ -3584,7 +3587,7 @@ def updates_block(country=None, limit=6, heading="🆕 آخر التحديثات
 # against official sources (State Dept Visa Bulletin Dec 2026, USCIS,
 # dvprogram.state.gov reporting); unverifiable items say "تابع المصدر
 # الرسمي" instead of guessing.
-STATUS_UPDATED = "5 ديسمبر 2026"
+STATUS_UPDATED = SITE_UPDATED  # auto-refreshes at every build
 STATUS = {
  # --- USA individual visa pages ---
  "/usa/visa-b1-b2/": ["التقديم مفتوح طول السنة، والرسم الحالي 185 دولار للفرد.",

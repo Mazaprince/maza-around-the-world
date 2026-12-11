@@ -8,3 +8,5 @@
   Cache-Control: no-cache
 /assets/js/assistant-data.js
   Cache-Control: no-cache
+/assets/js/currency.js
+  Cache-Control: no-cache
