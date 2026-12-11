@@ -2960,7 +2960,7 @@ def build_individual_pages(c):
     <p class="note">الرسوم والقوانين بتتغير — راجع الموقع الرسمي لآخر تحديث قبل ما تقدّم.</p>
   </section>
   {videos_block(p["videos"])}
-  {apply_box(p, "visa")}
+  {apply_box(p, "visa", slug, p["slug"], f'/{slug}/{p["slug"]}/')}
   {walkthrough_block(f'/{slug}/{p["slug"]}/')}
   <section class="section"><h2>فيز تانية في نفس المجموعة ({group})</h2><div class="visa-grid">{others}</div>
   <p><a href="/{slug}/#all-{slug}-visas">{c["flag"]} شوف كل أنواع فيز {c["name"]}</a></p></section>
@@ -3051,12 +3051,67 @@ def walkthrough_block(path):
 # may override via apply_url / apply_where / fill_steps keys; otherwise
 # source_url is the official link and the fill guide is the concrete
 # field-by-field default below.
-def apply_box(item, kind="visa"):
+
+# Deep apply links (Mohamed 2026-12-10): every apply button must open the
+# specific item/form/service, not a general portal. Overrides live in
+# apply_links_*.py modules: LINKS[(country_slug, page_slug)] =
+# {url, where, fill, note}; PATTERNS = official-portal pre-filtered
+# search templates {domain, template, keyword_map}. apply_box() consults
+# them; build also emits assets/js/apply-deep-links.js so main.js can
+# upgrade already-published pages without pushing every HTML file.
+import glob as _al_glob, importlib as _al_il
+DEEP_LINKS = {}
+DEEP_PATTERNS = []
+for _m in sorted(_al_glob.glob('apply_links_*.py')):
+    _mod = _al_il.import_module(_m[:-3])
+    DEEP_LINKS.update(getattr(_mod, 'LINKS', {}) or {})
+    DEEP_PATTERNS.extend(getattr(_mod, 'PATTERNS', []) or [])
+APPLY_DEEP_JS = {}  # path -> {url, where, fill, note}
+
+def _deep_override(item, kind, country_slug, page_slug):
+    if country_slug and page_slug:
+        ov = DEEP_LINKS.get((country_slug, page_slug))
+        if ov:
+            return ov
+    # pattern fallback: pre-filtered official search for this occupation
+    src = (item.get("apply_url") or item.get("source_url") or "")
+    title = (item.get("title") or item.get("name") or "")
+    field = item.get("field") or ""
+    for pat in DEEP_PATTERNS:
+        if pat.get("domain") and pat["domain"] in src:
+            kw = None
+            for ar, en in (pat.get("keyword_map") or {}).items():
+                if ar in title or ar in field:
+                    kw = en; break
+            if not kw:
+                continue
+            from urllib.parse import quote_plus
+            url = pat["template"].replace("{keyword}", quote_plus(kw))\
+                .replace("{country}", country_slug or "")\
+                .replace("{country_code}", pat.get("country_codes", {}).get(country_slug, ""))
+            return {"url": url,
+                    "where": pat.get("where", "التقديم أونلاين من نتائج البحث الرسمية دي — اختار الإعلان المناسب وافتحه وقدم من جواه."),
+                    "fill": pat.get("fill"),
+                    "note": pat.get("note", "اللينك بيفتح بحث البوابة الرسمية مفلتر على مهنتك ودولتك — اختار إعلان بعينه وقدم من صفحته.")}
+    return None
+
+def apply_box(item, kind="visa", country_slug=None, page_slug=None, path=None):
     url = (item.get("apply_url") or item.get("source_url") or "").strip()
-    if not url:
-        return ""
     name = item.get("source_name") or "المصدر الرسمي"
     where = (item.get("apply_where") or "").strip()
+    _ov = _deep_override(item, kind, country_slug, page_slug)
+    _note = ""
+    if _ov and _ov.get("url"):
+        url = _ov["url"].strip()
+        if _ov.get("where"):
+            where = _ov["where"].strip()
+        _note = (_ov.get("note") or "").strip()
+        if path:
+            APPLY_DEEP_JS[path] = {"url": url, "where": where,
+                                   "fill": _ov.get("fill") or item.get("fill_steps") or [],
+                                   "note": _note}
+    if not url:
+        return ""
     if kind == "jobs":
         head = "🚀 قدم دلوقتي من اللينك الرسمي — واملأ بياناتك كده"
         btn = "💼 دوس هنا وقدم على الشغلانة من المصدر الرسمي"
@@ -3097,11 +3152,11 @@ def apply_box(item, kind="visa"):
             "ادفع الرسوم الرسمية بس من نفس الموقع واحتفظ بالإيصال ورقم الملف، واحجز معاد البصمات أو المقابلة لو اتطلب",
             "تابع حالة طلبك من حسابك على الموقع الرسمي، وماتحجزش سفر نهائي قبل صدور الفيزا أو التصريح، وماتدفعش لوسيط يعدك بنتيجة مضمونة",
         ]
-    fill = item.get("fill_steps") or default_fill
+    fill = (_ov.get("fill") if _ov else None) or item.get("fill_steps") or default_fill
     where_html = f'<p><strong>📍 تروح فين / تقدم منين:</strong> {where or default_where}</p>'
     return (f'<section class="section apply-box"><h2>{head}</h2>'
             f'<p><a class="apply-btn" href="{url}" target="_blank" rel="noopener">{btn} ←</a></p>'
-            f'<p class="note">اللينك ده هو {name} — قدم منه هو بس، وماتدفعش فلوس لأي وسيط.</p>'
+            f'<p class="note">اللينك ده بيفتح {name} على الحاجة نفسها على طول — قدم منه هو بس، وماتدفعش فلوس لأي وسيط.{(" " + _note) if _note else ""}</p>'
             f'{where_html}'
             f'<h3>✍️ تملأ بياناتك إزاي واحدة واحدة</h3>{ol(fill)}</section>')
 
@@ -3457,7 +3512,7 @@ def build_country(c):
     <p class="note">الرسوم والقوانين بتتغير — راجع الموقع الرسمي لآخر تحديث قبل ما تقدّم.</p>
   </section>
   {videos_block(v["videos"])}
-  {apply_box(v, "visa")}
+  {apply_box(v, "visa", c["slug"], slug, f'/{c["slug"]}/{slug}/')}
   {walkthrough_block(f'/{c["slug"]}/{slug}/')}
   <section class="section"><h2>طرق تانية في {c["name"]}</h2><div class="visa-grid">{others}</div></section>
   <p class="source-line">المصدر: <a href="{v["source_url"]}" target="_blank" rel="noopener">{v["source_name"]}</a></p>
@@ -3697,7 +3752,7 @@ def build_opportunities():
   <h2>📋 المتطلبات</h2>{ul(o["requirements"])}
   <h2>🧭 طريقة التقديم خطوة بخطوة</h2>{ol(o["steps"])}
   <p class="note">{o["warn"]}</p>
-  {apply_box(o, section)}
+  {apply_box(o, section, o["country_slug"], o["slug"], f'/{section}/{o["slug"]}/')}
   {walkthrough_block(f'/{section}/{o["slug"]}/')}
   <p class="source-line">المصدر الرسمي: <a href="{o["source_url"]}" target="_blank" rel="noopener">{o["source_name"]}</a> — قدم من اللينك الرسمي ده بس.</p>
   </section>
@@ -4331,4 +4386,8 @@ if __name__ == "__main__":
     build_tourism()
     build_flights()
     build_sitemap_robots()
-    print(f"Built {len(ALL_PATHS)} pages + {assistant_entries} assistant index entries")
+    with open(os.path.join(ROOT, "assets", "js", "apply-deep-links.js"), "w", encoding="utf-8") as _f:
+        _f.write("// Generated by build.py — deep apply links per page path.\nwindow.MAZA_DEEP_LINKS=")
+        json.dump(APPLY_DEEP_JS, _f, ensure_ascii=False, separators=(",", ":"))
+        _f.write(";\n")
+    print(f"Built {len(ALL_PATHS)} pages + {assistant_entries} assistant index entries + {len(APPLY_DEEP_JS)} deep apply links")
