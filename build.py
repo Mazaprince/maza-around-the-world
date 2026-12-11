@@ -3009,6 +3009,9 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1181815527715142/"},
     "/jobs/australia-griffith-bioinformatics-research-fellow-2027/": {"youtube": "https://www.youtube.com/watch?v=HNoUWfiWvUI",
                               "facebook": "https://facebook.com/reel/934276459676387/"},
+    "/scholarships/australia-sydney-rtp-research/": {"youtube": "https://www.youtube.com/watch?v=MtBP5pHM0ys",
+                              "facebook": "https://facebook.com/reel/2401272800617981/"},
+    "/australia/visa-500/": {"youtube": "https://www.youtube.com/watch?v=7Lx2zW-76SI"},
 }
 
 def _yt_id(value):
@@ -3065,7 +3068,8 @@ DEEP_PATTERNS = []
 for _m in sorted(_al_glob.glob('apply_links_*.py')):
     _mod = _al_il.import_module(_m[:-3])
     DEEP_LINKS.update(getattr(_mod, 'LINKS', {}) or {})
-    DEEP_PATTERNS.extend(getattr(_mod, 'PATTERNS', []) or [])
+    _pats = getattr(_mod, 'PATTERNS', []) or []
+    DEEP_PATTERNS.extend(_pats.values() if isinstance(_pats, dict) else _pats)
 APPLY_DEEP_JS = {}  # path -> {url, where, fill, note}
 
 def _deep_override(item, kind, country_slug, page_slug):
@@ -3080,15 +3084,16 @@ def _deep_override(item, kind, country_slug, page_slug):
     for pat in DEEP_PATTERNS:
         if pat.get("domain") and pat["domain"] in src:
             kw = None
-            for ar, en in (pat.get("keyword_map") or {}).items():
+            for ar, en in sorted((pat.get("keyword_map") or {}).items(), key=lambda kv: -len(kv[0])):
                 if ar in title or ar in field:
                     kw = en; break
             if not kw:
                 continue
             from urllib.parse import quote_plus
+            _cc = (pat.get("country_map") or pat.get("country_codes") or {}).get(country_slug, country_slug or "")
             url = pat["template"].replace("{keyword}", quote_plus(kw))\
-                .replace("{country}", country_slug or "")\
-                .replace("{country_code}", pat.get("country_codes", {}).get(country_slug, ""))
+                .replace("{country}", str(_cc))\
+                .replace("{country_code}", str(_cc))
             return {"url": url,
                     "where": pat.get("where", "التقديم أونلاين من نتائج البحث الرسمية دي — اختار الإعلان المناسب وافتحه وقدم من جواه."),
                     "fill": pat.get("fill"),
