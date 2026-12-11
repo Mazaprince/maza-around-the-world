@@ -539,21 +539,27 @@
     el.textContent=el.textContent.replace(/\d+\s+\S+\s+\d{4}/,today);
   });
   if(document.querySelector('.visitor-clock'))return;
+  // Locale-aware (Mohamed 2026-12-11): Arabic visitor sees Arabic,
+  // foreign visitor sees their own language (English fallback).
+  // Clock icon only — no 'ساعة بلدك' text — then weekday, date, time.
+  var lang=(navigator.language||'en').toLowerCase();
+  var isAr=lang.indexOf('ar')===0;
+  var locale=isAr?'ar-EG-u-nu-latn':(navigator.language||'en-US');
   var bar=document.createElement('div');
   bar.className='visitor-clock';
   bar.setAttribute('role','timer');
-  bar.setAttribute('aria-label','ساعة بلدك دلوقتي');
-  var zone='';
-  try{zone=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').split('/').pop().replace(/_/g,' ');}catch(e){}
-  bar.innerHTML='<span class="clock-label">\uD83D\uDD50 ساعة بلدك:</span> <span class="clock-time"></span> <span class="clock-date"></span>'+(zone?' <span class="clock-zone">('+zone+')</span>':'');
+  bar.setAttribute('aria-label',isAr?'الوقت والتاريخ دلوقتي':'Current local time and date');
+  bar.setAttribute('dir',isAr?'rtl':'ltr');
+  bar.innerHTML='<svg class="clock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+    +'<span class="clock-date"></span><span class="clock-sep" aria-hidden="true">\u2022</span><span class="clock-time"></span>';
   var ticker=document.querySelector('.ticker');
   if(ticker&&ticker.parentNode)ticker.parentNode.insertBefore(bar,ticker.nextSibling);
   else document.body.insertBefore(bar,document.body.firstChild);
   var tEl=bar.querySelector('.clock-time'),dEl=bar.querySelector('.clock-date');
   function tick(){
     var now=new Date();
-    tEl.textContent=now.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit',second:'2-digit'});
-    dEl.textContent='\u2014 '+now.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    dEl.textContent=now.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    tEl.textContent=now.toLocaleTimeString(locale,{hour:'numeric',minute:'2-digit',second:'2-digit'});
   }
   tick();setInterval(tick,1000);
 })();
