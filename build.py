@@ -3012,6 +3012,8 @@ WALKTHROUGH = {
     "/scholarships/australia-sydney-rtp-research/": {"youtube": "https://www.youtube.com/watch?v=MtBP5pHM0ys",
                               "facebook": "https://facebook.com/reel/2401272800617981/"},
     "/australia/visa-500/": {"youtube": "https://www.youtube.com/watch?v=7Lx2zW-76SI"},
+    "/jobs/germany-jena-linguistics-doctoral-2027/": {"youtube": "https://www.youtube.com/watch?v=KiP7_XfUCRs",
+                              "facebook": "https://facebook.com/reel/1726314452174858/"},
 }
 
 def _yt_id(value):
@@ -3359,16 +3361,19 @@ def hero_style(c):
 # Keep in sync with CONTINENTS in assets/js/main.js.
 CONTINENTS = [
     ("أمريكا الشمالية", "🌎", ["usa", "canada", "mexico"]),
-    ("أمريكا الجنوبية", "🌎", ["brazil", "argentina", "chile", "colombia"]),
+    ("أمريكا الجنوبية", "🌎", ["brazil", "argentina", "chile", "colombia", "peru", "ecuador", "uruguay", "bolivia", "paraguay"]),
     ("أوروبا", "🌍", ["uk", "ireland", "france", "germany", "netherlands",
      "belgium", "luxembourg", "switzerland", "austria", "spain", "portugal",
      "italy", "greece", "malta", "cyprus", "croatia", "slovenia", "sweden",
      "norway", "denmark", "finland", "iceland", "estonia", "latvia",
      "lithuania", "poland", "czechia", "slovakia", "hungary", "bulgaria",
-     "scotland", "romania"]),
-    ("الخليج العربي", "🌍", ["uae", "saudi-arabia", "qatar", "kuwait", "oman"]),
+     "scotland", "romania", "serbia", "bosnia", "albania",
+     "north-macedonia", "montenegro", "georgia", "armenia", "azerbaijan",
+     "ukraine", "russia", "belarus"]),
+    ("الخليج العربي", "🌍", ["uae", "saudi-arabia", "qatar", "kuwait", "oman", "bahrain"]),
     ("آسيا", "🌏", ["turkey", "japan", "south-korea", "singapore",
-     "malaysia", "thailand"]),
+     "malaysia", "thailand", "china", "india", "indonesia",
+     "vietnam", "philippines"]),
     ("أفريقيا", "🌍", ["egypt", "morocco", "south-africa"]),
     ("أوقيانوسيا", "🌏", ["australia", "new-zealand"]),
 ]
@@ -3409,7 +3414,7 @@ def build_home():
       <a class="btn btn-flights" href="/flights/">✈️ احجز تذكرتك</a>
     </p>
     <div class="hero-stats">
-      <span>🗺️ 20 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span><span>🧳 سياحة بكل المناطق</span>
+      <span>🗺️ 77 دولة بجميع فيزها</span><span>🧭 كل الطرق مشروحة بالتفصيل</span><span>🆕 تحديثات يومية من المصادر الرسمية</span><span>💼 فرص شغل حقيقية</span><span>🎓 منح كاملة وجزئية</span><span>🧳 سياحة بكل المناطق</span>
     </div>
     <div class="hero-dots" role="group" aria-label="خلفيات الصفحة الرئيسية">{hero_dots}</div>
   </div>
@@ -3715,9 +3720,9 @@ for _m in sorted(_opp_glob.glob('opportunities_extra_*.py')):
 def build_opportunities():
     for section, hub_title, icon, intro in [
         ("jobs", "فرص العمل", "💼",
-         "فرص شغل حقيقية بنراجعها من المصدر الرسمي قبل النشر: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. بنلف على الـ20 دولة كلها — وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها."),
+         "فرص شغل حقيقية بنراجعها من المصدر الرسمي قبل النشر: المرتب، الشروط، هل الأجانب يقدروا يقدموا قانونياً وطريق تصريح العمل بصراحة، وطريقة التقديم خطوة بخطوة. بنلف على الـ77 دولة كلها — وفي كل المجالات: طب وتمريض وهندسة وزراعة وصناعة وتقنية وحرف وغيرها."),
         ("scholarships", "منح دراسية", "🎓",
-         "منح دراسية كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه بالظبط، آخر معاد، وطريقة التقديم خطوة بخطوة. بنلف على الـ20 دولة كلها وفي كل المجالات: طب وهندسة وزراعة وتقنية وإدارة وغيرها.")]:
+         "منح دراسية كاملة أو 80% أو 50% على الأقل، من جامعات وحكومات رسمية: مين يقدر يقدم، التمويل بيغطي إيه بالظبط، آخر معاد، وطريقة التقديم خطوة بخطوة. بنلف على الـ77 دولة كلها وفي كل المجالات: طب وهندسة وزراعة وتقنية وإدارة وغيرها.")]:
         items = [o for o in OPPORTUNITIES if o["section"] == section]
         countries_f = sorted({(o["country_slug"], o["flag"]+" "+o["country"]) for o in items})
         fields_f = sorted({o["field"] for o in items})
