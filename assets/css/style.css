@@ -645,3 +645,6 @@ html,body{overflow-x:clip}
 .apply-box h2{margin-top:0}
 .apply-btn{display:inline-block;background:#0e7a6d;color:#fff!important;font-weight:800;font-size:1.08rem;padding:14px 22px;border-radius:12px;text-decoration:none}
 .apply-btn:hover{background:#0a5f55}
+
+.flag-img{height:1em;width:auto;vertical-align:-.12em;border-radius:2px}
+.country-hero-flag .flag-img{height:.9em}

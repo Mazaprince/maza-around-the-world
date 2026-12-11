@@ -4,3 +4,7 @@
   Cache-Control: no-cache
 /assets/css/style.css
   Cache-Control: no-cache
+/assets/js/countries-nav.js
+  Cache-Control: no-cache
+/assets/js/assistant-data.js
+  Cache-Control: no-cache
