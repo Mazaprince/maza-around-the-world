@@ -541,7 +541,7 @@
   if(document.querySelector('.visitor-clock'))return;
   // Locale-aware (Mohamed 2026-12-11): Arabic visitor sees Arabic,
   // foreign visitor sees their own language (English fallback).
-  // Clock icon only — no 'ساعة بلدك' text — then weekday, date, time.
+  // Original first style (Mohamed 2026-12-11): clock emoji + label, then weekday, date, time.
   var lang=(navigator.language||'en').toLowerCase();
   var isAr=lang.indexOf('ar')===0;
   var locale=isAr?'ar-EG-u-nu-latn':(navigator.language||'en-US');
@@ -550,8 +550,8 @@
   bar.setAttribute('role','timer');
   bar.setAttribute('aria-label',isAr?'الوقت والتاريخ دلوقتي':'Current local time and date');
   bar.setAttribute('dir',isAr?'rtl':'ltr');
-  bar.innerHTML='<svg class="clock-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
-    +'<span class="clock-date"></span><span class="clock-sep" aria-hidden="true">\u2022</span><span class="clock-time"></span>';
+  bar.innerHTML='<span class="clock-label" aria-hidden="true">\uD83D\uDD50 '+(isAr?'ساعة بلدك:':'Your local time:')+'</span>'
+    +'<span class="clock-date"></span><span class="clock-sep" aria-hidden="true">|</span><span class="clock-time"></span>';
   var ticker=document.querySelector('.ticker');
   if(ticker&&ticker.parentNode)ticker.parentNode.insertBefore(bar,ticker.nextSibling);
   else document.body.insertBefore(bar,document.body.firstChild);

@@ -655,7 +655,7 @@ body{padding-top:calc(var(--ticker-h) + var(--clock-h))}
 .site-header{top:calc(var(--ticker-h) + var(--clock-h))}
 html{scroll-padding-top:calc(var(--ticker-h) + var(--clock-h) + 140px)}
 .visitor-clock{position:fixed;top:var(--ticker-h);left:0;right:0;height:var(--clock-h);z-index:229;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#0b1f3a,#123a6b 50%,#0b1f3a);color:#fff;font-weight:800;font-size:.95rem;white-space:nowrap;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.25);padding:0 10px;box-sizing:border-box}
-.visitor-clock .clock-icon{color:var(--gold2,#ffd75e);flex:0 0 auto}
+.visitor-clock .clock-label{color:var(--gold2,#ffd75e);flex:0 0 auto}
 .visitor-clock .clock-sep{opacity:.6}
 .visitor-clock .clock-time{direction:ltr;font-variant-numeric:tabular-nums}
 .currency-row{animation-duration:160s}
