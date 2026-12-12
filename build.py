@@ -3014,6 +3014,8 @@ WALKTHROUGH = {
     "/australia/visa-500/": {"youtube": "https://www.youtube.com/watch?v=7Lx2zW-76SI"},
     "/jobs/germany-jena-linguistics-doctoral-2027/": {"youtube": "https://www.youtube.com/watch?v=KiP7_XfUCRs",
                               "facebook": "https://facebook.com/reel/1726314452174858/"},
+    "/scholarships/germany-diw-economics-phd-2027/": {"youtube": "https://www.youtube.com/watch?v=LaXojGQLmvg"},
+    "/germany/visa-blue-card/": {"youtube": "https://www.youtube.com/watch?v=MBifnRk5i0U"},
 }
 
 def _yt_id(value):
