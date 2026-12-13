@@ -3016,6 +3016,8 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1726314452174858/"},
     "/scholarships/germany-diw-economics-phd-2027/": {"youtube": "https://www.youtube.com/watch?v=LaXojGQLmvg"},
     "/germany/visa-blue-card/": {"youtube": "https://www.youtube.com/watch?v=MBifnRk5i0U"},
+    "/jobs/uk-gosh-senior-cardiac-physiologist-2026/": {"youtube": "https://www.youtube.com/watch?v=48AtQaKHK-Y"},
+    "/scholarships/uk-weidenfeld-hoffmann-oxford/": {"youtube": "https://www.youtube.com/watch?v=kbkWMFIizyQ"},
 }
 
 def _yt_id(value):
