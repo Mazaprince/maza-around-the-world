@@ -3018,6 +3018,9 @@ WALKTHROUGH = {
     "/germany/visa-blue-card/": {"youtube": "https://www.youtube.com/watch?v=MBifnRk5i0U"},
     "/jobs/uk-gosh-senior-cardiac-physiologist-2026/": {"youtube": "https://www.youtube.com/watch?v=48AtQaKHK-Y"},
     "/scholarships/uk-weidenfeld-hoffmann-oxford/": {"youtube": "https://www.youtube.com/watch?v=kbkWMFIizyQ"},
+    "/jobs/new-zealand-international-midwife/": {"youtube": "https://www.youtube.com/watch?v=aIaZj7D_wwE",
+                              "facebook": "https://facebook.com/reel/1972832153687475/"},
+    "/scholarships/new-zealand-auckland-doctoral/": {"youtube": "https://www.youtube.com/watch?v=l398zply1-U"},
 }
 
 def _yt_id(value):
