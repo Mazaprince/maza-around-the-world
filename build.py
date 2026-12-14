@@ -3021,6 +3021,8 @@ WALKTHROUGH = {
     "/jobs/new-zealand-international-midwife/": {"youtube": "https://www.youtube.com/watch?v=aIaZj7D_wwE",
                               "facebook": "https://facebook.com/reel/1972832153687475/"},
     "/scholarships/new-zealand-auckland-doctoral/": {"youtube": "https://www.youtube.com/watch?v=l398zply1-U"},
+    "/jobs/spain-jaen-researcher-computer-science-2026/": {"youtube": "https://www.youtube.com/watch?v=aiul1MQrVvU",
+                              "facebook": "https://facebook.com/reel/1866400677999499/"},
 }
 
 def _yt_id(value):
