@@ -3023,6 +3023,8 @@ WALKTHROUGH = {
     "/scholarships/new-zealand-auckland-doctoral/": {"youtube": "https://www.youtube.com/watch?v=l398zply1-U"},
     "/jobs/spain-jaen-researcher-computer-science-2026/": {"youtube": "https://www.youtube.com/watch?v=aiul1MQrVvU",
                               "facebook": "https://facebook.com/reel/1866400677999499/"},
+    "/scholarships/spain-esade-talent-scholarships-mres-2027/": {"youtube": "https://www.youtube.com/watch?v=U59WT4Nk3tk"},
+    "/spain/visa-nomad/": {"youtube": "https://www.youtube.com/watch?v=j895errzY3s"},
 }
 
 def _yt_id(value):
