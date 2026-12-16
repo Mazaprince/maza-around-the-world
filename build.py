@@ -3025,6 +3025,11 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1866400677999499/"},
     "/scholarships/spain-esade-talent-scholarships-mres-2027/": {"youtube": "https://www.youtube.com/watch?v=U59WT4Nk3tk"},
     "/spain/visa-nomad/": {"youtube": "https://www.youtube.com/watch?v=j895errzY3s"},
+    "/scholarships/portugal-hygieia-erasmus-mundus-health-wellbeing/": {"youtube": "https://www.youtube.com/watch?v=ghGIXMzGuW4"},
+    "/jobs/portugal-porto-nereus-research-grant-2026/": {"youtube": "https://www.youtube.com/watch?v=AdfePHxVJi4",
+                              "facebook": "https://facebook.com/reel/1738020934471957/"},
+    "/scholarships/netherlands-radboud-scholarship/": {"youtube": "https://www.youtube.com/watch?v=A2a55-i75MU",
+                              "facebook": "https://facebook.com/reel/2490169028433091/"},
 }
 
 def _yt_id(value):
