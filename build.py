@@ -3031,6 +3031,7 @@ WALKTHROUGH = {
     "/scholarships/netherlands-radboud-scholarship/": {"youtube": "https://www.youtube.com/watch?v=A2a55-i75MU",
                               "facebook": "https://facebook.com/reel/2490169028433091/"},
     "/jobs/usa-uc-san-diego-project-scientist-internet-measurement-2026/": {"youtube": "https://www.youtube.com/watch?v=lTCCUKaFPss"},
+    "/scholarships/usa-yale-need-based-scholarship-2027/": {"youtube": "https://www.youtube.com/watch?v=_vFQutjOTnk"},
 }
 
 def _yt_id(value):
