@@ -3030,6 +3030,7 @@ WALKTHROUGH = {
                               "facebook": "https://facebook.com/reel/1738020934471957/"},
     "/scholarships/netherlands-radboud-scholarship/": {"youtube": "https://www.youtube.com/watch?v=A2a55-i75MU",
                               "facebook": "https://facebook.com/reel/2490169028433091/"},
+    "/jobs/usa-uc-san-diego-project-scientist-internet-measurement-2026/": {"youtube": "https://www.youtube.com/watch?v=lTCCUKaFPss"},
 }
 
 def _yt_id(value):
