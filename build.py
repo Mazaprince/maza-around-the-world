@@ -3047,6 +3047,7 @@ WALKTHROUGH = {
     "/egypt/passport-renewal/": {"youtube": "https://www.youtube.com/watch?v=rnyqi3XaSDg"},
     "/egypt/visa-tourist-evisa/": {"youtube": "https://www.youtube.com/watch?v=IMSuBmSCM74"},
     "/jobs/egypt-egyptair-marketing-specialist-a43-2026/": {"youtube": "https://www.youtube.com/watch?v=MW0fy6E3gOI"},
+    "/scholarships/egypt-kayan-university-full-scholarship-2026/": {"youtube": "https://www.youtube.com/watch?v=KfPebHKZgoA"},
 }
 
 def _yt_id(value):
