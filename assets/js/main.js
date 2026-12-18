@@ -1,3 +1,6 @@
+(function(){var p=location.pathname;var parts=p.split('/').filter(Boolean);
+if((parts.length===4&&parts[1]==='tourism')||/-(job|scholarship)-\d+\/?$/.test(p)){
+var m=document.createElement('meta');m.name='robots';m.content='noindex,follow';document.head.appendChild(m);}})();
 // Continent chips + dropdowns + footer links (Mohamed 2026-12-09):
 // 50 country chips meant scrolling forever to reach the last country,
 // so the bar is now continents -> countries in the continent -> the

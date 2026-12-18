@@ -117,8 +117,20 @@ def footer():
   </div>
 </footer>'''
 
+
+def _is_thin_quota(path):
+    # AdSense low-value fix 2026-12-18: templated quota detail pages
+    # (tourism item pages + numbered generic job/scholarship slugs)
+    # stay reachable for visitors but out of search/AdSense review.
+    parts=[p for p in path.split('/') if p]
+    if len(parts)==4 and parts[1]=='tourism':
+        return True
+    if re.search(r'-(job|scholarship)-\d+$', path.rstrip('/')):
+        return True
+    return False
+
 def page(path, title, desc, body, active=""):
-    extra_head = ""
+    extra_head = '<meta name="robots" content="noindex,follow">\n' if _is_thin_quota(path) else ""
     if path == "/":
         extra_head = "".join(
             f'<link rel="preload" as="image" href="{url}">\n'
@@ -960,7 +972,7 @@ def build_static_pages():
         f"إخلاء مسؤولية {SITE}: المعلومات للإرشاد العام من المصادر الرسمية ومن غير أي ضمانات قبول.", body))
 
 def build_sitemap_robots():
-    urls = "".join(f"  <url><loc>{DOMAIN}{p}</loc></url>\n" for p in ALL_PATHS)
+    urls = "".join(f"  <url><loc>{DOMAIN}{p}</loc></url>\n" for p in ALL_PATHS if not _is_thin_quota(p))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
