@@ -3033,6 +3033,7 @@ WALKTHROUGH = {
     "/jobs/usa-uc-san-diego-project-scientist-internet-measurement-2026/": {"youtube": "https://www.youtube.com/watch?v=lTCCUKaFPss"},
     "/scholarships/usa-yale-need-based-scholarship-2027/": {"youtube": "https://www.youtube.com/watch?v=_vFQutjOTnk"},
     "/egypt/passport-renewal/": {"youtube": "https://www.youtube.com/watch?v=rnyqi3XaSDg"},
+    "/egypt/visa-tourist-evisa/": {"youtube": "https://www.youtube.com/watch?v=IMSuBmSCM74"},
 }
 
 def _yt_id(value):
