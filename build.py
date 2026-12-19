@@ -3049,6 +3049,7 @@ WALKTHROUGH = {
     "/jobs/egypt-egyptair-marketing-specialist-a43-2026/": {"youtube": "https://www.youtube.com/watch?v=MW0fy6E3gOI"},
     "/scholarships/egypt-kayan-university-full-scholarship-2026/": {"youtube": "https://www.youtube.com/watch?v=KfPebHKZgoA"},
     "/canada/asylum/": {"youtube": "https://www.youtube.com/watch?v=ys_1TwmtWps"},
+    "/usa/asylum/": {"youtube": "https://www.youtube.com/watch?v=6SXqPBaT2vo"},
 }
 
 def _yt_id(value):
