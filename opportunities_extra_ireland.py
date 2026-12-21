@@ -112,7 +112,7 @@ OPPORTUNITIES = [{'section': 'jobs',
             'قدّم بالطريقة المذكورة في الإعلان قبل الموعد النهائي، واسأل جهة العمل كتابيًا عن دعم '
             'تصريح العمل لحالتك'],
   'source_name': 'HSE — الإعلان الرسمي',
-  'source_url': 'https://about.hse.ie/jobs/job-search/therapy-assistant-physiotherapy-speech-language-and-occupational-therapy-departments-sligo0735/',
+  'source_url': 'https://about.hse.ie/jobs/job-search/?query=therapy+assistant',
   'warn': 'دي درجة مساعد، وغالبًا مش على قائمة المهارات الحرجة. الراتب بيبدأ قريب جدًا من حد تصريح '
           'العمل العام €36,605، وأهلية المهنة نفسها للتصريح العام مش مضمونة ولازم تتراجع على '
           'القوائم الرسمية. ما تعتمدش على الوظيفة دي كطريق هجرة من غير تأكيد كتابي من HSE.'},

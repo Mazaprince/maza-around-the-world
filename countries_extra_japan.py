@@ -56,7 +56,7 @@ COUNTRIES=[{'slug': 'japan',
                           'time': 'COE غالباً شهر ل3 شهور حسب الحالة، وبعدها الفيزا أيام لأسابيع '
                                   'في السفارة.',
                           'source_name': 'وكالة خدمات الهجرة اليابانية ISA الرسمية',
-                          'source_url': 'https://www.moj.go.jp/isa/applications/status/engineer.html',
+                          'source_url': 'https://www.moj.go.jp/isa/applications/status/gijinkoku.html?lang=en',
                           'videos': []},
             'tourist-visa': {'intro': 'المصريين محتاجين فيزا سياحة مسبقة لليابان من السفارة '
                                       'اليابانية، غالباً إقامة قصيرة لحد 90 يوم للسياحة وزيارة '
