@@ -36,10 +36,7 @@ def yt_embed(vid, title):
 
 def videos_block(videos, heading="شاهد الفيديو"):
     if not videos:
-        return (f'<section class="section"><h2>🎬 {heading}</h2>'
-                f'<div class="soon-box">فيديوهات قريباً — تابعنا على '
-                f'<a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a> '
-                f'عشان يوصلك كل جديد أول بأول.</div></section>')
+        return ""  # no video yet: no placeholder (AdSense under-construction, Mohamed 2026-12-21)
     cards = "".join(yt_embed(v, t) for v, t in videos)
     return f'<section class="section"><h2>🎬 {heading}</h2><div class="videos-grid">{cards}</div></section>'
 
@@ -1404,7 +1401,7 @@ PHOTOS = {
 # Homepage hero slideshow (Mohamed's idea): Santorini + five Wikimedia
 # Commons nature photos, crossfading every ~6 seconds (see main.js).
 HERO_SLIDES = [
- ("سانتوريني، اليونان", "/assets/img/hero-santorini.jpg"),
+ ("سانتوريني، اليونان", "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Oia,_Santorini.jpg?width=1280"),
  ("ماترهورن، سويسرا", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg/1280px-CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg"),
  ("الرسل الاثنا عشر، أستراليا", "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Twelve_apostles%2C_Victoria%2C_Australia_%2859503498%29.jpg/1280px-Twelve_apostles%2C_Victoria%2C_Australia_%2859503498%29.jpg"),
  ("بحيرة تيكابو، نيوزيلندا", "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/LakeTekapoNov242024_05.jpg/1280px-LakeTekapoNov242024_05.jpg"),
@@ -3077,12 +3074,7 @@ def walkthrough_block(path):
                 f'loading="lazy" allow="accelerometer; autoplay; clipboard-write; '
                 f'encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
                 f'{fb_link}</div></div></section>')
-    return (f'<section class="section walkthrough-box">{head}'
-            f'<div class="soon-box"><p>الفيديو العملي للتقديم على الفيزا دي جاي قريباً — '
-            f'هنمشي معاك على الموقع الرسمي شاشة شاشة: تكتب إيه فين، وتدوس فين، وتقدم إزاي. '
-            f'اشترك في القناة وتابع الصفحة عشان يوصلك أول ما ينزل.</p>'
-            f'<p class="socials"><a href="{YT}" target="_blank" rel="noopener">{YT_SVG} اشترك في اليوتيوب</a>'
-            f'<a href="{FB}" target="_blank" rel="noopener">{FB_SVG} تابعنا على فيسبوك</a></p></div></section>')
+    return ""  # no video yet: no placeholder (AdSense under-construction, Mohamed 2026-12-21)
 
 
 # --------------------------------- direct official apply box (all pages) --
@@ -3346,13 +3338,7 @@ def currency_strip():
 
 def videos_block(videos, heading="شاهد الشرح بالفيديو"):
     if not videos:
-        return (f'<section class="section"><h2>🎬 {heading}</h2>'
-                f'<div class="soon-box"><p>فيديوهات قريباً عن الموضوع ده — اشترك في '
-                f'<a href="{YT}" target="_blank" rel="noopener">قناة اليوتيوب</a> وتابع '
-                f'<a href="{FB}" target="_blank" rel="noopener">صفحة الفيسبوك</a> '
-                f'عشان يوصلك الشرح بالفيديو أول ما ينزل.</p>'
-                f'<p class="socials"><a href="{YT}" target="_blank" rel="noopener">{YT_SVG} اشترك في اليوتيوب</a>'
-                f'<a href="{FB}" target="_blank" rel="noopener">{FB_SVG} تابعنا على فيسبوك</a></p></div></section>')
+        return ""  # no video yet: no placeholder (AdSense under-construction, Mohamed 2026-12-21)
     cards = ""
     for v in videos:
         vid, title = v[0], v[1]
