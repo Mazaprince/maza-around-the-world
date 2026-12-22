@@ -4825,7 +4825,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                                        '(نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ اختر '
                                                        'النوع أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط '
                                                        'مفلتر أعمق موثق.',
-                                               'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                               'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                                'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-arts'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة المذكورة '
                                          '٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4833,7 +4833,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                          'المذكور داخل الصفحة تدقيق 2026-12-11: هذه بوابة/خدمة رسمية محددة '
                                          'بذاتها (نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ اختر النوع '
                                          'أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط مفلتر أعمق موثق.',
-                                 'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                 'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                  'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-business'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة '
                                              'المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4842,7 +4842,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                              'محددة بذاتها (نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ '
                                              'اختر النوع أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط مفلتر '
                                              'أعمق موثق.',
-                                     'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                     'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                      'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-economics'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة '
                                               'المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4851,7 +4851,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                               'محددة بذاتها (نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ '
                                               'اختر النوع أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط '
                                               'مفلتر أعمق موثق.',
-                                      'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                      'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                       'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-education'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة '
                                               'المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4860,7 +4860,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                               'محددة بذاتها (نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ '
                                               'اختر النوع أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط '
                                               'مفلتر أعمق موثق.',
-                                      'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                      'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                       'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-engineering'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة '
                                                 'المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4869,7 +4869,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                                 'بوابة/خدمة رسمية محددة بذاتها (نموذج/بحث/خدمة) وليست صفحة '
                                                 'رئيسية عامة، فتبقى؛ اختر النوع أو اكتب كلمة البحث كما في '
                                                 'الخطوات، إذ لا رابط مفلتر أعمق موثق.',
-                                        'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                        'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                         'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-law'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة المذكورة '
                                         '٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4877,7 +4877,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                         'المذكور داخل الصفحة تدقيق 2026-12-11: هذه بوابة/خدمة رسمية محددة '
                                         'بذاتها (نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ اختر النوع '
                                         'أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط مفلتر أعمق موثق.',
-                                'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                 'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-medicine'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة '
                                              'المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4886,7 +4886,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                              'محددة بذاتها (نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ '
                                              'اختر النوع أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط مفلتر '
                                              'أعمق موثق.',
-                                     'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                     'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                      'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-nursing'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة '
                                             'المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4895,7 +4895,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                             'محددة بذاتها (نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ '
                                             'اختر النوع أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط مفلتر '
                                             'أعمق موثق.',
-                                    'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                    'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                     'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-science'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة '
                                             'المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4904,7 +4904,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                             'محددة بذاتها (نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ '
                                             'اختر النوع أو اكتب كلمة البحث كما في الخطوات، إذ لا رابط مفلتر '
                                             'أعمق موثق.',
-                                    'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                    'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                     'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-phd-support-engineering'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                                         'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل '
@@ -4915,7 +4915,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                                         '(نموذج/بحث/خدمة) وليست صفحة رئيسية عامة، فتبقى؛ '
                                                         'اختر النوع أو اكتب كلمة البحث كما في الخطوات، إذ لا '
                                                         'رابط مفلتر أعمق موثق.',
-                                                'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                                'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                                 'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-phd-support-medicine'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                                      'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
@@ -4924,7 +4924,7 @@ LINKS = {('bahrain', 'bahrain-accountant-auditor-bahrain'): {'fill': '١- اكت
                                                      'هذه بوابة/خدمة رسمية محددة بذاتها (نموذج/بحث/خدمة) '
                                                      'وليست صفحة رئيسية عامة، فتبقى؛ اختر النوع أو اكتب كلمة '
                                                      'البحث كما في الخطوات، إذ لا رابط مفلتر أعمق موثق.',
-                                             'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                             'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                              'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-utas-lecturer'): {'fill': '١- اكتب «lecturer» في خانة بحث الوظائف/المهنة ٢- فلتر بالمدينة ٣- '
                                           'افتح الإعلان وقدم وارفع السيرة الذاتية والشهادات',
