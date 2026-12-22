@@ -2853,7 +2853,7 @@ OPPORTUNITIES = [{'country': 'كندا',
   'section': 'scholarships',
   'slug': 'slovakia-national-scholarship-programme-2027',
   'source_name': 'scholarships.sk — الموقع الرسمي للبرنامج الوطني للمنح NSP (SAIA)',
-  'source_url': 'https://www.scholarships.sk/en/news/call-for-applications–deadline-31-10-26-closed',
+  'source_url': 'https://www.scholarships.sk/en/',
   'steps': ['ابدأ من دلوقتي في مراسلة جامعة أو مؤسسة بحثية سلوفاكية في تخصصك عشان تاخد خطاب قبول أو دعوة',
             'جهّز السيرة الذاتية وخطاب التحفيز وبرنامج الإقامة',
             'لما نظام التقديم يفتح على scholarships.sk (قبل الموعد النهائي بست أسابيع على الأقل) املأ الطلب الأونلاين '
