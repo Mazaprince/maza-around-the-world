@@ -57,7 +57,7 @@ COUNTRIES=[{'slug': 'austria',
                           'time': 'القرار غالباً في حدود 8 أسابيع من اكتمال الملف حسب البوابة '
                                   'الرسمية، وفحص AMS جزء منها.',
                           'source_name': 'migration.gv.at — بوابة الهجرة النمساوية الرسمية',
-                          'source_url': 'https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/red-white-red-card/',
+                          'source_url': 'https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/index.html',
                           'videos': []},
             'tourist-visa': {'intro': 'النمسا عضو في الاتحاد الأوروبي ومنطقة شنجن، ففيزا الزيارة '
                                       'هي فيزا شنجن قصيرة نوع C: لحد 90 يوم في أي 180 يوم في دول '
@@ -110,7 +110,7 @@ COUNTRIES=[{'slug': 'austria',
                            'time': 'ابدأ قبل الدراسة بشهور؛ قرارات تصاريح الطلبة ممكن تاخد أسابيع '
                                    'لشهور حسب اكتمال الملف.',
                            'source_name': 'migration.gv.at — بوابة الهجرة النمساوية الرسمية',
-                           'source_url': 'https://www.migration.gv.at/en/types-of-immigration/temporary-immigration/students/',
+                           'source_url': 'https://www.migration.gv.at/en/types-of-immigration/temporary-residence/index.html',
                            'videos': []},
             'investment-visa': {'intro': 'النمسا ماعندهاش فيزا ذهبية ولا إقامة بشراء عقار. الطرق '
                                          'الحقيقية: بطاقة حمراء-بيضاء-حمراء لمؤسس شركة ناشئة '
@@ -137,7 +137,7 @@ COUNTRIES=[{'slug': 'austria',
                                 'time': 'تقييم خطة العمل والابتكار بياخد وقت، غالباً أسابيع لشهور '
                                         'من اكتمال الملف.',
                                 'source_name': 'migration.gv.at — بوابة الهجرة النمساوية الرسمية',
-                                'source_url': 'https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/red-white-red-card/start-up-founders/',
+                                'source_url': 'https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/start-up-founders/index.html',
                                 'videos': []}}}]
 PHOTOS={'austria': 'https://commons.wikimedia.org/wiki/Special:FilePath/Schoenbrunn_Palace_2020.jpg?width=1280'}
 FLAGS={'austria': 'https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Austria.svg?width=1280'}

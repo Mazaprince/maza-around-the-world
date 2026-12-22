@@ -59,7 +59,7 @@ COUNTRIES=[{'slug': 'luxembourg',
                           'time': 'المدة بتتغير حسب نوع الطلب والسفارة — راجع المصدر الرسمي لآخر '
                                   'مدد معالجة.',
                           'source_name': 'Guichet.lu — البوابة الرسمية للوكسمبورج',
-                          'source_url': 'https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/travailler-luxembourg/titulaire-carte-europeenne',
+                          'source_url': 'https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html',
                           'videos': []},
             'tourist-visa': {'intro': 'لوكسمبورج في شنجن، ففيزا الزيارة قصيرة نوع C: لحد 90 يوم في '
                                       'أي 180 يوم في شنجن كلها. لو لوكسمبورج وجهتك الأساسية بتقدم '
