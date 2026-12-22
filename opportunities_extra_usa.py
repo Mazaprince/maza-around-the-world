@@ -28,7 +28,7 @@ OPPORTUNITIES.extend([
   eligibility=["طالب دولي متقدم لبكالوريوس جامعة ديوك","طلب الدعم المالي مع طلب القبول"],
   requirements=["طلب قبول جامعة ديوك كامل قبل الموعد","أوراق الدعم المالي اللي الجامعة تطلبها"],
   steps=["افتح صفحة جامعة ديوك الرسمية واقرأ شروط المنحة","قدم طلب القبول واطلب الدعم المالي قبل 4 يناير 2027","ما تدفعش أي فلوس لوسيط مقابل وعد بقبول أو منحة"],
-  source_name="جامعة ديوك الرسمية", source_url="https://admissions.duke.edu/affordability/",
+  source_name="جامعة ديوك الرسمية", source_url="https://ousf.duke.edu/merit-scholarships/karsh-international-scholars-program/karsh-international-scholars-and-staff",
   warn="القبول والمنحة تنافسيين ومش مضمونين لأي حد. ما تدفعش أي رسوم لوسيط مقابل وعد كاذب."),
  dict(section="jobs", slug="usa-uc-riverside-bioengineering-postdoc-2026", flag="🇺🇸", country="أمريكا", country_slug="usa", field="هندسة حيوية — ما بعد الدكتوراه",
   title="باحث ما بعد الدكتوراه هندسة حيوية — جامعة كاليفورنيا ريفرسايد",
