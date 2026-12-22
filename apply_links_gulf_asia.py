@@ -2765,81 +2765,81 @@ LINKS = {('japan', 'investment-visa'): {'fill': 'اختر نوع التأشير�
                                         'والشهادات',
                                 'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                         'المنحة/البرنامج المذكور داخل الصفحة',
-                                'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                 'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-agriculture-marine'): {'fill': '١- ادخل Admissions/Scholarships من القائمة '
                                                        '٢- اختر المنحة المذكورة ٣- ارفع الشهادات '
                                                        'والتوصيات قبل الموعد',
                                                'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ '
                                                        'اختر المنحة/البرنامج المذكور داخل الصفحة',
-                                               'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                               'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                                'where': 'صفحة القبول/الدراسات العليا الرسمية '
                                                         'للجامعة'},
  ('oman', 'oman-squ-msc-arts'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                          'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
                                  'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                          'المنحة/البرنامج المذكور داخل الصفحة',
-                                 'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                 'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                  'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-business'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                              'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل '
                                              'الموعد',
                                      'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                              'المنحة/البرنامج المذكور داخل الصفحة',
-                                     'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                     'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                      'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-economics'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                               'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل '
                                               'الموعد',
                                       'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                               'المنحة/البرنامج المذكور داخل الصفحة',
-                                      'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                      'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                       'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-education'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                               'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل '
                                               'الموعد',
                                       'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                               'المنحة/البرنامج المذكور داخل الصفحة',
-                                      'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                      'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                       'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-engineering'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- '
                                                 'اختر المنحة المذكورة ٣- ارفع الشهادات والتوصيات '
                                                 'قبل الموعد',
                                         'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                                 'المنحة/البرنامج المذكور داخل الصفحة',
-                                        'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                        'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                         'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-law'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر المنحة '
                                         'المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
                                 'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                         'المنحة/البرنامج المذكور داخل الصفحة',
-                                'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                 'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-medicine'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                              'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل '
                                              'الموعد',
                                      'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                              'المنحة/البرنامج المذكور داخل الصفحة',
-                                     'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                     'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                      'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-nursing'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                             'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
                                     'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                             'المنحة/البرنامج المذكور داخل الصفحة',
-                                    'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                    'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                     'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-msc-science'): {'fill': '١- ادخل Admissions/Scholarships من القائمة ٢- اختر '
                                             'المنحة المذكورة ٣- ارفع الشهادات والتوصيات قبل الموعد',
                                     'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ اختر '
                                             'المنحة/البرنامج المذكور داخل الصفحة',
-                                    'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                    'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                     'where': 'صفحة القبول/الدراسات العليا الرسمية للجامعة'},
  ('oman', 'oman-squ-phd-support-engineering'): {'fill': '١- ادخل Admissions/Scholarships من '
                                                         'القائمة ٢- اختر المنحة المذكورة ٣- ارفع '
                                                         'الشهادات والتوصيات قبل الموعد',
                                                 'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ '
                                                         'اختر المنحة/البرنامج المذكور داخل الصفحة',
-                                                'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                                'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                                 'where': 'صفحة القبول/الدراسات العليا الرسمية '
                                                          'للجامعة'},
  ('oman', 'oman-squ-phd-support-medicine'): {'fill': '١- ادخل Admissions/Scholarships من القائمة '
@@ -2847,7 +2847,7 @@ LINKS = {('japan', 'investment-visa'): {'fill': 'اختر نوع التأشير�
                                                      'والتوصيات قبل الموعد',
                                              'note': 'رابط قبول محدد تم التحقق منه حياً (200)؛ '
                                                      'اختر المنحة/البرنامج المذكور داخل الصفحة',
-                                             'url': 'https://www.squ.edu.om/Departments/Deanship-of-Postgraduate-Studies',
+                                             'url': 'https://www.squ.edu.om/About/University-Administration/Office-of-the-DVC-Postgraduate-Studies-and-Research',
                                              'where': 'صفحة القبول/الدراسات العليا الرسمية '
                                                       'للجامعة'},
  ('oman', 'oman-utas-lecturer'): {'fill': '١- اكتب «lecturer» في خانة بحث الوظائف/المهنة ٢- فلتر '
@@ -4894,7 +4894,7 @@ LINKS = {('japan', 'investment-visa'): {'fill': 'اختر نوع التأشير�
                                              'وتابع برقم الطلب',
                                      'note': 'رابط عميق موجود أصلاً وتم الاحتفاظ به | تم تصحيح '
                                              'رابط ميت 404 إلى الصفحة الرسمية الحالية',
-                                     'url': 'https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker',
+                                     'url': 'https://www.mom.gov.sg/passes-and-permits/work-permit-for-foreign-worker/key-facts',
                                      'where': 'صفحة نوع التأشيرة الرسمية المحددة'},
  ('singapore', 'work-visa'): {'fill': 'اختر نوع التأشيرة من الصفحة واتبع خطوات التقديم',
                               'note': 'alias',
