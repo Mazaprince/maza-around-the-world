@@ -566,3 +566,21 @@ var m=document.createElement('meta');m.name='robots';m.content='noindex,follow';
   }
   tick();setInterval(tick,1000);
 })();
+
+/* AdSense reserved places (2026-12-23): two containers per page —
+   top of main content + end of main content. Empty = collapsed via CSS
+   (no visible box before approval). Auto Ads can use the page as-is;
+   manual units later get their data-ad-slot inserted here. */
+(function(){
+  if(document.querySelector('.maza-ad-slot'))return;
+  var main=document.querySelector('main');if(!main)return;
+  function slot(name){
+    var d=document.createElement('div');
+    d.className='maza-ad-slot';d.setAttribute('data-ad-place',name);
+    d.setAttribute('aria-label','إعلان');
+    return d;
+  }
+  var top=slot('top'),bottom=slot('bottom');
+  if(main.firstChild)main.insertBefore(top,main.firstChild);else main.appendChild(top);
+  main.appendChild(bottom);
+})();
