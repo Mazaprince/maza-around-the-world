@@ -666,16 +666,22 @@ html{scroll-padding-top:calc(var(--ticker-h) + var(--clock-h) + 140px)}
   .visitor-clock .clock-date{overflow:hidden;text-overflow:ellipsis}
 }
 
-/* Continent pills fully visible (Mohamed 2026-12-22: أوقيانوسيا was cut
-   off at the left edge on desktop). 7 pills are wider than the 1140px
-   container at full size, and desktop hid the scroll arrows, so the
-   last pill looked half-eaten with no way to reach it. Fix: wrap and
-   centre instead of horizontal scroll — every pill fully visible on
-   desktop and mobile, no cut text, no arrows/fades eating the edges. */
-.cat-bar-inner{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:8px}
+/* Continent pills one row (Mohamed 2026-12-22: أوقيانوسيا was cut off,
+   then wrapping put it alone below — he wants all 7 side by side).
+   Desktop: wider bar container + smaller pills, flex nowrap, full text
+   visible, no scroll/arrows/fades. Mobile: clean wrap. */
+.cat-bar .container{max-width:1320px}
+.cat-bar-inner{flex-wrap:nowrap;justify-content:center;overflow:visible;gap:6px}
 .cat-bar-wrap::before,.cat-bar-wrap::after{display:none}
 .cat-scroll-btn{display:none!important}
+.cat-chip{padding:7px 13px;font-size:.94rem;gap:5px}
+.cat-flag{font-size:1rem}
+@media(max-width:1100px){
+  .cat-chip{padding:6px 9px;font-size:.85rem;gap:4px}
+  .cat-bar-inner{gap:4px}
+  .cat-flag{font-size:.9rem}
+}
 @media(max-width:820px){
+  .cat-bar-inner{flex-wrap:wrap;row-gap:6px;padding-top:8px;padding-bottom:8px}
   .cat-chip{padding:7px 12px;font-size:.9rem;gap:5px}
-  .cat-bar-inner{gap:6px;row-gap:6px;padding-top:8px;padding-bottom:8px}
 }
