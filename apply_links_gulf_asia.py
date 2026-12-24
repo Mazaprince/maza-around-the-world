@@ -6956,7 +6956,7 @@ LINKS = {('japan', 'investment-visa'): {'fill': 'اختر نوع التأشير�
                          'where': 'المصدر الرسمي'},
  ('uae', 'tourist-visa'): {'fill': 'اختر نوع التأشيرة من الصفحة واتبع خطوات التقديم',
                            'note': 'alias',
-                           'url': 'https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/residence-visa-for-working-in-the-uae',
+                           'url': 'https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Tourist-visa',
                            'where': 'المصدر الرسمي'},
  ('uae', 'uae'): {'fill': '١- صاحب الشغل يطلع تصريح عمل MOHRE ٢- ثم إقامة عبر ICP/GDRFA ٣- فحص طبي '
                           'وبصمات وهوية إماراتية؛ لا تدفع ثمن الفيزا',

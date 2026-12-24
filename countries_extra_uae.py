@@ -24,7 +24,7 @@ COUNTRIES=[{'slug': 'uae',
   'cost': 'المعيشة غالية في دبي وأبوظبي خصوصاً السكن والمدارس، وأرخص نسبياً في الشارقة والإمارات '
           'الشمالية.',
   'source_name': 'بوابة حكومة الإمارات الرسمية (u.ae)',
-  'source_url': 'https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/residence-visa-for-working-in-the-uae',
+  'source_url': 'https://u.ae/en/information-and-services/visa-and-emirates-id',
   'videos': [],
   'news': [('الذهبية 10 سنين لعقار 2 مليون درهم فأكتر، والخضراء 5 سنين من غير كفيل بشروط.',
             '/uae/investment-visa/')],
