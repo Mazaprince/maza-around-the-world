@@ -80,7 +80,7 @@ COUNTRIES=[{'slug': 'uae',
                                      'GDRFA دبي الرسمي لآخر تحديث، واحذر وكلاء فيزا الشغل الوهمية.',
                              'time': 'غالباً أيام عمل قليلة لو الكفيل والورق جاهزين.',
                              'source_name': 'بوابة حكومة الإمارات الرسمية (u.ae)',
-                             'source_url': 'https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/residence-visa-for-working-in-the-uae',
+                             'source_url': 'https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Tourist-visa',
                              'videos': []},
             'study-visa': {'intro': 'الطالب الأجنبي بيقيم بكفالة الجامعة أو مؤسسة تعليمية مرخصة، '
                                     'أو بكفالة ولي أمر مقيم في الإمارات. لازم قبول رسمي وتأمين صحي '
