@@ -237,4 +237,14 @@ REMOVED_EXPIRED = {
     'jobs/portugal-lisbon-associate-professor-computer-systems-2026',
     'jobs/sweden-postdoc-language-documentation-uppsala',
     'jobs/uk-gosh-senior-cardiac-physiologist-2026',
+    # 2026-12-24 02:00 check: 9 items expired 23 Dec 2026, still live open — removed, انتهت stubs, replacements in opportunities_extra_expfix20261224.py
+    'jobs/belgium-postdoc-natural-products-antwerp',
+    'jobs/canada-food-service-supervisor-wetaskiwin-lmia',
+    'scholarships/denmark-phd-food-biopreservation-dtu',
+    'jobs/italy-catania-hemiptera-researcher',
+    'jobs/italy-cagliari-telecom-postdoc',
+    'jobs/portugal-coimbra-postdoc-alzheimer-senescence',
+    'jobs/spain-jaen-researcher-computer-science-2026',
+    'jobs/sweden-postdoc-infection-immunology-ki',
+    'jobs/sweden-postdoc-polymer-electrolytes-uppsala',
 }
