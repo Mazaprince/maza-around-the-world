@@ -1,6 +1,10 @@
 # Mohamed 2026-12-18: expired jobs/scholarships removed (99 stale-as-open + 62 closed-cycle).
 # Audit: hidden_files/audit-expired-2026-12-18.md. Filtered out in build.py; do not re-add without fresh official verification.
 REMOVED_EXPIRED = {
+    'jobs/canada-long-haul-truck-driver-surrey-bc',
+    'jobs/canada-child-care-assistant-repentigny-lmia',
+    'jobs/portugal-aveiro-researcher-civil-engineering-ceris',
+    'scholarships/kuwait-ku-cultural-scholarship',
     'jobs/canada-carpenter-surrey-2026',
     'jobs/canada-cook-montreal-qc',
     'jobs/canada-construction-carpenter-sudbury',
