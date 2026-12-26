@@ -2,6 +2,7 @@
 # Audit: hidden_files/audit-expired-2026-12-18.md. Filtered out in build.py; do not re-add without fresh official verification.
 REMOVED_EXPIRED = {
     'jobs/canada-long-haul-truck-driver-surrey-bc',
+    'jobs/canada-nursery-labourer-aldergrove-lmia',
     'jobs/canada-child-care-assistant-repentigny-lmia',
     'jobs/portugal-aveiro-researcher-civil-engineering-ceris',
     'scholarships/kuwait-ku-cultural-scholarship',
