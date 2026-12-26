@@ -252,4 +252,8 @@ REMOVED_EXPIRED = {
     'jobs/spain-jaen-researcher-computer-science-2026',
     'jobs/sweden-postdoc-infection-immunology-ki',
     'jobs/sweden-postdoc-polymer-electrolytes-uppsala',
+    # 2026-12-26 daily audit: 3 items expired 25 Dec 2026 — removed, انتهت stubs, replacements in opportunities_extra_audit20261226.py
+    'jobs/denmark-postdoc-biofilm-aarhus',
+    'jobs/france-postdoc-supramolecular-polymers-cnrs-paris',
+    'jobs/serbia-eu-cbib-senior-non-key-expert-2026',
 }
