@@ -186,11 +186,21 @@ def page(path, title, desc, body, active=""):
         f.write(doc)
     return path
 
+def _as_list(items):
+    # A plain string is ONE item, never an iterable of characters —
+    # iterating a str here once shredded apply-box "fill" texts into
+    # one <li> per character on hundreds of pages (fixed 2026-12-26).
+    if items is None:
+        return []
+    if isinstance(items, str):
+        return [items]
+    return list(items)
+
 def ul(items, cls="check-list"):
-    return f'<ul class="{cls}">' + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+    return f'<ul class="{cls}">' + "".join(f"<li>{i}</li>" for i in _as_list(items)) + "</ul>"
 
 def ol(items):
-    return '<ol class="steps-list">' + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
+    return '<ol class="steps-list">' + "".join(f"<li>{i}</li>" for i in _as_list(items)) + "</ol>"
 
 # ---------------------------------------------------------------- content ---
 # fees/times verified Dec 2026 against official pages where noted; every visa
@@ -999,7 +1009,10 @@ def build_static_pages():
         f"الشروط والأحكام لموقع {SITE}: موقع معلوماتي من المصادر الرسمية، مش محامين ولا مستشارين، ومن غير أي ضمانات قبول أو خدمة تقديم مدفوعة.", body))
 
 def build_sitemap_robots():
-    urls = "".join(f"  <url><loc>{DOMAIN}{p}</loc></url>\n" for p in ALL_PATHS if not _is_thin_quota(p))
+    def _lm(p):
+        _r = PAGE_DATES.get(p) if "PAGE_DATES" in globals() else None
+        return f"<lastmod>{_r['d']}</lastmod>" if _r else ""
+    urls = "".join(f"  <url><loc>{DOMAIN}{p}</loc>{_lm(p)}</url>\n" for p in ALL_PATHS if not _is_thin_quota(p))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -3172,8 +3185,11 @@ def apply_box(item, kind="visa", country_slug=None, page_slug=None, path=None):
             where = _ov["where"].strip()
         _note = (_ov.get("note") or "").strip()
         if path:
+            _jsfill = _ov.get("fill") or item.get("fill_steps") or []
+            if isinstance(_jsfill, str):
+                _jsfill = [_jsfill]
             APPLY_DEEP_JS[path] = {"url": url, "where": where,
-                                   "fill": _ov.get("fill") or item.get("fill_steps") or [],
+                                   "fill": _jsfill,
                                    "note": _note}
     if not url:
         return ""
@@ -3217,7 +3233,15 @@ def apply_box(item, kind="visa", country_slug=None, page_slug=None, path=None):
             "ادفع الرسوم الرسمية بس من نفس الموقع واحتفظ بالإيصال ورقم الملف، واحجز معاد البصمات أو المقابلة لو اتطلب",
             "تابع حالة طلبك من حسابك على الموقع الرسمي، وماتحجزش سفر نهائي قبل صدور الفيزا أو التصريح، وماتدفعش لوسيط يعدك بنتيجة مضمونة",
         ]
+    if _ov:
+        # Per-page overrides (e.g. DV Lottery while registration is closed)
+        if _ov.get("btn"):
+            btn = _ov["btn"]
+        if _ov.get("head"):
+            head = _ov["head"]
     fill = (_ov.get("fill") if _ov else None) or item.get("fill_steps") or default_fill
+    if isinstance(fill, str):
+        fill = [fill]
     where_html = f'<p><strong>📍 تروح فين / تقدم منين:</strong> {where or default_where}</p>'
     return (f'<section class="section apply-box"><h2>{head}</h2>'
             f'<p><a class="apply-btn" href="{url}" target="_blank" rel="noopener">{btn} ←</a></p>'
@@ -4479,7 +4503,70 @@ def build_assistant_index():
     return len(entries)
 
 _page = page
+
+# ---- per-page "آخر تحديث" registry (Mohamed 2026-12-26) -------------------
+# Every page carries the UK-page stamp wording:
+#   🕐 آخر تحديث للصفحة: <date> — بنراجع القوانين والرسوم من المصدر الرسمي باستمرار.
+# The date is REAL per page: page_dates.json stores a hash of each page's own
+# generated body. A page's stamp moves to the build day ONLY when its content
+# actually changed (hash differs); unchanged pages keep their stored date.
+# First-run seeding uses the latest UPDATES entry linked to the page, else the
+# existing built file's mtime (its last real generation). The daily all-80
+# audit edits data -> rebuild -> any page whose content changed gets its stamp
+# bumped automatically by this hash check, so no separate audit hook is needed.
+import hashlib as _hl
+import json as _json
+_PAGE_DATES_FILE = os.path.join(ROOT, "page_dates.json")
+try:
+    with open(_PAGE_DATES_FILE, encoding="utf-8") as _pf:
+        PAGE_DATES = _json.load(_pf)
+except Exception:
+    PAGE_DATES = {}
+
+def _ar_fmt(iso):
+    _y, _m, _d = iso.split("-")
+    return f"{int(_d)} {_AR_MONTHS[int(_m) - 1]} {_y}"
+
+def _seed_date(path):
+    best = None
+    for _u in UPDATES:
+        if _u[4] == path:
+            try:
+                _p = _u[0].split()
+                _iso = f"{_p[2]}-{_AR_MONTHS.index(_p[1]) + 1:02d}-{int(_p[0]):02d}"
+                if best is None or _iso > best:
+                    best = _iso
+            except Exception:
+                pass
+    if best:
+        return best
+    _out = (os.path.join(ROOT, path.strip("/"), "index.html") if path != "/"
+            else os.path.join(ROOT, "index.html"))
+    try:
+        return _dt.date.fromtimestamp(os.path.getmtime(_out)).isoformat()
+    except Exception:
+        return _today.isoformat()
+
+def _page_updated_iso(path, body):
+    _h = _hl.sha1(body.encode("utf-8")).hexdigest()
+    _rec = PAGE_DATES.get(path)
+    if _rec and _rec.get("h") == _h:
+        return _rec["d"]
+    if _rec is None:
+        _d = _seed_date(path)
+    else:
+        _d = _today.isoformat()
+    PAGE_DATES[path] = {"h": _h, "d": _d}
+    return _d
+
+def _save_page_dates():
+    with open(_PAGE_DATES_FILE, "w", encoding="utf-8") as _pf:
+        _json.dump(PAGE_DATES, _pf, ensure_ascii=False, sort_keys=True, indent=0)
+
 def page(path, title, desc, body, active=""):
+    _upd_iso = _page_updated_iso(path, body)
+    _stamp = (f'<p class="page-updated">🕐 آخر تحديث للصفحة: {_ar_fmt(_upd_iso)}'
+              f' — بنراجع القوانين والرسوم من المصدر الرسمي باستمرار.</p>')
     if path == "/":
         body = body.replace('<section class="section follow-box">',
                             updates_block(None, 6) + '<section class="section follow-box">')
@@ -4492,11 +4579,13 @@ def page(path, title, desc, body, active=""):
     elif path.count("/") == 3 and path.strip("/").split("/")[0] in ORDER:  # visa page
         slug = path.strip("/").split("/")[0]
         body = body.replace('</nav>\n  <section class="section"><h2>إيه هي',
-                            f'</nav>\n  <p class="page-updated">🕐 آخر تحديث للصفحة: {SITE_UPDATED} — بنراجع القوانين والرسوم من المصدر الرسمي باستمرار.</p>\n  {status_block(path)}\n  <section class="section"><h2>إيه هي')
+                            f'</nav>\n  {_stamp}\n  {status_block(path)}\n  <section class="section"><h2>إيه هي')
         body = body.replace('<p class="source-line">',
                             updates_block(slug, 4, "🆕 آخر تحديثات " +
                                           next(c["name"] for c in COUNTRIES if c["slug"] == slug))
                             + '<p class="source-line">')
+    if 'class="page-updated"' not in body:  # every other page type: stamp before the footer
+        body = body + '\n  ' + _stamp
     return _page(path, title, desc, body, active)
 
 if __name__ == "__main__":
@@ -4519,6 +4608,7 @@ if __name__ == "__main__":
     build_tourism()
     build_flights()
     build_sitemap_robots()
+    _save_page_dates()
     with open(os.path.join(ROOT, "assets", "js", "apply-deep-links.js"), "w", encoding="utf-8") as _f:
         _f.write("// Generated by build.py — deep apply links per page path.\nwindow.MAZA_DEEP_LINKS=")
         json.dump(APPLY_DEEP_JS, _f, ensure_ascii=False, separators=(",", ":"))
