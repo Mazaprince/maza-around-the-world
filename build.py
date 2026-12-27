@@ -1011,7 +1011,10 @@ def build_static_pages():
 def build_sitemap_robots():
     def _lm(p):
         _r = PAGE_DATES.get(p) if "PAGE_DATES" in globals() else None
-        return f"<lastmod>{_r['d']}</lastmod>" if _r else ""
+        if not _r:
+            return ""
+        _d = max(_r["d"], _r["v"]) if _r.get("v") else _r["d"]
+        return f"<lastmod>{_d}</lastmod>"
     urls = "".join(f"  <url><loc>{DOMAIN}{p}</loc>{_lm(p)}</url>\n" for p in ALL_PATHS if not _is_thin_quota(p))
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -4508,12 +4511,19 @@ _page = page
 # Every page carries the UK-page stamp wording:
 #   🕐 آخر تحديث للصفحة: <date> — بنراجع القوانين والرسوم من المصدر الرسمي باستمرار.
 # The date is REAL per page: page_dates.json stores a hash of each page's own
-# generated body. A page's stamp moves to the build day ONLY when its content
-# actually changed (hash differs); unchanged pages keep their stored date.
-# First-run seeding uses the latest UPDATES entry linked to the page, else the
-# existing built file's mtime (its last real generation). The daily all-80
-# audit edits data -> rebuild -> any page whose content changed gets its stamp
-# bumped automatically by this hash check, so no separate audit hook is needed.
+# generated body plus two dates per page:
+#   "d" = last CONTENT-CHANGE date (moves to the build day ONLY when the
+#         page's content actually changed — hash differs).
+#   "v" = last VERIFIED date, set ONLY by verify_site_stamps.py after it has
+#         fetched the live page and confirmed HTTP 200 + stamp rendered + no
+#         char-by-char <li> bug. A page that FAILS verification never gets "v".
+# The displayed stamp = max(d, v): it means "we checked/changed this page on
+# this date and its info is current" (Mohamed clarification 2026-12-26).
+# First-run seeding of "d" uses the latest UPDATES entry linked to the page,
+# else the existing built file's mtime (its last real generation). The daily
+# all-80 audit flow runs verify_site_stamps.py (live pass) -> rebuild -> push,
+# so stamps stay truthful: changed pages bump via the hash, verified pages
+# bump via "v", failed pages keep their old stamp and get reported.
 import hashlib as _hl
 import json as _json
 _PAGE_DATES_FILE = os.path.join(ROOT, "page_dates.json")
@@ -4549,15 +4559,20 @@ def _seed_date(path):
 
 def _page_updated_iso(path, body):
     _h = _hl.sha1(body.encode("utf-8")).hexdigest()
-    _rec = PAGE_DATES.get(path)
-    if _rec and _rec.get("h") == _h:
-        return _rec["d"]
-    if _rec is None:
+    _rec = PAGE_DATES.get(path) or {}
+    _v = _rec.get("v")  # last verified date, owned by verify_site_stamps.py
+    if _rec.get("h") == _h:
+        _d = _rec["d"]
+    elif not _rec:
         _d = _seed_date(path)
     else:
         _d = _today.isoformat()
-    PAGE_DATES[path] = {"h": _h, "d": _d}
-    return _d
+    _new = {"h": _h, "d": _d}
+    if _v:
+        _new["v"] = _v
+    PAGE_DATES[path] = _new
+    # Stamp semantics: latest of (content changed, verified live) — see header.
+    return max(_d, _v) if _v else _d
 
 def _save_page_dates():
     with open(_PAGE_DATES_FILE, "w", encoding="utf-8") as _pf:

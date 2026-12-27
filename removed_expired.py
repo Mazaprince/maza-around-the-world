@@ -82,6 +82,7 @@ REMOVED_EXPIRED = {
     'jobs/slovenia-history-assistant-professor-ljubljana',
     'jobs/slovenia-intellase-dc10-doctoral-ljubljana',
     'jobs/slovenia-intellase-dc12-doctoral-ljubljana',
+    'jobs/spain-icra-water-governance-junior-leader',
     'jobs/spain-igtp-genomics-postdoc-badalona',
     'jobs/spain-iis-galicia-sur-digestive-postdoc',
     'jobs/spain-uab-public-housing-postdoc',
