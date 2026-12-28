@@ -257,4 +257,8 @@ REMOVED_EXPIRED = {
     'jobs/denmark-postdoc-biofilm-aarhus',
     'jobs/france-postdoc-supramolecular-polymers-cnrs-paris',
     'jobs/serbia-eu-cbib-senior-non-key-expert-2026',
+    # 2026-12-28 Monday audit: AUBH Bahrain Spring 2027 scholarships expired 27 Dec 2026 — removed, انتهت stub.
+    # Replacement: NONE found — AUBH official page (aubh.edu.bh/scholarship-aubh/, checked 2026-12-28) still states only the
+    # Spring 2027 deadline 27 Dec 2026, no Fall 2027/next-cycle date published. NAMED GAP: Bahrain dated scholarships.
+    'scholarships/bahrain-aubh-spring-2027-scholarships',
 }
