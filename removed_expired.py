@@ -261,4 +261,14 @@ REMOVED_EXPIRED = {
     # Replacement: NONE found — AUBH official page (aubh.edu.bh/scholarship-aubh/, checked 2026-12-28) still states only the
     # Spring 2027 deadline 27 Dec 2026, no Fall 2027/next-cycle date published. NAMED GAP: Bahrain dated scholarships.
     'scholarships/bahrain-aubh-spring-2027-scholarships',
+    # 2026-12-29 daily audit: 9 items expired 28 Dec 2026 — removed, انتهت stubs, replacements in opportunities_extra_audit20261229.py
+    'jobs/albania-osce-local-trainer-media-2026',
+    'jobs/belarus-british-embassy-driver-technician-2026',
+    'scholarships/denmark-phd-electrochemistry-dtu',
+    'jobs/finland-doctoral-offshore-wind-twins-aalto',
+    'jobs/france-researcher-sediment-transport-caen',
+    'jobs/italy-sapienza-brain-neurodegenerative',
+    'scholarships/becal-posgrados-nacionales-2026',
+    'jobs/portugal-nova-fct-master-fellowship-biopolymer-2026',
+    'jobs/uk-consultant-psychiatrist-norfolk-suffolk',
 }
