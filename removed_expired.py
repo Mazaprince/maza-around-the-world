@@ -271,4 +271,13 @@ REMOVED_EXPIRED = {
     'scholarships/becal-posgrados-nacionales-2026',
     'jobs/portugal-nova-fct-master-fellowship-biopolymer-2026',
     'jobs/uk-consultant-psychiatrist-norfolk-suffolk',
+    # 2026-12-30 daily audit: 6 items expired 29 Dec 2026 + Belgium imec FPGA (official link verified 404 live 30 Dec) — removed, انتهت stubs, replacements in opportunities_extra_audit20261230.py
+    # Russia second Landau slot: only ONE verified replacement found (ITMP MSU) — honest named gap, Landau contests page has no new contest yet.
+    'jobs/azerbaijan-fao-driver-2026',
+    'jobs/canada-interior-designer-montreal-qc',
+    'jobs/portugal-lnec-master-fellowship-dam-seismic',
+    'jobs/russia-landau-institute-researcher-majorana-2026',
+    'jobs/russia-landau-institute-senior-researcher-majorana-2026',
+    'jobs/uk-clinical-psychologist-mnd-birmingham',
+    'jobs/belgium-imec-fpga-engineer',
 }
