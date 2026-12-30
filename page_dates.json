@@ -1,7 +1,7 @@
 {
 "/": {
-"d": "2026-12-27",
-"h": "d550fb6a598033cfde19613d3b1db367d6fb550c",
+"d": "2026-12-29",
+"h": "cb4e6a9fae0e655d7a5b78f013c29e0b7eccf40f",
 "v": "2026-12-26"
 },
 "/about/": {
@@ -25,8 +25,8 @@
 "v": "2026-12-26"
 },
 "/albania/jobs/": {
-"d": "2026-12-27",
-"h": "c2c3fdaa68e7c4bf83932b8db053dfaf108ba2fb",
+"d": "2026-12-29",
+"h": "bc67d48855899c13f479bed6a23ab83c768e0fa9",
 "v": "2026-12-26"
 },
 "/albania/scholarships/": {
@@ -840,8 +840,8 @@
 "v": "2026-12-26"
 },
 "/belarus/jobs/": {
-"d": "2026-12-27",
-"h": "cdc55f55f02859909ad9cec3095f0f62dc95920e",
+"d": "2026-12-29",
+"h": "cd490faedf6e8ac7394a16ca736e87451ad227f7",
 "v": "2026-12-26"
 },
 "/belarus/scholarships/": {
@@ -2445,8 +2445,8 @@
 "v": "2026-12-26"
 },
 "/denmark/scholarships/": {
-"d": "2026-12-27",
-"h": "8d913f846e8489cec819b902b44d202bfe8627f8",
+"d": "2026-12-29",
+"h": "68403e08193d623d7f1b8f0846a0e8d3749943db",
 "v": "2026-12-26"
 },
 "/denmark/study-visa/": {
@@ -2990,8 +2990,8 @@
 "v": "2026-12-26"
 },
 "/finland/jobs/": {
-"d": "2026-12-27",
-"h": "20b409a92db8c9ed9a6fd678ada9cb03080ef65b",
+"d": "2026-12-29",
+"h": "e152aa359fd036044432bac0ddd223a66c82b2bb",
 "v": "2026-12-26"
 },
 "/finland/scholarships/": {
@@ -3130,8 +3130,8 @@
 "v": "2026-12-26"
 },
 "/france/jobs/": {
-"d": "2026-12-27",
-"h": "7054c9d30441370326a14a5aa28bf1194de30e99",
+"d": "2026-12-29",
+"h": "412168591fe7837ae672003854b1a0999f18c957",
 "v": "2026-12-26"
 },
 "/france/scholarships/": {
@@ -4210,8 +4210,8 @@
 "v": "2026-12-26"
 },
 "/italy/jobs/": {
-"d": "2026-12-27",
-"h": "6dc1a6503a2ae644b42a4f1f9b779cd0b2f2ed92",
+"d": "2026-12-29",
+"h": "ec6e78270e8ba22831bd722eaba601e727ff86a8",
 "v": "2026-12-26"
 },
 "/italy/scholarships/": {
@@ -4415,14 +4415,18 @@
 "v": "2026-12-26"
 },
 "/jobs/": {
-"d": "2026-12-27",
-"h": "03c7eec607235d5c89d9db5446674f77800ec1fc",
+"d": "2026-12-29",
+"h": "478444557e0157793a8c4fea9f47417cae9ffb8f",
 "v": "2026-12-26"
 },
 "/jobs/albania-osce-local-trainer-media-2026/": {
 "d": "2026-12-27",
 "h": "be7343ca5f8e0b6c6548272b125f23b932ee2aa5",
 "v": "2026-12-26"
+},
+"/jobs/albania-undp-project-associate-eu-accession-2027/": {
+"d": "2026-12-29",
+"h": "81f83d82ae42cb5522a4f1527ffe1bb9db9badd3"
 },
 "/jobs/argentina-ifc-regional-industry-manager-2027/": {
 "d": "2026-12-27",
@@ -4578,6 +4582,10 @@
 "d": "2026-12-27",
 "h": "01944927f1461535dcf50b381c58255a316ec9b3",
 "v": "2026-12-26"
+},
+"/jobs/belarus-british-embassy-driver-technician-2027/": {
+"d": "2026-12-29",
+"h": "cf82630d783f728048ec2ff12a828b16284b0304"
 },
 "/jobs/belgium-imec-advanced-metallization/": {
 "d": "2026-12-27",
@@ -5084,6 +5092,10 @@
 "h": "85ab0cb82611a48b957ed13e8786e75067854fd0",
 "v": "2026-12-26"
 },
+"/jobs/finland-doctoral-quantum-materials-aalto-2027/": {
+"d": "2026-12-29",
+"h": "05a9bcb63b182101632d0759bd7335965e7f7618"
+},
 "/jobs/finland-doctoral-quantum-materials-aalto/": {
 "d": "2026-12-27",
 "h": "06901479f76571c3ed99765c1e6e36ccd0301627",
@@ -5193,6 +5205,10 @@
 "d": "2026-12-27",
 "h": "aa2ee538f1f82ad3bddc034cd579e0f5d64ad355",
 "v": "2026-12-26"
+},
+"/jobs/france-cnrs-postdoc-matrix-imaging-langevin-2027/": {
+"d": "2026-12-29",
+"h": "5df73cd94e0a15fb3d7d95a50a8027088fb70e7d"
 },
 "/jobs/france-cnrs-postdoc-polymer-ai-villeurbanne-2027/": {
 "d": "2026-12-27",
@@ -5609,6 +5625,10 @@
 "h": "306b302578127e1749a94d006e4ed9458935d38d",
 "v": "2026-12-26"
 },
+"/jobs/italy-sapienza-postdoc-viscoelastic-flows-2027/": {
+"d": "2026-12-29",
+"h": "bdbb610f1a35cadbb1abe0b214ac796697139202"
+},
 "/jobs/italy-verona-inflammation-cancer-phd/": {
 "d": "2026-12-27",
 "h": "c4f2500df0d7bd73141b0dbef4951384d356bf96",
@@ -5950,7 +5970,7 @@
 "v": "2026-12-26"
 },
 "/jobs/portugal-coimbra-principal-researcher-biobased-materials-2027/": {
-"d": "2026-12-27",
+"d": "2026-12-29",
 "h": "a749c71b3ff90307d84092c892edf54ec8dee753",
 "v": "2026-12-26"
 },
@@ -5965,9 +5985,13 @@
 "v": "2026-12-26"
 },
 "/jobs/portugal-ibet-electra-biotechnology-fellowship-2027/": {
-"d": "2026-12-27",
+"d": "2026-12-29",
 "h": "dd6ea246d1af1e13d005a094e8a497fd5cf9c217",
 "v": "2026-12-26"
+},
+"/jobs/portugal-ibet-research-fellowship-immunology-2027/": {
+"d": "2026-12-29",
+"h": "b5251a879e2bd9f9211888c2beb7734534c3b431"
 },
 "/jobs/portugal-inesc-tec-power-systems-researcher/": {
 "d": "2026-12-27",
@@ -6005,7 +6029,7 @@
 "v": "2026-12-26"
 },
 "/jobs/portugal-lisbon-pharmacy-doctoral-candidate-guideskin-2027/": {
-"d": "2026-12-27",
+"d": "2026-12-29",
 "h": "14c316d08b054e488a9bfa1db5d4def91addf82d",
 "v": "2026-12-26"
 },
@@ -6648,6 +6672,10 @@
 "d": "2026-12-27",
 "h": "9d246f8c0565efdf66b5bd6fe962bb63fd982eaf",
 "v": "2026-12-26"
+},
+"/jobs/uk-nhs-emergency-care-assistant-ambulance-2027/": {
+"d": "2026-12-29",
+"h": "a4977228262d79670778fea58c96e3359f420753"
 },
 "/jobs/uk-occupational-therapist-devon-2027/": {
 "d": "2026-12-27",
@@ -8715,8 +8743,8 @@
 "v": "2026-12-26"
 },
 "/paraguay/scholarships/": {
-"d": "2026-12-27",
-"h": "8a7bfea485154ec860372f6defeea854cb83ba0a",
+"d": "2026-12-29",
+"h": "f58992a111b2a7ea06c638b99c2eec910608c36a",
 "v": "2026-12-26"
 },
 "/paraguay/study-visa/": {
@@ -9150,8 +9178,8 @@
 "v": "2026-12-26"
 },
 "/portugal/jobs/": {
-"d": "2026-12-27",
-"h": "6d138f78e1c0875464142cc0059f708383375b7f",
+"d": "2026-12-29",
+"h": "32fde8eb76ff58939175eebed8cf9a0b58669bc7",
 "v": "2026-12-26"
 },
 "/portugal/scholarships/": {
@@ -9720,8 +9748,8 @@
 "v": "2026-12-26"
 },
 "/scholarships/": {
-"d": "2026-12-27",
-"h": "3c1e34ac3f9e140f76a6fb40eb84982975c4156b",
+"d": "2026-12-29",
+"h": "1be65504accad2dd7f76eb02a6f6ca0ee64711d5",
 "v": "2026-12-26"
 },
 "/scholarships/albania-college-of-europe-tirana-2027/": {
@@ -10253,6 +10281,10 @@
 "d": "2026-12-27",
 "h": "90282d695514291088fcbde0c9585dcdf728c8c1",
 "v": "2026-12-26"
+},
+"/scholarships/denmark-phd-ml-grid-flexibility-dtu-wind-2027/": {
+"d": "2026-12-29",
+"h": "467cb3a005efb6581b624ae7158ff7ac66b9a4e5"
 },
 "/scholarships/denmark-phd-zooplankton-microscopy-dtu/": {
 "d": "2026-12-27",
@@ -11228,6 +11260,10 @@
 "d": "2026-12-27",
 "h": "bdf4520b1e55ce7b1fa00f61f89e1f7eb5705d8a",
 "v": "2026-12-26"
+},
+"/scholarships/paraguay-becal-caldo-canada-2027/": {
+"d": "2026-12-29",
+"h": "b823d02a056c6eac399b35f6be63ac092c4587f0"
 },
 "/scholarships/peru-becas-bcp-tecnicas-2027/": {
 "d": "2026-12-27",
@@ -13735,8 +13771,8 @@
 "v": "2026-12-26"
 },
 "/uk/jobs/": {
-"d": "2026-12-27",
-"h": "eceae9e2f8632f546eb3b5b88ce917cfb7d61dc1",
+"d": "2026-12-29",
+"h": "d1d48160aceb4fba9ed97f56d65d032d72a6ed3a",
 "v": "2026-12-26"
 },
 "/uk/scholarships/": {
@@ -14095,8 +14131,8 @@
 "v": "2026-12-26"
 },
 "/usa/immigration/": {
-"d": "2026-12-18",
-"h": "f93c6ca044cea5639b6e912cc7b564f9d79fbf42",
+"d": "2026-12-29",
+"h": "500b740be739d6e713c68a65028ca2ecd83d0755",
 "v": "2026-12-26"
 },
 "/usa/investment-visa/": {
