@@ -329,4 +329,16 @@ REMOVED_EXPIRED = {
     'jobs/switzerland-epfl-phd-integrated-design-turboimpact',
     'jobs/switzerland-psi-neutron-diffraction-postdoc',
 
+    # 2027-01-02 daily audit: 11 items expired 1 Jan 2027 - removed, انتهت stubs, replacements in opportunities_extra_audit20270102.py (10 new) + USA AU EGLS already live on site. Ireland HSE official links for the 2 Dublin items also returned genuine 404 in the 2 Jan bulk check.
+    'jobs/armenia-iom-local-legal-consultant-yerevan-2027',
+    'jobs/canada-utility-maintenance-worker-brandon-jobbank-2027',
+    'jobs/canada-home-child-care-provider-pickering-on-2027',
+    'jobs/canada-fish-processing-worker-pei-lmia',
+    'jobs/canada-home-child-care-provider-pickering-lmia',
+    'scholarships/germany-brot-interchurch',
+    'jobs/ireland-social-care-worker-residential-dublin-2027',
+    'jobs/ireland-staff-nurse-residential-dublin-2027',
+    'scholarships/kenya-interact-africa-mobility-2027',
+    'scholarships/usa-vanderbilt-full-need-aid',
+    'jobs/vietnam-unv-project-analyst-monitoring-evaluation-2027',
 }
